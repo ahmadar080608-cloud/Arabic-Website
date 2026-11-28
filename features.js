@@ -2,23 +2,37 @@
 
 // ---------- read aloud (the device's own Arabic voice) ----------
 const TTS = (()=>{
+  // 1) the device's own Arabic voice, if it has one; 2) otherwise an online Arabic voice
   const ok = 'speechSynthesis' in window;
-  let voice = null;
+  let voice = null, audio = null, gen = 0;
   const pick = ()=>{ if(!ok) return; const v = speechSynthesis.getVoices(); voice = v.find(x=>/^ar[-_]SA/i.test(x.lang)) || v.find(x=>/^ar/i.test(x.lang)) || null; };
   if(ok){ pick(); speechSynthesis.onvoiceschanged = pick; }
+  const clean = t => String(t).replace(/ﷺ/g,' صلى الله عليه وسلم ').replace(/[«»﴿﴾()*]/g,' ').replace(/۝/g,'، ').replace(/\s+/g,' ').trim();
+  // short pieces: Chrome cuts off long utterances and the online voice takes ~200 characters at a time
+  const chunks = t => { const out=[]; t.split(/(?<=[.،؛؟!:])\s+/).forEach(s=>{ let cur=''; s.split(' ').forEach(w=>{ if((cur+' '+w).length>180){ out.push(cur); cur=w; } else cur=cur?cur+' '+w:w; }); if(cur) out.push(cur); }); return out.filter(Boolean); };
+  const stop = ()=>{ gen++; if(ok) speechSynthesis.cancel(); if(audio){ audio.pause(); audio=null; } };
+  function online(parts, rate, my){
+    let i=0;
+    const next=()=>{ if(my!==gen || i>=parts.length) return;
+      audio=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+encodeURIComponent(parts[i++]));
+      audio.playbackRate = Math.max(0.6, Math.min(1, rate+0.1));
+      audio.onended=next;
+      audio.play().catch(()=>{ if(my===gen) toast('Couldn’t play Arabic audio. Add an Arabic voice in your device’s speech settings (see Settings → Read aloud)'); });
+    };
+    next();
+  }
   return {
     ok,
     say(text, rate){
-      if(!ok){ toast('This browser can’t read Arabic aloud'); return; }
+      stop(); const my=gen; rate = rate || S.ttsRate || 0.85;
+      const parts = chunks(clean(text)); if(!parts.length) return;
       pick();
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text.replace(/ﷺ/g,'صلى الله عليه وسلم').replace(/[«»﴿﴾]/g,''));
-      u.lang = voice ? voice.lang : 'ar-SA'; if(voice) u.voice = voice;
-      u.rate = rate || S.ttsRate || 0.85;
-      if(!voice) toast('No Arabic voice found on this device — add one in your phone or computer’s language settings');
-      speechSynthesis.speak(u);
+      if(ok && voice && S.ttsMode!=='online'){
+        setTimeout(()=>{ if(my!==gen) return; parts.forEach(p=>{ const u=new SpeechSynthesisUtterance(p); u.voice=voice; u.lang=voice.lang; u.rate=rate; speechSynthesis.speak(u); }); }, 60);
+      } else online(parts, rate, my);
     },
-    stop(){ ok && speechSynthesis.cancel(); }
+    stop,
+    voiceName(){ pick(); return voice ? voice.name+' ('+voice.lang+')' : null; }
   };
 })();
 function say(t,e){ e&&e.stopPropagation(); TTS.say(t); }
@@ -80,32 +94,32 @@ function vNew(){
   let q;
   if(mode==='form'){
     const others = vSh(VFORMS.filter(f=>f!==e.form)).slice(0,3);
-    q = {mode, e, t, prompt:'Which form (wazn) is this word?', word:e.w[t], opts:vSh([e.form,...others]).map(f=>({k:String(f), label:`Form ${ROMAN[f]}`})), ans:String(e.form)};
+    q = {mode, e, t, prompt:'Which pattern (wazn) is this word on?', word:e.w[t], opts:vSh([e.form,...others]).map(f=>({k:String(f), label:VPAT[f][0], ar:true, sub:`Form ${ROMAN[f]}`})), ans:String(e.form)};
   } else if(mode==='type'){
     q = {mode, e, t, prompt:'What kind of word is this?', word:e.w[t], opts:VTYPE.map(([k,l],i)=>({k:String(i), label:l})), ans:String(t)};
   } else {
     // build: root + form + type → choose the right word (distractors: same root, other forms, same type)
     const others = vSh(VFORMS.filter(f=>f!==e.form && f!==1)).slice(0,3).map(f=>vBuild(f,e.root)[t]);
-    q = {mode, e, t, prompt:`Build the ${VTYPE[t][1].toLowerCase()} of root ${e.root.split(' ').join(' · ')} in Form ${ROMAN[e.form]}`, word:null, opts:vSh([e.w[t],...others]).map(w=>({k:w, label:w, ar:true})), ans:e.w[t]};
+    q = {mode, e, t, prompt:`Build the ${VTYPE[t][1].toLowerCase()} of root ${e.root.split(' ').join(' · ')} on the pattern ${VPAT[e.form][0]} (Form ${ROMAN[e.form]})`, word:null, opts:vSh([e.w[t],...others]).map(w=>({k:w, label:w, ar:true})), ans:e.w[t]};
   }
   vd.q=q; vd.pick=null;
 }
 function renderVerbs(){
   if(!vd.q) vNew();
   const q=vd.q, e=q.e, done=vd.pick!==null, right=done&&vd.pick===q.ans;
-  const fp=(f)=>`<button class="pill ${vd.forms.includes(f)?'on':''}" data-vf="${f}">${ROMAN[f]}</button>`;
+  const fp=(f)=>`<button class="pill ${vd.forms.includes(f)?'on':''}" data-vf="${f}"><span class="ar">${VPAT[f][0]}</span> <span class="small">${ROMAN[f]}</span></button>`;
   const mp=(m,l)=>`<button class="pill ${vd.mode===m?'on':''}" data-vm="${m}">${l}</button>`;
-  const table=`<table class="vtab"><thead><tr><th>Form</th><th>Past</th><th>Present</th><th>Maṣdar</th><th>Doer</th><th>Usual meaning</th></tr></thead><tbody>${VFORMS.map(f=>`<tr><td><b>${ROMAN[f]}</b></td>${VPAT[f].map(w=>`<td class="ar">${w==='(varies)'?'<span class="muted small">varies</span>':`<button class="vsay" onclick="say('${w}')">${w}</button>`}</td>`).join('')}<td class="small muted">${esc(VMEAN[f])}</td></tr>`).join('')}</tbody></table>`;
-  $('#app').innerHTML=`<div class="pagehead grain g3"><i class="bgl">صرف</i><span class="otag">Verb patterns</span><div class="ph-ar">أَوْزَانُ الْأَفْعَالِ</div><div class="ph-en">Forms I–X: past, present, maṣdar and doer</div></div>
+  const table=`<table class="vtab"><thead><tr><th>No.</th><th>Past</th><th>Present</th><th>Maṣdar</th><th>Doer</th><th>Usual meaning</th></tr></thead><tbody>${VFORMS.map(f=>`<tr><td><b>${ROMAN[f]}</b></td>${VPAT[f].map(w=>`<td class="ar">${w==='(varies)'?'<span class="muted small">varies</span>':`<button class="vsay" onclick="say('${w}')">${w}</button>`}</td>`).join('')}<td class="small muted">${esc(VMEAN[f])}</td></tr>`).join('')}</tbody></table>`;
+  $('#app').innerHTML=`<div class="pagehead grain g3"><i class="bgl">صرف</i><span class="otag">Verb patterns</span><div class="ph-ar">أَوْزَانُ الْأَفْعَالِ</div><div class="ph-en">The ten patterns (awzān): past, present, maṣdar and doer</div></div>
   <section class="panel rc-set"><div class="optgrid">
-    <div><label>Drill</label><div>${mp('form','Name the form')}${mp('type','Name the word type')}${mp('build','Build the word')}${mp('mix','Mixed')}</div></div>
-    <div><label>Forms</label><div>${VFORMS.map(fp).join('')}</div></div>
+    <div><label>Drill</label><div>${mp('form','Name the pattern')}${mp('type','Name the word type')}${mp('build','Build the word')}${mp('mix','Mixed')}</div></div>
+    <div><label>Patterns</label><div>${VFORMS.map(fp).join('')}</div></div>
   </div><p class="muted small" style="margin:12px 0 0">Score this session: <b>${S.vb.right}</b> / ${S.vb.total}. <button class="ghost" id="vtab" style="margin-left:8px">${vd.table?'Hide':'Show'} the pattern table</button></p>
   ${vd.table?table:''}</section>
   <section class="panel vq"><div class="vq-p">${esc(q.prompt)}</div>
     ${q.word?`<div class="vq-w ar">${tapAr(q.word)} <button class="vsay" onclick="say('${q.word}')" title="Listen">🔊</button></div>`:''}
-    <div class="vq-o">${q.opts.map(o=>{const cls=done?(o.k===q.ans?'right':o.k===vd.pick?'wrong':''):''; return `<button class="rc-o ${o.ar?'ar':''} ${cls}" data-vk="${esc(o.k)}" ${done?'disabled':''}>${esc(o.label)}${o.sub?`<span class="ar vsub">${o.sub}</span>`:''}</button>`;}).join('')}</div>
-    ${done?`<div class="vq-fb ${right?'ok':'no'}"><b>${right?'Correct!':'Not quite.'}</b> Root <span class="ar">${e.root.split(' ').join(' · ')}</span>, Form ${ROMAN[e.form]} (${esc(e.en)}):
+    <div class="vq-o">${q.opts.map(o=>{const cls=done?(o.k===q.ans?'right':o.k===vd.pick?'wrong':''):''; return `<button class="rc-o ${o.ar?'ar':''} ${cls}" data-vk="${esc(o.k)}" ${done?'disabled':''}>${esc(o.label)}${o.sub?`<span class="vsub">${o.sub}</span>`:''}</button>`;}).join('')}</div>
+    ${done?`<div class="vq-fb ${right?'ok':'no'}"><b>${right?'Correct!':'Not quite.'}</b> Root <span class="ar">${e.root.split(' ').join(' · ')}</span>, pattern <span class="ar">${VPAT[e.form][0]}</span> (Form ${ROMAN[e.form]}, ${esc(e.en)}):
       <div class="vq-row">${e.w.map((w,i)=>`<span class="wchip ${i===q.t?'on':''}"><span class="ar">${w}</span><em>${VTYPE[i][1].split(' (')[0]}</em></span>`).join('')}</div>
       <div class="muted small">Pattern: <span class="ar">${VPAT[e.form].filter(w=>w!=='(varies)').join(' – ')}</span> · ${esc(VMEAN[e.form])}</div></div>
       <div class="rpt-b"><span style="flex:1"></span><button class="cta" id="vnext">Next</button></div>`:''}

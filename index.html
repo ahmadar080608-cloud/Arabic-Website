@@ -669,6 +669,8 @@ header nav .sm{display:none}
 .vq-w{font-size:40px;text-align:center;margin:14px 0 18px}
 .vq-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
 .vq-o .rc-o.ar{font-size:22px}
+.vq-o .rc-o.ar{text-align:center}
+.vsub{display:block;font:12px Inter,system-ui,sans-serif;color:var(--muted,#777);margin-top:2px;direction:ltr}
 .vq-fb{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--bg)}
 .vq-fb.ok{border-left:4px solid #2e7d4f}.vq-fb.no{border-left:4px solid #b3412e}
 .vq-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
@@ -1507,6 +1509,10 @@ function openSettings(){
       <div class="sw" style="background:${a};color:${c}"><i style="background:${b};border:1px solid rgba(0,0,0,.1)"></i><i style="background:${c}"></i><span>${id==='autumn'?'🍂':'ع'}</span></div><div class="nm">${name}</div></button>`).join('')}</div>
     <h3>Arabic font</h3><div class="fonts">${FONTS.map(([f,n,d])=>`<button class="fontopt ${curFont()===f?'on':''}" data-f="${f}"><span class="fs" style="font-family:'${f}',serif">العَرَبِيَّةُ لُغَةُ القُرْآنِ</span><span class="fn">${n}</span><span class="fd">${d}</span></button>`).join('')}</div>
     <h3>Flashcards</h3><label><input type="checkbox" id="trS" ${opts.tr?'checked':''}> Show transliteration</label>
+    <h3>Read aloud</h3><div>${[['auto','This device’s Arabic voice (online voice if none)'],['online','Always the online voice']].map(([k,l])=>`<label style="display:block"><input type="radio" name="ttsM" value="${k}" ${(S.ttsMode||'auto')===k?'checked':''}> ${l}</label>`).join('')}
+      <label style="display:block;margin-top:6px">Speed <input type="range" id="ttsR" min="0.5" max="1.1" step="0.05" value="${S.ttsRate||0.85}"></label>
+      <button class="ghost" id="ttsT" style="margin-top:6px">🔊 Test: بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</button>
+      <p class="muted small">${(typeof TTS!=='undefined'&&TTS.voiceName())?'Voice on this device: '+esc(TTS.voiceName()):'No Arabic voice on this device, so the online voice is used. Check your volume, and on iPhone turn off silent mode.'}</p></div>
     <h3>Mistakes you’ve reported (${S.reports.length})</h3>${S.reports.length?`<div class="rlist">${S.reports.slice().reverse().map(r=>{const c=CARD_BY_ID[r.id]; return c?`<div><span class="ar">${esc(c.ar)}</span> <b>${esc(c.en)}</b> <span class="muted small">${S.fix[r.id]?'fixed on this device':'reported'}</span> <button class="ghost sm" data-ed="${r.id}">Edit</button></div>`:''}).join('')}</div>
       <button class="ghost" id="copyR" style="margin-top:8px">Copy all reports</button> <span class="muted small">— paste them to Claude to fix them for good</span>`:`<p class="muted small">Use “⚑ Report mistake” on any flashcard.</p>`}
     <p class="note" style="margin-top:16px">Settings are saved on this device.</p></div>`;
@@ -1516,6 +1522,9 @@ function openSettings(){
   bg.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
   bg.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>setFont(b.dataset.f));
   bg.querySelector('#trS').onchange=e=>{opts.tr=e.target.checked; render();};
+  bg.querySelectorAll('[name=ttsM]').forEach(r=>r.onchange=()=>{S.ttsMode=r.value; save();});
+  bg.querySelector('#ttsR').onchange=e=>{S.ttsRate=+e.target.value; save();};
+  bg.querySelector('#ttsT').onclick=()=>TTS.say('بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ');
   bg.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>openReport(+b.dataset.ed));
   const cp=bg.querySelector('#copyR'); if(cp) cp.onclick=()=>{ const t=S.reports.map(r=>{const c=CARD_BY_ID[r.id], o=ORIG[r.id]||c; return `Card #${r.id}: ${o.ar} — ${o.en} | problem: ${r.probs.join(', ')||'-'}${Object.keys(r.ch).length?' | should be: '+Object.entries(r.ch).map(([k,v])=>k+'='+(v||'none')).join(', '):''}${r.note?' | note: '+r.note:''}`}).join('\n');
     navigator.clipboard?.writeText(t).then(()=>toast('Copied — paste it to Claude'),()=>prompt('Copy this:',t)); };
