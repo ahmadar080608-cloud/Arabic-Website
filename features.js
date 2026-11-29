@@ -5,7 +5,13 @@ const TTS = (()=>{
   // 1) the device's own Arabic voice, if it has one; 2) otherwise an online Arabic voice
   const ok = 'speechSynthesis' in window;
   let voice = null, audio = null, gen = 0;
-  const pick = ()=>{ if(!ok) return; const v = speechSynthesis.getVoices(); voice = v.find(x=>/^ar[-_]SA/i.test(x.lang)) || v.find(x=>/^ar/i.test(x.lang)) || null; };
+  // known male Arabic voices (Windows, Edge, Apple); used first unless the learner chose another voice
+  const MALE=/naayf|hamed|shakir|taim|bassel|omar|moaz|jamal|rami|hedi|ali\b|saleh|fahed|laith|abdullah|maged|majed|tarik|male/i;
+  const FEMALE=/zariyah|salma|hoda|laila|layla|amany|mouna|sana|iman|amina|fatima|noura|rana|reem|aysha|mona|mariam|female/i;
+  const arVoices = ()=> ok ? speechSynthesis.getVoices().filter(x=>/^ar/i.test(x.lang)) : [];
+  const gender = v => MALE.test(v.name)?'male':FEMALE.test(v.name)?'female':'';
+  const pick = ()=>{ if(!ok) return; const v = arVoices();
+    voice = (S.ttsVoice && v.find(x=>x.name===S.ttsVoice)) || v.find(x=>gender(x)==='male' && /^ar[-_]SA/i.test(x.lang)) || v.find(x=>gender(x)==='male') || v.find(x=>/^ar[-_]SA/i.test(x.lang)) || v[0] || null; };
   if(ok){ pick(); speechSynthesis.onvoiceschanged = pick; }
   const clean = t => String(t).replace(/ﷺ/g,' صلى الله عليه وسلم ').replace(/[«»﴿﴾()*]/g,' ').replace(/۝/g,'، ').replace(/\s+/g,' ').trim();
   // short pieces: Chrome cuts off long utterances and the online voice takes ~200 characters at a time
@@ -38,7 +44,8 @@ const TTS = (()=>{
       } else online(parts, rate, my);
     },
     stop,
-    voiceName(){ pick(); return voice ? voice.name+' ('+voice.lang+')' : null; }
+    voiceName(){ pick(); return voice ? voice.name+' ('+voice.lang+')' : null; },
+    voices(){ pick(); return arVoices().map(v=>({name:v.name, lang:v.lang, g:gender(v), on:voice&&v.name===voice.name})); }
   };
 })();
 function say(t,e){ e&&e.stopPropagation(); TTS.say(t); }
