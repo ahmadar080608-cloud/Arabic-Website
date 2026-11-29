@@ -164,7 +164,7 @@ function renderHadith(){
     <div class="bk-h ar"><span class="hnum">${h.n}</span> ${tapAr(T(h.t[0]))}</div><div class="muted small" style="text-align:center;margin:-6px 0 10px">${esc(h.t[1])}</div>
     <div class="bk-text ar" dir="rtl">${h.a.map((p,k)=>`<p>${tapAr(T(p))}</p>${hd.en?`<p class="h-en" dir="ltr">${esc(h.e[k]||'')}</p>`:''}`).join('')}<p class="src">${tapAr(T(h.s))}</p></div>
     <div class="bk-notes"><div class="wp-rl">Key words</div><div class="rc-vocab">${h.v.map(([a,e])=>`<span class="wchip"><span class="ar">${esc(T(a))}</span><em>${esc(e)}</em></span>`).join('')}</div></div>
-    <p class="muted small">Tap any word for its meaning. The English is a close rendering written for this site.</p>
+    <p class="muted small">Tap any word for its meaning, or tap a word → <b>Translate a phrase</b> → the last word to translate several words together. The English is a close rendering written for this site.</p>
     <div class="rpt-b">${prev?`<button class="ghost" id="hP">‹ ${prev.n}</button>`:''}<span style="flex:1"></span>${next?`<button class="cta" id="hN">Next: ${next.n} ›</button>`:''}</div></section>`;
   hadithSwitch();
   $('#hBack').onclick=()=>{hd.n=null; TTS.stop(); renderHadith();};
@@ -250,7 +250,7 @@ function renderQuran(){
     ${q.n!==1?`<div class="q-bas ar">${tapAr('بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ')}</div>`:''}
     <div class="q-text">${ayat}</div>
     ${qr.en&&qTr[q.n]==='loading'?'<p class="muted small">Loading the translation…</p>':''}${qr.en&&qTr[q.n]==='err'?'<p class="muted small">Couldn’t load the translation — check your internet connection.</p>':''}
-    <p class="muted small">Tap any word for its meaning, root and form. Tap an āyah number to hear it. Recitation: Shaykh Manṣūr al-Sālimī. ${qr.en?'Translation: Saheeh International.':''}</p>
+    <p class="muted small">Tap any word for its meaning, root and form. To translate several words together, tap the first word → <b>Translate a phrase</b> → tap the last word. Tap an āyah number to hear it. Recitation: Shaykh Manṣūr al-Sālimī. ${qr.en?'Translation: Saheeh International.':''}</p>
     <div class="rpt-b">${prev?`<button class="ghost" id="qP">‹ ${esc(prev.en)}</button>`:''}<span style="flex:1"></span>${next?`<button class="cta" id="qN">Next: ${esc(next.en)} ›</button>`:''}</div></section>`;
   $('#qBack').onclick=()=>{ qStop(); qr.n=null; renderQuran(); };
   $('#qPlay').onclick=()=>{ if(qr.playing&&qr.playing.all){ qStop(); renderQuranBtn(); } else qPlay(q.n,1,true); };
@@ -271,7 +271,7 @@ function phraseStart(e){
   e&&e.stopPropagation();
   const el=popFor; if(!el) return;
   _closePop(); phClear(); phStart=el; el.classList.add('tw-ph0');
-  phHint?.remove(); phHint=document.createElement('div'); phHint.className='ph-hint'; phHint.textContent='Now tap the last word of the phrase (Esc to cancel)'; document.body.appendChild(phHint);
+  phHint?.remove(); phHint=document.createElement('div'); phHint.className='ph-hint'; phHint.textContent='Now tap the last word of the phrase (tap empty space to cancel)'; document.body.appendChild(phHint);
 }
 function phEnd(){ phStart=null; phHint?.remove(); phHint=null; }
 // the words between two tapped words, in reading order, inside the same passage

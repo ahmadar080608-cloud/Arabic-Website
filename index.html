@@ -660,9 +660,9 @@ header nav .sm{display:none}
 @media (max-width:560px){.bk-text{font-size:23px}.bk-text p.vs{grid-template-columns:1fr;gap:0;margin-bottom:10px}.bk-text p.vs span:first-child{text-align:right}.bk-text p.vs span:last-child{text-align:left}.shelf{grid-template-columns:1fr 1fr}.bookc{min-height:160px;padding:14px}.bookc .bk-ar{font-size:24px}}
 
 /* verb drill, ḥadīth reader, read-aloud */
-.wp-ph{display:block;width:100%;margin-top:10px;border:1px dashed var(--line);background:none;color:inherit;border-radius:10px;padding:7px;font:600 13px Inter,sans-serif;cursor:pointer}.wp-ph:hover{background:rgba(185,130,43,.1)}
+.wp-ph{display:block;width:100%;margin:10px 0 4px;border:0;background:var(--accent,#b9822b);color:#fff;border-radius:12px;padding:10px;font:700 14px Inter,sans-serif;cursor:pointer}.wp-ph:hover{filter:brightness(1.08)}
 .tw.tw-ph{background:rgba(70,130,180,.22);border-radius:0}.tw.tw-ph0{background:rgba(70,130,180,.4)}
-.ph-ar{font-size:26px;line-height:1.7;text-align:right;font-family:var(--arfont);margin:0 0 8px}
+#wpop .ph-ar{font-size:26px;line-height:1.7;text-align:right;font-family:var(--arfont);margin:0 0 8px}
 .ph-tr{font-size:17px;font-weight:700;line-height:1.4;border-top:1px solid var(--line);padding-top:10px}.ph-src{font-size:12px;color:var(--muted);margin:3px 0 8px}
 .ph-ww{border-top:1px solid var(--line);padding-top:8px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}.ph-ww .ar{font-size:20px;text-align:right}.ph-ww span{font-size:14px}
 .ph-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;background:#234;color:#fff;padding:9px 16px;border-radius:20px;font:600 14px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)}
@@ -713,16 +713,16 @@ header nav .sm{display:none}
   </nav>
 </div></header>
 <main id="app"></main>
-<script src="cards.js?v=202611292339"></script>
-<script src="sentences.js?v=202611292339"></script>
-<script src="gen.js?v=202611292339"></script>
-<script src="generator.js?v=202611292339"></script>
-<script src="comprehension.js?v=202611292339"></script>
-<script src="passages.js?v=202611292339"></script>
-<script src="dict.js?v=202611292339"></script>
-<script src="lookup.js?v=202611292339"></script>
-<script src="arbain.js?v=202611292339"></script>
-<script src="quran.js?v=202611292339"></script>
+<script src="cards.js?v=202611292350"></script>
+<script src="sentences.js?v=202611292350"></script>
+<script src="gen.js?v=202611292350"></script>
+<script src="generator.js?v=202611292350"></script>
+<script src="comprehension.js?v=202611292350"></script>
+<script src="passages.js?v=202611292350"></script>
+<script src="dict.js?v=202611292350"></script>
+<script src="lookup.js?v=202611292350"></script>
+<script src="arbain.js?v=202611292350"></script>
+<script src="quran.js?v=202611292350"></script>
 <script>
 const CARDS = window.CARDS;
 const ORDER = ["People & Family","School & Classroom","Home & Furniture","Kitchen & Table","Food & Drink","Body","Clothes & Accessories","Numbers, Ordinals & Clock","Time & Days","Weather & Seasons","Nature & the Outdoors","Animals & Insects","Transport & Cars","Play & Sport","Post & Mail","Travel & Immigration","Office & Business","Verbs","Verbal Nouns (Maṣdar)","Ism Fāʿil (Doers)","Adjectives","Colours","Pronouns & Pointing Words","Question Words","Prepositions & Particles","Common Phrases"];
@@ -1252,11 +1252,11 @@ function showWord(el){
   const ending = /[\u064F\u064C]$/.test(word.replace(/[،.:!؟?]/g,''))?'u':/[\u064E\u064B]ا?$/.test(word.replace(/[،.:!؟?]/g,''))?'a':/[\u0650\u064D]$/.test(word.replace(/[،.:!؟?]/g,''))?'i':'';
   pop.innerHTML=`<button class="wp-x" aria-label="Close">×</button>
     <div class="wp-w ar">${esc(word.replace(/[،.:!؟?«»]/g,''))} <button class="wp-say" title="Listen" onclick="say(this.dataset.t,event)" data-t="${esc(word.replace(/[،.:!؟?«»]/g,''))}">🔊</button></div>
+    <button class="wp-ph" onclick="phraseStart(event)">↔ Translate a phrase starting here</button>
     ${parts.length?`<div class="wp-parts">${parts.map(p=>`<span><b class="ar">${esc(p[0])}</b> ${esc(p[1])}</span>`).join('')}</div>`:''}
     ${ents.length?ents.map((e,i)=>`<div class="wp-e ${i?'alt':''}"><div class="wp-m">${esc(e.e)}</div>${!exact||e.a.replace(/[،.:!؟?]/g,'')!==word.replace(/[،.:!؟?«»]/g,'')?`<div class="wp-h"><span class="ar">${esc(e.a)}</span></div>`:''}${note(e)?`<div class="wp-n">${esc(note(e))}</div>`:''}</div>`).join('')
       :`<div class="wp-e"><div class="wp-m">Not in the dictionary yet</div><div class="wp-n">Let me know this word and I’ll add it.</div></div>`}
     ${rootHtml}
-    <button class="wp-ph" onclick="phraseStart(event)">↔ Translate a phrase from here</button>
     ${card?`<div class="wp-deck"><span>In your deck · ${esc(card.cat)}${card.ln>=1&&card.ln<100?` · Lesson ${card.ln}`:''}</span>${card.aud?`<button class="wp-play" data-aud="${card.aud}">▶ Listen</button>`:''}</div>`:''}`;
   pop.classList.add('on');
   const b=el.getBoundingClientRect(), W=innerWidth;
@@ -1360,7 +1360,7 @@ function renderBooks(){
     <div class="bk-h ar">${tapAr(T(c.title))}</div>
     <div class="bk-text ar" dir="rtl">${c.blocks.map(x=>x.h?`<h3 class="ar">${tapAr(T(x.h))}</h3>`:x.l?`<p class="ln">${tapAr(T(x.l))}</p>`:x.v?`<p class="vs"><span>${tapAr(T(x.v[0]))}</span><span>${tapAr(T(x.v[1]))}</span></p>`:x.s?`<p class="src">${tapAr(T(x.s))}</p>`:`<p>${tapAr(T(x.p))}</p>`).join('')}</div>
     ${c.notes&&c.notes.length?`<div class="bk-notes"><div class="wp-rl">Notes from the book</div>${c.notes.map(n=>`<div class="ar" dir="rtl"><b>${tapAr(T(n[0]))}</b>: ${tapAr(T(n[1]))}</div>`).join('')}</div>`:''}
-    <p class="muted small">Tap any word for its meaning, root and form.</p>
+    <p class="muted small">Tap any word for its meaning, root and form. To translate several words together, tap the first word → <b>Translate a phrase</b> → tap the last word (or drag across the words with the mouse).</p>
     <div class="rpt-b">${prev?`<button class="ghost" id="bkP">‹ Previous</button>`:''}<span style="flex:1"></span>${next?`<button class="cta" id="bkN">Next chapter ›</button>`:''}</div></section>`;
   hadithSwitch();
   if(bk.q){ $('#bkBack').textContent='← Back to the sūrah'; $('#bkBack').onclick=()=>{ bk.q=null; bk.book=null; bk.ch=null; rc.tab='q'; renderReading(); scrollTo(0,0); }; } else
@@ -1573,7 +1573,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 
 go('home');
 </script>
-<script src="features.js?v=202611292339"></script>
-<script type="module" src="account.js?v=202611292339"></script>
+<script src="features.js?v=202611292350"></script>
+<script type="module" src="account.js?v=202611292350"></script>
 </body>
 </html>
