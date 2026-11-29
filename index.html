@@ -660,6 +660,12 @@ header nav .sm{display:none}
 @media (max-width:560px){.bk-text{font-size:23px}.bk-text p.vs{grid-template-columns:1fr;gap:0;margin-bottom:10px}.bk-text p.vs span:first-child{text-align:right}.bk-text p.vs span:last-child{text-align:left}.shelf{grid-template-columns:1fr 1fr}.bookc{min-height:160px;padding:14px}.bookc .bk-ar{font-size:24px}}
 
 /* verb drill, ḥadīth reader, read-aloud */
+.wp-ph{display:block;width:100%;margin-top:10px;border:1px dashed var(--line);background:none;color:inherit;border-radius:10px;padding:7px;font:600 13px Inter,sans-serif;cursor:pointer}.wp-ph:hover{background:rgba(185,130,43,.1)}
+.tw.tw-ph{background:rgba(70,130,180,.22);border-radius:0}.tw.tw-ph0{background:rgba(70,130,180,.4)}
+.ph-ar{font-size:26px;line-height:1.7;text-align:right;font-family:var(--arfont);margin:0 0 8px}
+.ph-tr{font-size:17px;font-weight:700;line-height:1.4;border-top:1px solid var(--line);padding-top:10px}.ph-src{font-size:12px;color:var(--muted);margin:3px 0 8px}
+.ph-ww{border-top:1px solid var(--line);padding-top:8px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}.ph-ww .ar{font-size:20px;text-align:right}.ph-ww span{font-size:14px}
+.ph-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;background:#234;color:#fff;padding:9px 16px;border-radius:20px;font:600 14px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .wp-say,.vsay{border:0;background:none;cursor:pointer;font-size:.6em;vertical-align:middle;padding:2px 4px;color:inherit}
 .vsay{font-size:inherit;font-family:inherit}
 .vtab{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
@@ -707,16 +713,16 @@ header nav .sm{display:none}
   </nav>
 </div></header>
 <main id="app"></main>
-<script src="cards.js?v=202611292334"></script>
-<script src="sentences.js?v=202611292334"></script>
-<script src="gen.js?v=202611292334"></script>
-<script src="generator.js?v=202611292334"></script>
-<script src="comprehension.js?v=202611292334"></script>
-<script src="passages.js?v=202611292334"></script>
-<script src="dict.js?v=202611292334"></script>
-<script src="lookup.js?v=202611292334"></script>
-<script src="arbain.js?v=202611292334"></script>
-<script src="quran.js?v=202611292334"></script>
+<script src="cards.js?v=202611292339"></script>
+<script src="sentences.js?v=202611292339"></script>
+<script src="gen.js?v=202611292339"></script>
+<script src="generator.js?v=202611292339"></script>
+<script src="comprehension.js?v=202611292339"></script>
+<script src="passages.js?v=202611292339"></script>
+<script src="dict.js?v=202611292339"></script>
+<script src="lookup.js?v=202611292339"></script>
+<script src="arbain.js?v=202611292339"></script>
+<script src="quran.js?v=202611292339"></script>
 <script>
 const CARDS = window.CARDS;
 const ORDER = ["People & Family","School & Classroom","Home & Furniture","Kitchen & Table","Food & Drink","Body","Clothes & Accessories","Numbers, Ordinals & Clock","Time & Days","Weather & Seasons","Nature & the Outdoors","Animals & Insects","Transport & Cars","Play & Sport","Post & Mail","Travel & Immigration","Office & Business","Verbs","Verbal Nouns (Maṣdar)","Ism Fāʿil (Doers)","Adjectives","Colours","Pronouns & Pointing Words","Question Words","Prepositions & Particles","Common Phrases"];
@@ -1250,6 +1256,7 @@ function showWord(el){
     ${ents.length?ents.map((e,i)=>`<div class="wp-e ${i?'alt':''}"><div class="wp-m">${esc(e.e)}</div>${!exact||e.a.replace(/[،.:!؟?]/g,'')!==word.replace(/[،.:!؟?«»]/g,'')?`<div class="wp-h"><span class="ar">${esc(e.a)}</span></div>`:''}${note(e)?`<div class="wp-n">${esc(note(e))}</div>`:''}</div>`).join('')
       :`<div class="wp-e"><div class="wp-m">Not in the dictionary yet</div><div class="wp-n">Let me know this word and I’ll add it.</div></div>`}
     ${rootHtml}
+    <button class="wp-ph" onclick="phraseStart(event)">↔ Translate a phrase from here</button>
     ${card?`<div class="wp-deck"><span>In your deck · ${esc(card.cat)}${card.ln>=1&&card.ln<100?` · Lesson ${card.ln}`:''}</span>${card.aud?`<button class="wp-play" data-aud="${card.aud}">▶ Listen</button>`:''}</div>`:''}`;
   pop.classList.add('on');
   const b=el.getBoundingClientRect(), W=innerWidth;
@@ -1566,7 +1573,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 
 go('home');
 </script>
-<script src="features.js?v=202611292334"></script>
-<script type="module" src="account.js?v=202611292334"></script>
+<script src="features.js?v=202611292339"></script>
+<script type="module" src="account.js?v=202611292339"></script>
 </body>
 </html>

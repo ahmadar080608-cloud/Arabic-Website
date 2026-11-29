@@ -260,3 +260,74 @@ function renderQuran(){
   if(prev) $('#qP').onclick=()=>{ qStop(); qr.n=prev.n; renderQuran(); scrollTo(0,0); };
   if(next) $('#qN').onclick=()=>{ qStop(); qr.n=next.n; renderQuran(); scrollTo(0,0); };
 }
+
+// ---------- translate a phrase (several words together) ----------
+// Two ways: tap a word → "Translate a phrase from here" → tap the last word; or select the words by dragging.
+let phStart=null, phHint=null;
+const phClear=()=>document.querySelectorAll('.tw-ph,.tw-ph0').forEach(x=>x.classList.remove('tw-ph','tw-ph0'));
+const _closePop=closePop;
+closePop=function(){ _closePop(); phClear(); };
+function phraseStart(e){
+  e&&e.stopPropagation();
+  const el=popFor; if(!el) return;
+  _closePop(); phClear(); phStart=el; el.classList.add('tw-ph0');
+  phHint?.remove(); phHint=document.createElement('div'); phHint.className='ph-hint'; phHint.textContent='Now tap the last word of the phrase (Esc to cancel)'; document.body.appendChild(phHint);
+}
+function phEnd(){ phStart=null; phHint?.remove(); phHint=null; }
+// the words between two tapped words, in reading order, inside the same passage
+function phSpan(a,b){
+  let box=a.parentElement; while(box&&!box.contains(b)) box=box.parentElement;
+  if(!box) return [a];
+  const all=[...box.querySelectorAll('.tw')]; let i=all.indexOf(a), j=all.indexOf(b); if(i>j) [i,j]=[j,i];
+  return all.slice(i,j+1).slice(0,40);
+}
+const phClean=w=>w.replace(/[،.:!؟?؛«»"()﴿﴾۝–—…\d٠-٩]/g,'').trim();
+const phCache={};
+async function phTranslate(text){
+  if(phCache[text]) return phCache[text];
+  const u='https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q='+encodeURIComponent(text);
+  const r=await fetch(u); if(!r.ok) throw 0; const j=await r.json();
+  return phCache[text]=(j[0]||[]).map(x=>x[0]).join('').trim();
+}
+function phShow(words){
+  if(words.length<2){ if(words[0]) showWord(words[0]); return; }
+  _closePop(); phClear();
+  words.forEach((w,k)=>w.classList.add(k?'tw-ph':'tw-ph0'));
+  const ar=words.map(w=>phClean(w.textContent)).filter(Boolean).join(' ');
+  const rows=words.map(w=>{ const t=phClean(w.textContent); if(!t) return '';
+    const r=bookLookup(w.textContent)||lookupWord(w.textContent); const e=r&&r.entries&&r.entries[0];
+    const pre=r&&r.parts&&r.parts.length?r.parts.map(p=>p[1]).join(' + ')+' + ':'';
+    return `<b class="ar">${esc(t)}</b><span>${e?esc(pre+e.e):'<i class="muted">not in the dictionary yet</i>'}</span>`; }).join('');
+  pop.innerHTML=`<button class="wp-x" aria-label="Close">×</button>
+    <div class="ph-ar ar">${esc(ar)} <button class="wp-say" title="Listen" onclick="say(this.dataset.t,event)" data-t="${esc(ar)}">🔊</button></div>
+    <div class="ph-tr" id="phTr">Translating…</div><div class="ph-src">Machine translation (Google): a rough guide, not a tafsīr</div>
+    <div class="ph-ww">${rows}</div>`;
+  pop.classList.add('on');
+  const b=words[0].getBoundingClientRect(), W=innerWidth;
+  if(W<600){ pop.style.left='';pop.style.top=''; pop.classList.add('sheet'); }
+  else { pop.classList.remove('sheet'); const pw=Math.min(380,W-24); pop.style.width=pw+'px';
+    let x=b.left+b.width/2-pw/2; x=Math.max(12,Math.min(W-pw-12,x)); pop.style.left=x+'px';
+    const below=b.bottom+10, h=pop.offsetHeight; pop.style.top=(below+h>innerHeight-10? Math.max(10,b.top-h-10):below)+'px'; }
+  pop.querySelector('.wp-x').onclick=closePop;
+  popFor=words[0];
+  phTranslate(ar).then(t=>{ const d=document.getElementById('phTr'); if(d) d.textContent=t||'—'; })
+    .catch(()=>{ const d=document.getElementById('phTr'); if(d){ d.textContent='Couldn’t reach the translator (needs internet). The word-by-word meanings are below.'; d.style.fontWeight='400'; d.style.fontSize='14px'; } });
+}
+// second tap while choosing a phrase
+document.addEventListener('click',e=>{
+  if(!phStart) return;
+  const t=e.target.closest('.tw'); e.stopPropagation(); e.preventDefault();
+  const a=phStart; phEnd();
+  if(t) phShow(phSpan(a,t)); else phClear();
+},true);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&phStart){ phEnd(); phClear(); } });
+// selecting the words by dragging (mouse) or long-press (phone)
+let phSelT=null;
+function phFromSelection(){
+  const sel=getSelection(); if(!sel||sel.isCollapsed||!sel.rangeCount) return;
+  const rg=sel.getRangeAt(0), root=rg.commonAncestorContainer.nodeType===1?rg.commonAncestorContainer:rg.commonAncestorContainer.parentElement;
+  const ws=[...(root.closest('.tw')?[root.closest('.tw')]:root.querySelectorAll('.tw'))].filter(w=>sel.containsNode(w,true));
+  if(ws.length>=2){ sel.removeAllRanges(); phShow(ws); }
+}
+document.addEventListener('mouseup',e=>{ if(e.target.closest('#wpop')) return; setTimeout(phFromSelection,10); });
+document.addEventListener('selectionchange',()=>{ if(!('ontouchstart' in window)) return; clearTimeout(phSelT); phSelT=setTimeout(phFromSelection,700); });
