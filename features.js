@@ -138,17 +138,17 @@ function renderVerbs(){
 }
 
 // ---------- al-Arbaʿūn al-Nawawiyyah reader ----------
-let hd = {n:null, en:false, tash:true};
+let hd = {n:null, en:false, tash:true, src:'n'};
 function renderHadith(){
   curGloss=window.ARBAIN_GLOSS||null;
   const H=window.ARBAIN||[], T=t=>hd.tash?t:stripT(t);
   S.hdRead=S.hdRead||[];
-  const head=`<div class="pagehead grain g2"><i class="bgl">حديث</i><span class="otag">Comprehension</span><div class="ph-ar">الْأَرْبَعُونَ النَّوَوِيَّةُ</div><div class="ph-en">Imam al-Nawawī’s Forty Ḥadīth</div></div>${readTabs('h')}`;
+  const head=hadithHead();
   if(!hd.n){
     $('#app').innerHTML=head+`<section class="panel"><p class="muted small" style="margin-top:0">${S.hdRead.length} of ${H.length} read. Tap a ḥadīth to read it; tap any word for its meaning.</p>
       <ol class="chlist hlist">${H.map(h=>`<li><button data-h="${h.n}"><span class="hn">${h.n}</span><span class="ar">${esc(h.t[0])}</span><span class="muted small">${esc(h.t[1])}${S.hdRead.includes(h.n)?' · ✓ read':''}</span></button></li>`).join('')}</ol></section>`;
     document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{hd.n=+b.dataset.h; hd.en=false; renderHadith(); scrollTo(0,0);});
-    return;
+    hadithSwitch(); return;
   }
   const i=H.findIndex(h=>h.n===hd.n), h=H[i], prev=H[i-1], next=H[i+1];
   if(!S.hdRead.includes(h.n)){ S.hdRead.push(h.n); save(); }
@@ -159,10 +159,89 @@ function renderHadith(){
     <div class="bk-notes"><div class="wp-rl">Key words</div><div class="rc-vocab">${h.v.map(([a,e])=>`<span class="wchip"><span class="ar">${esc(T(a))}</span><em>${esc(e)}</em></span>`).join('')}</div></div>
     <p class="muted small">Tap any word for its meaning. The English is a close rendering written for this site.</p>
     <div class="rpt-b">${prev?`<button class="ghost" id="hP">‹ ${prev.n}</button>`:''}<span style="flex:1"></span>${next?`<button class="cta" id="hN">Next: ${next.n} ›</button>`:''}</div></section>`;
+  hadithSwitch();
   $('#hBack').onclick=()=>{hd.n=null; TTS.stop(); renderHadith();};
   $('#hT').onclick=()=>{hd.tash=!hd.tash; const y=scrollY; renderHadith(); scrollTo(0,y);};
   $('#hE').onclick=()=>{hd.en=!hd.en; const y=scrollY; renderHadith(); scrollTo(0,y);};
   $('#hSay').onclick=()=>TTS.say(h.a.join(' '));
   if(prev) $('#hP').onclick=()=>{hd.n=prev.n; TTS.stop(); renderHadith(); scrollTo(0,0);};
   if(next) $('#hN').onclick=()=>{hd.n=next.n; TTS.stop(); renderHadith(); scrollTo(0,0);};
+}
+
+
+// ---------- Ḥadīth tab: al-Arbaʿīn al-Nawawiyyah and Jawāmiʿ al-Akhbār ----------
+function hadithHead(){
+  const j=hd.src==='j';
+  return `<div class="pagehead grain g2"><i class="bgl">حديث</i><span class="otag">Ḥadīth</span><div class="ph-ar">${j?'جَوَامِعُ الْأَخْبَارِ':'الْأَرْبَعُونَ النَّوَوِيَّةُ'}</div><div class="ph-en">${j?'Al-Saʿdī’s Jawāmiʿ al-Akhbār, with his commentary':'Imam al-Nawawī’s Forty Ḥadīth'}</div></div>${readTabs('h')}
+  <div class="hsw"><button class="pill ${j?'':'on'}" data-hs="n">The Forty (al-Nawawī)</button><button class="pill ${j?'on':''}" data-hs="j">Jawāmiʿ al-Akhbār (al-Saʿdī)</button></div>`;
+}
+function hadithSwitch(){ document.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{ TTS.stop(); hd.src=b.dataset.hs; if(hd.src==='j'){ bk.ch=null; } else { bk.h=false; } renderReading(); scrollTo(0,0); }); }
+function renderJawami(){
+  const id='jawami-akhbar';
+  if(S.books[id]){ bk.h=true; bk.book=id; return renderBooks(); }
+  curGloss=null; bk.h=false;
+  $('#app').innerHTML=hadithHead()+`<section class="panel"><p>Jawāmiʿ al-Akhbār is one of your locked books. Type your password once and it opens here and in My books.</p><button class="cta" id="jwU">🔒 Unlock your books</button></section>`;
+  hadithSwitch();
+  $('#jwU').onclick=async()=>{ await unlockLibrary(); if(S.books[id]) renderReading(); };
+}
+
+// ---------- Qurʾān: al-Fātiḥah and Juzʾ ʿAmma ----------
+let qr={n:null, en:true, playing:null};
+const AR_N=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const qAud=(s,a)=>`https://everyayah.com/data/Alafasy_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
+const qTr={};  // Saheeh International, loaded from api.alquran.cloud when a sūrah is opened
+function qLoadTr(n){
+  if(qTr[n]) return;
+  qTr[n]='loading';
+  fetch(`https://api.alquran.cloud/v1/surah/${n}/en.sahih`).then(r=>r.json()).then(j=>{ qTr[n]=j.data.ayahs.map(a=>a.text); if(rc.tab==='q'&&qr.n===n){ const y=scrollY; renderQuran(); scrollTo(0,y);} })
+    .catch(()=>{ qTr[n]='err'; if(rc.tab==='q'&&qr.n===n) renderQuran(); });
+}
+let qAudio=null;
+function qStop(){ if(qAudio){ qAudio.pause(); qAudio=null; } qr.playing=null; document.querySelectorAll('.qa.now').forEach(x=>x.classList.remove('now')); }
+function qPlay(s,from,all){
+  qStop(); TTS.stop();
+  const Q=(window.QURAN||[]).find(x=>x.n===s); if(!Q) return;
+  let a=from; qr.playing={s,all};
+  const go=()=>{
+    if(!qr.playing||qr.playing.s!==s) return;
+    if(a>Q.a.length){ qStop(); renderQuranBtn(); return; }
+    document.querySelectorAll('.qa.now').forEach(x=>x.classList.remove('now'));
+    const el=document.querySelector(`.qa[data-a="${a}"]`); if(el){ el.classList.add('now'); el.scrollIntoView({block:'center',behavior:'smooth'}); }
+    qAudio=new Audio(qAud(s,a)); qAudio.onended=()=>{ if(!all){ qStop(); renderQuranBtn(); return; } a++; go(); };
+    qAudio.onerror=()=>{ qStop(); renderQuranBtn(); toast('Couldn’t load the recitation — check your internet connection'); };
+    qAudio.play().catch(()=>{});
+  };
+  go(); renderQuranBtn();
+}
+function renderQuranBtn(){ const b=$('#qPlay'); if(b) b.textContent=qr.playing&&qr.playing.all?'⏸ Stop':'▶ Play the sūrah'; }
+function renderQuran(){
+  const Q=window.QURAN||[]; curGloss=window.QURAN_GLOSS||null; S.qRead=S.qRead||[];
+  const head=`<div class="pagehead grain g1"><i class="bgl">قرآن</i><span class="otag">Qurʾān</span><div class="ph-ar">جُزْءُ عَمَّ</div><div class="ph-en">Al-Fātiḥah and Juzʾ ʿAmma — tap any word for its meaning, root and form</div></div>${readTabs('q')}`;
+  if(!qr.n){
+    qStop();
+    $('#app').innerHTML=head+`<section class="panel"><p class="muted small" style="margin-top:0">${S.qRead.length} of ${Q.length} sūrahs read.${S.qPos?' Last read: '+esc((Q.find(x=>x.n===S.qPos)||{}).en||''):''}</p>
+      <ol class="chlist qlist">${Q.map(x=>`<li><button data-q="${x.n}"><span class="hn">${x.n}</span><span class="ar">سُورَةُ ${esc(x.ar)}</span><span class="muted small">${esc(x.en)} · ${x.a.length} āyāt${S.qRead.includes(x.n)?' · ✓':''}</span></button></li>`).join('')}</ol></section>`;
+    document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ qr.n=+b.dataset.q; renderQuran(); scrollTo(0,0); });
+    return;
+  }
+  const i=Q.findIndex(x=>x.n===qr.n), q=Q[i], prev=Q[i-1], next=Q[i+1];
+  if(S.qPos!==q.n||!S.qRead.includes(q.n)){ S.qPos=q.n; if(!S.qRead.includes(q.n)) S.qRead.push(q.n); save(); }
+  if(qr.en) qLoadTr(q.n);
+  const tr=Array.isArray(qTr[q.n])?qTr[q.n]:null, taf=S.books['tafsir-saadi']&&S.books['tafsir-saadi'].chapters.find(c=>c.id==='ts-'+q.n);
+  const ayat=q.a.map((t,k)=>`<div class="qa" data-a="${k+1}"><p class="ar" dir="rtl">${tapAr(t)} <button class="qn" data-p="${k+1}" title="Play this āyah">${AR_N(k+1)}</button></p>${qr.en&&tr?`<p class="q-en">${k+1}. ${esc(tr[k]||'')}</p>`:''}</div>`).join('');
+  $('#app').innerHTML=head+`<section class="panel bk-read"><div class="bk-top"><button class="ghost" id="qBack">← All sūrahs</button><span style="flex:1"></span>
+      <button class="pill" id="qPlay">▶ Play the sūrah</button><button class="pill ${qr.en?'on':''}" id="qE">${qr.en?'✓ ':''}English</button>${taf?'<button class="pill" id="qTaf">Tafsīr al-Saʿdī</button>':''}</div>
+    <div class="bk-h ar">سُورَةُ ${esc(q.ar)}</div><div class="muted small" style="text-align:center;margin:-6px 0 10px">${q.n}. ${esc(q.en)} · ${q.a.length} āyāt</div>
+    ${q.n!==1?`<div class="q-bas ar">${tapAr('بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ')}</div>`:''}
+    <div class="q-text">${ayat}</div>
+    ${qr.en&&qTr[q.n]==='loading'?'<p class="muted small">Loading the translation…</p>':''}${qr.en&&qTr[q.n]==='err'?'<p class="muted small">Couldn’t load the translation — check your internet connection.</p>':''}
+    <p class="muted small">Tap any word for its meaning, root and form. Tap an āyah number to hear it. Recitation: Mishary al-ʿAfāsy. ${qr.en?'Translation: Saheeh International.':''}</p>
+    <div class="rpt-b">${prev?`<button class="ghost" id="qP">‹ ${esc(prev.en)}</button>`:''}<span style="flex:1"></span>${next?`<button class="cta" id="qN">Next: ${esc(next.en)} ›</button>`:''}</div></section>`;
+  $('#qBack').onclick=()=>{ qStop(); qr.n=null; renderQuran(); };
+  $('#qPlay').onclick=()=>{ if(qr.playing&&qr.playing.all){ qStop(); renderQuranBtn(); } else qPlay(q.n,1,true); };
+  $('#qE').onclick=()=>{ qr.en=!qr.en; const y=scrollY; renderQuran(); scrollTo(0,y); };
+  if(taf) $('#qTaf').onclick=()=>{ qStop(); rc.tab='b'; bk.h=false; bk.book='tafsir-saadi'; bk.ch='ts-'+q.n; renderReading(); scrollTo(0,0); };
+  document.querySelectorAll('.qn').forEach(b=>b.onclick=e=>{ e.stopPropagation(); qPlay(q.n,+b.dataset.p,false); });
+  if(prev) $('#qP').onclick=()=>{ qStop(); qr.n=prev.n; renderQuran(); scrollTo(0,0); };
+  if(next) $('#qN').onclick=()=>{ qStop(); qr.n=next.n; renderQuran(); scrollTo(0,0); };
 }

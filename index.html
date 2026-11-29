@@ -680,6 +680,16 @@ header nav .sm{display:none}
 .hlist .hn{grid-row:span 2;font-weight:700;color:var(--muted);text-align:center}
 .hnum{display:inline-block;min-width:1.6em;font-size:.7em;color:var(--muted)}
 .h-en{font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.6;color:var(--muted);text-align:left;margin:-4px 0 14px}
+/* plain colour: no grain texture on coloured panels */
+.grain::after,.cover::before{display:none!important}
+.hsw{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 16px}
+.q-text .qa{padding:6px 8px;border-radius:12px;transition:background .2s}.q-text .qa.now{background:var(--accent-soft,rgba(224,96,63,.15))}
+.q-text p.ar{font-size:30px;line-height:2.2;text-align:right;margin:0}
+.q-text .q-en{font-size:15px;line-height:1.6;color:var(--muted);margin:2px 0 10px}
+.qn{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;padding:0 .3em;border:1.5px solid var(--accent,#e0603f);border-radius:999px;background:none;color:var(--accent,#e0603f);font:inherit;font-size:.6em;cursor:pointer;vertical-align:middle}
+.q-bas{text-align:center;font-size:28px;margin:4px 0 14px}
+@media (max-width:560px){.q-text p.ar{font-size:25px}}
+.plsay{border:0;background:none;cursor:pointer;font-size:18px;vertical-align:middle;opacity:.75;padding:0 4px}.plsay:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -706,6 +716,7 @@ header nav .sm{display:none}
 <script src="dict.js"></script>
 <script src="lookup.js"></script>
 <script src="arbain.js"></script>
+<script src="quran.js"></script>
 <script>
 const CARDS = window.CARDS;
 const ORDER = ["People & Family","School & Classroom","Home & Furniture","Kitchen & Table","Food & Drink","Body","Clothes & Accessories","Numbers, Ordinals & Clock","Time & Days","Weather & Seasons","Nature & the Outdoors","Animals & Insects","Transport & Cars","Play & Sport","Post & Mail","Travel & Immigration","Office & Business","Verbs","Verbal Nouns (Maṣdar)","Ism Fāʿil (Doers)","Adjectives","Colours","Pronouns & Pointing Words","Question Words","Prepositions & Particles","Common Phrases"];
@@ -930,10 +941,10 @@ function renderStudy(){
   const front=isG||opts.dir==='ar-en';
   let face='';
   const img=c.img?`<img src="${c.img}" alt="">`:'';
-  const arBlock=`<div class="ar big">${esc(c.ar)}</div>${c.pl?`<div class="plural-l">Plural</div><div class="ar plural">${esc(c.pl)}</div>`:''}${opts.tr&&c.tr?`<div class="tr">${esc(c.tr)}</div>`:''}`;
+  const arBlock=`<div class="ar big">${esc(c.ar)}</div>${c.pl?`<div class="plural-l">Plural</div><div class="ar plural">${esc(c.pl)} <button class="plsay" onclick="say(this.dataset.t,event)" data-t="${esc(c.pl.split(/\s*\/\s*/)[0])}" title="Read the plural aloud">🔊</button></div>`:''}${opts.tr&&c.tr?`<div class="tr">${esc(c.tr)}</div>`:''}`;
   const enBlock=`<div class="en">${esc(c.en)} ${gTag(c)}</div>`;
   if(isG){
-    face=`${img}<div class="ar big">${esc(c.ar)}</div>${sess.answered?`${c.pl?`<div class="plural-l">Plural</div><div class="ar plural">${esc(c.pl)}</div>`:''}<hr>${enBlock}${gBadge(c.g)}`:`<div class="hint" style="position:static;margin-top:10px">Is this word masculine or feminine?</div>`}`;
+    face=`${img}<div class="ar big">${esc(c.ar)}</div>${sess.answered?`${c.pl?`<div class="plural-l">Plural</div><div class="ar plural">${esc(c.pl)} <button class="plsay" onclick="say(this.dataset.t,event)" data-t="${esc(c.pl.split(/\s*\/\s*/)[0])}" title="Read the plural aloud">🔊</button></div>`:''}<hr>${enBlock}${gBadge(c.g)}`:`<div class="hint" style="position:static;margin-top:10px">Is this word masculine or feminine?</div>`}`;
   } else if(!sess.flipped){
     face= front? `${img}${arBlock}` : `${img}${enBlock}`;
     face+=`<div class="hint">Tap to flip</div>`;
@@ -1077,7 +1088,7 @@ function sbCanGen(){ for(let i=0;i<3;i++) if(sbGen()) return true; return false;
 function sbCountFor(d,len){const o={...sbo}; sbo={...sbo,d,len}; const n=sbPool().length+(sbCanGen()?1:0); sbo=o; return n?'✓':'none';}
 function renderSentences(){
   const pool=sbPool(), gen=sbCanGen(), any=pool.length||gen;
-  const ready = gen ? `New sentences every time${pool.length?` · plus ${pool.length} hand-written`:''}` : `${pool.length} ${sbo.len==='p'?'paragraph':'sentence'}${pool.length===1?'':'s'} ready`;
+  const ready = gen ? '' : `${pool.length} ${sbo.len==='p'?'paragraph':'sentence'}${pool.length===1?'':'s'} ready`;
   let h=`<div class="pagehead grain g4"><i class="bgl">جمل</i><span class="otag">Sentence builder</span><div class="ph-ar">الجُمَل</div><div class="ph-en">Read, translate and build sentences from your words</div></div>
   <section class="panel">
     <div class="panel-h"><h2>Set up your practice</h2><span class="muted">${ready}</span></div>
@@ -1302,7 +1313,7 @@ function newBookForm(){
 }
 function renderBooks(){
   const app=$('#app'), T=t=>bk.tash?t:stripT(t);
-  const head=`<div class="pagehead grain g1"><i class="bgl">كتب</i><span class="otag">My books</span><div class="ph-ar">مَكْتَبَتِي</div><div class="ph-en">Read your books — tap any word for its meaning and root</div></div>${readTabs('b')}`;
+  const head=bk.h?hadithHead():`<div class="pagehead grain g1"><i class="bgl">كتب</i><span class="otag">My books</span><div class="ph-ar">مَكْتَبَتِي</div><div class="ph-en">Read your books — tap any word for its meaning and root</div></div>${readTabs('b')}`;
   const books=Object.values(S.books);
   if(bk.book&&!S.books[bk.book]) bk.book=null;
   if(!bk.book){
@@ -1322,10 +1333,12 @@ function renderBooks(){
   const b=S.books[bk.book];
   if(!bk.ch){
     curGloss=null;
-    app.innerHTML=head+`<section class="panel"><button class="ghost" id="bkBack">← All books</button>
+    app.innerHTML=head+`<section class="panel">${bk.h?'':'<button class="ghost" id="bkBack">← All books</button>'}
       <div class="bk-title"><div class="ar">${esc(b.title.ar||'')}</div><b>${esc(b.title.en)}</b>${b.author?`<span class="ar muted">${esc(b.author)}</span>`:''}</div>
       <ol class="chlist">${b.chapters.map(c=>`<li><button data-c="${esc(c.id)}"><span class="ar">${esc(c.title)}</span><span class="muted small">${esc(c.en||'')}${S.bookPos[b.id]===c.id?' · last read':''}</span></button></li>`).join('')||'<p class="muted">No chapters yet.</p>'}</ol>
-      <div class="rpt-b"><button class="ghost" id="bkAdd">+ Add a chapter</button><span style="flex:1"></span><button class="ghost" id="bkDel">Remove book</button></div></section>`;
+      ${bk.h?'':'<div class="rpt-b"><button class="ghost" id="bkAdd">+ Add a chapter</button><span style="flex:1"></span><button class="ghost" id="bkDel">Remove book</button></div>'}</section>`;
+    hadithSwitch();
+    if(bk.h){ app.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{ bk.ch=x.dataset.c; renderBooks(); scrollTo(0,0); }); return; }
     $('#bkBack').onclick=()=>{ bk.book=null; renderBooks(); };
     app.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{ bk.ch=x.dataset.c; renderBooks(); scrollTo(0,0); });
     $('#bkAdd').onclick=()=>addChapterForm(b.id);
@@ -1342,6 +1355,7 @@ function renderBooks(){
     ${c.notes&&c.notes.length?`<div class="bk-notes"><div class="wp-rl">Notes from the book</div>${c.notes.map(n=>`<div class="ar" dir="rtl"><b>${tapAr(T(n[0]))}</b>: ${tapAr(T(n[1]))}</div>`).join('')}</div>`:''}
     <p class="muted small">Tap any word for its meaning, root and form.</p>
     <div class="rpt-b">${prev?`<button class="ghost" id="bkP">‹ Previous</button>`:''}<span style="flex:1"></span>${next?`<button class="cta" id="bkN">Next chapter ›</button>`:''}</div></section>`;
+  hadithSwitch();
   $('#bkBack').onclick=()=>{ bk.ch=null; renderBooks(); };
   $('#bkT').onclick=()=>{ bk.tash=!bk.tash; const y=scrollY; renderBooks(); scrollTo(0,y); };
   if(prev) $('#bkP').onclick=()=>{ bk.ch=prev.id; renderBooks(); scrollTo(0,0); };
@@ -1350,7 +1364,7 @@ function renderBooks(){
 
 // ---- reading comprehension ----
 S.rc=S.rc||{n:0,right:0,total:0};
-let rc={tab:'p',level:S.rcLevel||'f',topic:'any',tash:S.rcTash??true,data:null,picks:{},marked:false,showEn:false,showVocab:false};
+let rc={tab:'q',level:S.rcLevel||'f',topic:'any',tash:S.rcTash??true,data:null,picks:{},marked:false,showEn:false,showVocab:false};
 const RC_TOPICS=[['any','🎲 Random topic'],['day','My day'],['family','Family & home'],['school','School'],['free','Free time'],['food','Food'],['town','My town'],['weather','Weather'],['trip','Travel'],['market','Shopping'],['ramadan','Ramadan & Eid'],['jumuah','Masjid & Jumuʿah'],['hajj','Hajj & ʿUmrah'],['doctor','Health'],['future','Jobs & future'],['ilm','Seeking knowledge'],['seerah','Seerah & Companions'],['quran','The Qur’an'],['nature','Nature & animals'],['manners','Manners & character'],['tech','Technology']];
 const RC_LV={f:'Beginner',h:'Intermediate',x:'Hard'};
 const RC_TYPES={story:'Story',email:'Email',diary:'Diary',letter:'Letter',article:'Article',conversation:'Conversation',notice:'Notice',advert:'Advert',interview:'Interview',recipe:'Recipe'};
@@ -1375,10 +1389,11 @@ function rcNew(){
   rc.picks={}; rc.marked=false; rc.showEn=false; rc.showVocab=false;
 }
 function rcPill(k,v,label){return `<button class="pill ${rc[k]===v?'on':''}" data-rk="${k}" data-rv="${v}">${label}</button>`}
-function readTabs(on){ return `<div class="rtabs"><button class="${on==='p'?'on':''}" onclick="rc.tab='p';curGloss=null;renderReading()">Passages</button><button class="${on==='h'?'on':''}" onclick="rc.tab='h';renderReading()">40 Ḥadīth</button><button class="${on==='b'?'on':''}" onclick="rc.tab='b';renderReading()">My books</button></div>`; }
+function readTabs(on){ const T=(k,l,js)=>`<button class="${on===k?'on':''}" onclick="${js}rc.tab='${k}';curGloss=null;renderReading()">${l}</button>`; return `<div class="rtabs">${T('q','Qur’ān','')}${T('h','Ḥadīth','')}${T('b','My books',"bk.h=false;if(bk.book==='jawami-akhbar')bk.book=null;")}${T('p','Passages','')}</div>`; }
 function renderReading(){
+  if(rc.tab==='q') return renderQuran();
   if(rc.tab==='b') return renderBooks();
-  if(rc.tab==='h') return renderHadith();
+  if(rc.tab==='h') return hd.src==='j'?renderJawami():renderHadith();
   curGloss=null;
   if(!rc.data) rcNew();
   const D=rc.data, T=t=>rc.tash?t:stripT(t), total=D.qs.length;
