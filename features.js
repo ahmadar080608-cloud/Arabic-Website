@@ -188,7 +188,6 @@ function renderJawami(){
 // ---------- Qurʾān: al-Fātiḥah and Juzʾ ʿAmma ----------
 let qr={n:null, en:!!S.qEn, playing:null};
 const AR_N=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const qAud=(s,a)=>`https://everyayah.com/data/Alafasy_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
 const qTr={};  // Saheeh International, loaded from api.alquran.cloud when a sūrah is opened
 function qLoadTr(n){
   if(qTr[n]) return;
@@ -196,22 +195,31 @@ function qLoadTr(n){
   fetch(`https://api.alquran.cloud/v1/surah/${n}/en.sahih`).then(r=>r.json()).then(j=>{ qTr[n]=j.data.ayahs.map(a=>a.text); if(rc.tab==='q'&&qr.n===n){ const y=scrollY; renderQuran(); scrollTo(0,y);} })
     .catch(()=>{ qTr[n]='err'; if(rc.tab==='q'&&qr.n===n) renderQuran(); });
 }
-let qAudio=null;
-function qStop(){ if(qAudio){ qAudio.pause(); qAudio=null; } qr.playing=null; document.querySelectorAll('.qa.now').forEach(x=>x.classList.remove('now')); }
-function qPlay(s,from,all){
+let qAudio=null, qTick=null;
+// recitation: Shaykh Manṣūr al-Sālimī (mp3quran.net), one file per sūrah plus each āyah's start and end time
+const QREC='https://cdn.mp3quran.net/audio/mansour-salimi/r1/', qTime={};
+function qTimes(n){
+  if(qTime[n]) return Promise.resolve(qTime[n]);
+  return fetch(`https://www.mp3quran.net/api/v3/ayat_timing?surah=${n}&read=245`).then(r=>r.json())
+    .then(j=>{ const m={}; (Array.isArray(j)?j:[]).forEach(x=>{ if(x.ayah>0) m[x.ayah]=[x.start_time/1000,x.end_time/1000]; }); return qTime[n]=m; })
+    .catch(()=>({}));
+}
+function qStop(){ if(qAudio){ qAudio.pause(); qAudio=null; } if(qTick){ clearInterval(qTick); qTick=null; } qr.playing=null; document.querySelectorAll('.qa.now').forEach(x=>x.classList.remove('now')); }
+function qMark(a){ const cur=document.querySelector('.qa.now'); if(cur&&+cur.dataset.a===a) return; if(cur) cur.classList.remove('now'); const el=document.querySelector(`.qa[data-a="${a}"]`); if(el){ el.classList.add('now'); el.scrollIntoView({block:'center',behavior:'smooth'}); } }
+async function qPlay(s,from,all){
   qStop(); TTS.stop();
-  const Q=(window.QURAN||[]).find(x=>x.n===s); if(!Q) return;
-  let a=from; qr.playing={s,all};
-  const go=()=>{
-    if(!qr.playing||qr.playing.s!==s) return;
-    if(a>Q.a.length){ qStop(); renderQuranBtn(); return; }
-    document.querySelectorAll('.qa.now').forEach(x=>x.classList.remove('now'));
-    const el=document.querySelector(`.qa[data-a="${a}"]`); if(el){ el.classList.add('now'); el.scrollIntoView({block:'center',behavior:'smooth'}); }
-    qAudio=new Audio(qAud(s,a)); qAudio.onended=()=>{ if(!all){ qStop(); renderQuranBtn(); return; } a++; go(); };
-    qAudio.onerror=()=>{ qStop(); renderQuranBtn(); toast('Couldn’t load the recitation — check your internet connection'); };
-    qAudio.play().catch(()=>{});
-  };
-  go(); renderQuranBtn();
+  const my={s,all}; qr.playing=my; renderQuranBtn();
+  const T=await qTimes(s); if(qr.playing!==my) return;
+  const au=new Audio(QREC+String(s).padStart(3,'0')+'.mp3'); qAudio=au;
+  const t0=T[from]?T[from][0]:0, stopAt=!all&&T[from]?T[from][1]:Infinity;
+  if(!all && !T[from]){ qStop(); renderQuranBtn(); toast('Couldn’t find that āyah in the recitation'); return; }
+  au.onerror=()=>{ if(qr.playing===my){ qStop(); renderQuranBtn(); toast('Couldn’t load the recitation — check your internet connection'); } };
+  au.onended=()=>{ if(qr.playing===my){ qStop(); renderQuranBtn(); } };
+  const start=()=>{ try{ au.currentTime=t0; }catch(e){} au.play().catch(()=>{}); };
+  if(au.readyState>=1) start(); else au.addEventListener('loadedmetadata',start,{once:true});
+  qTick=setInterval(()=>{ if(qr.playing!==my||!qAudio) return; const t=au.currentTime;
+    if(t>=stopAt){ qStop(); renderQuranBtn(); return; }
+    for(const k in T){ if(t>=T[k][0]&&t<T[k][1]){ qMark(+k); break; } } },200);
 }
 function renderQuranBtn(){ const b=$('#qPlay'); if(b) b.textContent=qr.playing&&qr.playing.all?'⏸ Stop':'▶ Play the sūrah'; }
 function renderQuran(){
@@ -235,7 +243,7 @@ function renderQuran(){
     ${q.n!==1?`<div class="q-bas ar">${tapAr('بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ')}</div>`:''}
     <div class="q-text">${ayat}</div>
     ${qr.en&&qTr[q.n]==='loading'?'<p class="muted small">Loading the translation…</p>':''}${qr.en&&qTr[q.n]==='err'?'<p class="muted small">Couldn’t load the translation — check your internet connection.</p>':''}
-    <p class="muted small">Tap any word for its meaning, root and form. Tap an āyah number to hear it. Recitation: Mishary al-ʿAfāsy. ${qr.en?'Translation: Saheeh International.':''}</p>
+    <p class="muted small">Tap any word for its meaning, root and form. Tap an āyah number to hear it. Recitation: Shaykh Manṣūr al-Sālimī. ${qr.en?'Translation: Saheeh International.':''}</p>
     <div class="rpt-b">${prev?`<button class="ghost" id="qP">‹ ${esc(prev.en)}</button>`:''}<span style="flex:1"></span>${next?`<button class="cta" id="qN">Next: ${esc(next.en)} ›</button>`:''}</div></section>`;
   $('#qBack').onclick=()=>{ qStop(); qr.n=null; renderQuran(); };
   $('#qPlay').onclick=()=>{ if(qr.playing&&qr.playing.all){ qStop(); renderQuranBtn(); } else qPlay(q.n,1,true); };
