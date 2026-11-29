@@ -224,7 +224,7 @@ async function qPlay(s,from,all){
 function renderQuranBtn(){ const b=$('#qPlay'); if(b) b.textContent=qr.playing&&qr.playing.all?'⏸ Stop':'▶ Play the sūrah'; }
 function renderQuran(){
   const Q=window.QURAN||[]; curGloss=window.QURAN_GLOSS||null; S.qRead=S.qRead||[];
-  const head=`<div class="pagehead grain g1"><i class="bgl">قرآن</i><span class="otag">Qurʾān</span><div class="ph-ar">جُزْءُ عَمَّ</div><div class="ph-en">Al-Fātiḥah and Juzʾ ʿAmma — tap any word for its meaning, root and form</div></div>${readTabs('q')}`;
+  const head=`<div class="pagehead grain g1"><i class="bgl">قرآن</i><span class="otag">Qurʾān</span><div class="ph-ar">الْقُرْآنُ الْكَرِيمُ</div><div class="ph-en">Tap any word for its meaning, root and form</div></div>${readTabs('q')}`;
   if(!qr.n){
     qStop();
     $('#app').innerHTML=head+`<section class="panel"><p class="muted small" style="margin-top:0">${S.qRead.length} of ${Q.length} sūrahs read.${S.qPos?' Last read: '+esc((Q.find(x=>x.n===S.qPos)||{}).en||''):''}</p>
