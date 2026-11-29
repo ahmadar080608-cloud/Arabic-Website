@@ -248,7 +248,7 @@ function renderQuran(){
   $('#qBack').onclick=()=>{ qStop(); qr.n=null; renderQuran(); };
   $('#qPlay').onclick=()=>{ if(qr.playing&&qr.playing.all){ qStop(); renderQuranBtn(); } else qPlay(q.n,1,true); };
   $('#qE').onclick=()=>{ qr.en=!qr.en; S.qEn=qr.en; save(); const y=scrollY; renderQuran(); scrollTo(0,y); };
-  if(taf) $('#qTaf').onclick=()=>{ qStop(); rc.tab='b'; bk.h=false; bk.book='tafsir-saadi'; bk.ch='ts-'+q.n; renderReading(); scrollTo(0,0); };
+  if(taf) $('#qTaf').onclick=()=>{ qStop(); rc.tab='b'; bk.h=false; bk.book='tafsir-saadi'; bk.ch='ts-'+q.n; bk.q=q.n; renderReading(); scrollTo(0,0); };
   document.querySelectorAll('.qn').forEach(b=>b.onclick=e=>{ e.stopPropagation(); qPlay(q.n,+b.dataset.p,false); });
   if(prev) $('#qP').onclick=()=>{ qStop(); qr.n=prev.n; renderQuran(); scrollTo(0,0); };
   if(next) $('#qN').onclick=()=>{ qStop(); qr.n=next.n; renderQuran(); scrollTo(0,0); };

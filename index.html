@@ -1314,7 +1314,7 @@ function newBookForm(){
 function renderBooks(){
   const app=$('#app'), T=t=>bk.tash?t:stripT(t);
   const head=bk.h?hadithHead():`<div class="pagehead grain g1"><i class="bgl">كتب</i><span class="otag">My books</span><div class="ph-ar">مَكْتَبَتِي</div><div class="ph-en">Read your books — tap any word for its meaning and root</div></div>${readTabs('b')}`;
-  const books=Object.values(S.books);
+  const books=Object.values(S.books).filter(b=>!['jawami-akhbar','tafsir-saadi'].includes(b.id));  // these two open from the Ḥadīth and Qurʾān tabs
   if(bk.book&&!S.books[bk.book]) bk.book=null;
   if(!bk.book){
     curGloss=null;
@@ -1356,6 +1356,7 @@ function renderBooks(){
     <p class="muted small">Tap any word for its meaning, root and form.</p>
     <div class="rpt-b">${prev?`<button class="ghost" id="bkP">‹ Previous</button>`:''}<span style="flex:1"></span>${next?`<button class="cta" id="bkN">Next chapter ›</button>`:''}</div></section>`;
   hadithSwitch();
+  if(bk.q){ $('#bkBack').textContent='← Back to the sūrah'; $('#bkBack').onclick=()=>{ bk.q=null; bk.book=null; bk.ch=null; rc.tab='q'; renderReading(); scrollTo(0,0); }; } else
   $('#bkBack').onclick=()=>{ bk.ch=null; renderBooks(); };
   $('#bkT').onclick=()=>{ bk.tash=!bk.tash; const y=scrollY; renderBooks(); scrollTo(0,y); };
   if(prev) $('#bkP').onclick=()=>{ bk.ch=prev.id; renderBooks(); scrollTo(0,0); };
@@ -1389,7 +1390,7 @@ function rcNew(){
   rc.picks={}; rc.marked=false; rc.showEn=false; rc.showVocab=false;
 }
 function rcPill(k,v,label){return `<button class="pill ${rc[k]===v?'on':''}" data-rk="${k}" data-rv="${v}">${label}</button>`}
-function readTabs(on){ const T=(k,l,js)=>`<button class="${on===k?'on':''}" onclick="${js}rc.tab='${k}';curGloss=null;renderReading()">${l}</button>`; return `<div class="rtabs">${T('q','Qur’ān','')}${T('h','Ḥadīth','')}${T('b','My books',"bk.h=false;if(bk.book==='jawami-akhbar')bk.book=null;")}${T('p','Passages','')}</div>`; }
+function readTabs(on){ const T=(k,l,js)=>`<button class="${on===k?'on':''}" onclick="${js}rc.tab='${k}';curGloss=null;renderReading()">${l}</button>`; return `<div class="rtabs">${T('q','Qur’ān','')}${T('h','Ḥadīth','')}${T('b','My books',"bk.h=false;bk.q=null;if(['jawami-akhbar','tafsir-saadi'].includes(bk.book))bk.book=null;")}${T('p','Passages','')}</div>`; }
 function renderReading(){
   if(rc.tab==='q') return renderQuran();
   if(rc.tab==='b') return renderBooks();
