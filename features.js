@@ -186,7 +186,7 @@ function renderJawami(){
 }
 
 // ---------- Qurʾān: al-Fātiḥah and Juzʾ ʿAmma ----------
-let qr={n:null, en:true, playing:null};
+let qr={n:null, en:!!S.qEn, playing:null};
 const AR_N=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const qAud=(s,a)=>`https://everyayah.com/data/Alafasy_128kbps/${String(s).padStart(3,'0')}${String(a).padStart(3,'0')}.mp3`;
 const qTr={};  // Saheeh International, loaded from api.alquran.cloud when a sūrah is opened
@@ -239,7 +239,7 @@ function renderQuran(){
     <div class="rpt-b">${prev?`<button class="ghost" id="qP">‹ ${esc(prev.en)}</button>`:''}<span style="flex:1"></span>${next?`<button class="cta" id="qN">Next: ${esc(next.en)} ›</button>`:''}</div></section>`;
   $('#qBack').onclick=()=>{ qStop(); qr.n=null; renderQuran(); };
   $('#qPlay').onclick=()=>{ if(qr.playing&&qr.playing.all){ qStop(); renderQuranBtn(); } else qPlay(q.n,1,true); };
-  $('#qE').onclick=()=>{ qr.en=!qr.en; const y=scrollY; renderQuran(); scrollTo(0,y); };
+  $('#qE').onclick=()=>{ qr.en=!qr.en; S.qEn=qr.en; save(); const y=scrollY; renderQuran(); scrollTo(0,y); };
   if(taf) $('#qTaf').onclick=()=>{ qStop(); rc.tab='b'; bk.h=false; bk.book='tafsir-saadi'; bk.ch='ts-'+q.n; renderReading(); scrollTo(0,0); };
   document.querySelectorAll('.qn').forEach(b=>b.onclick=e=>{ e.stopPropagation(); qPlay(q.n,+b.dataset.p,false); });
   if(prev) $('#qP').onclick=()=>{ qStop(); qr.n=prev.n; renderQuran(); scrollTo(0,0); };
