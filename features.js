@@ -11,13 +11,19 @@ const TTS = (()=>{
   // short pieces: Chrome cuts off long utterances and the online voice takes ~200 characters at a time
   const chunks = t => { const out=[]; t.split(/(?<=[.،؛؟!:])\s+/).forEach(s=>{ let cur=''; s.split(' ').forEach(w=>{ if((cur+' '+w).length>180){ out.push(cur); cur=w; } else cur=cur?cur+' '+w:w; }); if(cur) out.push(cur); }); return out.filter(Boolean); };
   const stop = ()=>{ gen++; if(ok) speechSynthesis.cancel(); if(audio){ audio.pause(); audio=null; } };
+  // two forms of the online voice; Google refuses requests that carry another site's address, so index.html sends none
+  const SRC=[q=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+q,
+             q=>'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ar&q='+q];
   function online(parts, rate, my){
-    let i=0;
+    let i=0, src=0;
+    const fail=()=>{ if(my!==gen) return;
+      if(src<SRC.length-1){ src++; i--; next(); return; }
+      toast('Couldn’t play Arabic audio. Add an Arabic voice to this device: Settings → Read aloud shows how.'); };
     const next=()=>{ if(my!==gen || i>=parts.length) return;
-      audio=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+encodeURIComponent(parts[i++]));
-      audio.playbackRate = Math.max(0.6, Math.min(1, rate+0.1));
-      audio.onended=next;
-      audio.play().catch(()=>{ if(my===gen) toast('Couldn’t play Arabic audio. Add an Arabic voice in your device’s speech settings (see Settings → Read aloud)'); });
+      const a=new Audio(SRC[src](encodeURIComponent(parts[i++]))); audio=a;
+      a.playbackRate = Math.max(0.6, Math.min(1, rate+0.1));
+      a.onended=next; a.onerror=fail;
+      a.play().catch(e=>{ if(e && e.name==='NotAllowedError'){ if(my===gen) toast('Tap 🔊 again to play'); } else fail(); });
     };
     next();
   }
