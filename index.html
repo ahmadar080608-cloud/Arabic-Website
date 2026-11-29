@@ -707,16 +707,16 @@ header nav .sm{display:none}
   </nav>
 </div></header>
 <main id="app"></main>
-<script src="cards.js?v=202611291721"></script>
-<script src="sentences.js?v=202611291721"></script>
-<script src="gen.js?v=202611291721"></script>
-<script src="generator.js?v=202611291721"></script>
-<script src="comprehension.js?v=202611291721"></script>
-<script src="passages.js?v=202611291721"></script>
-<script src="dict.js?v=202611291721"></script>
-<script src="lookup.js?v=202611291721"></script>
-<script src="arbain.js?v=202611291721"></script>
-<script src="quran.js?v=202611291721"></script>
+<script src="cards.js?v=202611291723"></script>
+<script src="sentences.js?v=202611291723"></script>
+<script src="gen.js?v=202611291723"></script>
+<script src="generator.js?v=202611291723"></script>
+<script src="comprehension.js?v=202611291723"></script>
+<script src="passages.js?v=202611291723"></script>
+<script src="dict.js?v=202611291723"></script>
+<script src="lookup.js?v=202611291723"></script>
+<script src="arbain.js?v=202611291723"></script>
+<script src="quran.js?v=202611291723"></script>
 <script>
 const CARDS = window.CARDS;
 const ORDER = ["People & Family","School & Classroom","Home & Furniture","Kitchen & Table","Food & Drink","Body","Clothes & Accessories","Numbers, Ordinals & Clock","Time & Days","Weather & Seasons","Nature & the Outdoors","Animals & Insects","Transport & Cars","Play & Sport","Post & Mail","Travel & Immigration","Office & Business","Verbs","Verbal Nouns (Maṣdar)","Ism Fāʿil (Doers)","Adjectives","Colours","Pronouns & Pointing Words","Question Words","Prepositions & Particles","Common Phrases"];
@@ -1530,7 +1530,7 @@ function openSettings(){
       <label style="display:block;margin-top:6px">Speed <input type="range" id="ttsR" min="0.5" max="1.1" step="0.05" value="${S.ttsRate||0.85}"></label>
       ${(typeof TTS!=='undefined'&&TTS.voices&&TTS.voices().length)?`<label style="display:block;margin-top:6px">Voice <select id="ttsV">${TTS.voices().map(v=>`<option value="${esc(v.name)}" ${v.on?'selected':''}>${esc(v.name)}${v.g?' — '+v.g:''}</option>`).join('')}</select></label>`:''}
       <button class="ghost" id="ttsT" style="margin-top:6px">🔊 Test: بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ</button>
-      <p class="muted small">${(typeof TTS!=='undefined'&&TTS.voiceName())?'Voice on this device: '+esc(TTS.voiceName()):'No Arabic voice on this device, so the online voice is used (it is a female voice; add a male voice below). Check your volume, and on iPhone turn off silent mode.'}</p>
+      <p class="muted small">${(typeof TTS!=='undefined'&&TTS.voiceName())?'Voice on this device: '+esc(TTS.voiceName()):'No Arabic voice in this browser, so the online voice is used (it is a female voice). '+(/Windows/.test(navigator.userAgent)&&!/Edg\//.test(navigator.userAgent)?'<b>On Windows, Chrome can’t see voices added in Windows Settings (such as Naayf). Open this site in Microsoft Edge to use them.</b> ':'')+'Check your volume, and on iPhone turn off silent mode.'}</p>
       <details class="small" style="margin-top:6px"><summary><b>How to add an Arabic voice to your device</b> (works offline, and is clearer)</summary><ul style="margin:6px 0 0 18px;line-height:1.6"><li><b>Windows:</b> Settings → Time &amp; language → Speech → <i>Add voices</i> → search “Arabic” → add <i>Arabic (Saudi Arabia)</i> (its voice, <i>Naayf</i>, is male). Then close and reopen your browser. Microsoft Edge also has male Arabic voices built in, such as <i>Hamed</i> and <i>Shakir</i>.</li><li><b>iPhone / iPad:</b> Settings → Accessibility → Spoken Content → Voices → Arabic → download <i>Maged</i> or <i>Majed</i> (male).</li><li><b>Mac:</b> System Settings → Accessibility → Spoken Content → System voice → Manage Voices → Arabic → <i>Majed</i> or <i>Tarik</i> (male).</li><li><b>Android:</b> Settings → search “Text-to-speech” → Google → Install voice data → Arabic.</li></ul><p class="muted">Then come back here: this line should name the voice.</p></details></div>
     <h3>Mistakes you’ve reported (${S.reports.length})</h3>${S.reports.length?`<div class="rlist">${S.reports.slice().reverse().map(r=>{const c=CARD_BY_ID[r.id]; return c?`<div><span class="ar">${esc(c.ar)}</span> <b>${esc(c.en)}</b> <span class="muted small">${S.fix[r.id]?'fixed on this device':'reported'}</span> <button class="ghost sm" data-ed="${r.id}">Edit</button></div>`:''}).join('')}</div>
       <button class="ghost" id="copyR" style="margin-top:8px">Copy all reports</button> <span class="muted small">— paste them to Claude to fix them for good</span>`:`<p class="muted small">Use “⚑ Report mistake” on any flashcard.</p>`}
@@ -1566,7 +1566,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 
 go('home');
 </script>
-<script src="features.js?v=202611291721"></script>
-<script type="module" src="account.js?v=202611291721"></script>
+<script src="features.js?v=202611291723"></script>
+<script type="module" src="account.js?v=202611291723"></script>
 </body>
 </html>
