@@ -610,6 +610,7 @@ header nav .sm{display:none}
 .rate6 button:hover{border-color:currentColor}.rate6 button:active{transform:scale(.97)}
 .rate6 i{display:block;width:24px;height:24px}.rate6 svg{width:24px;height:24px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .rate6 b{font-size:14px;font-weight:700;line-height:1.2;text-align:center}.rate6 small{font-size:12px;color:var(--muted)}
+.rate6 em{font-style:normal;font-size:11px;line-height:1.25;color:var(--muted);text-align:center;flex:1}
 .rate6 .q0 svg{stroke:#e5534b}.rate6 .q1 svg{stroke:#f0883e}.rate6 .q2 svg{stroke:#e3b341}.rate6 .q3 svg{stroke:#3fb950}.rate6 .q4 svg{stroke:#6e9cff;fill:#6e9cff33}.rate6 .qs svg{stroke:var(--muted)}
 .rate6 .q4 svg path{fill:none}.rate6 .qs b{color:var(--muted)}
 @media (max-width:640px){.rate6{grid-template-columns:repeat(3,1fr)}.rate6 button{padding:11px 4px 10px}}
@@ -773,11 +774,11 @@ function streak(){let s=0; const d=new Date(); if(!S.days[dayKey(d)]) d.setDate(
 const DAY=864e5, now=()=>Date.now();
 const SHOWN=[0,2,3,4];   // “Didn't know” (1) is no longer offered
 const RATINGS=[
-  {label:"Didn't know at all", short:"No idea", hint:"again in a moment"},
-  {label:"Didn't know", short:"Didn't know", hint:"again soon"},
-  {label:"Just got it", short:"Just got it", hint:"again later"},
-  {label:"Knew it fairly well", short:"Fairly well", hint:"in a few days"},
-  {label:"Knew it very well", short:"Very well", hint:"in a week+"}];
+  {label:"Didn't know", short:"Didn't know", hint:"again in a moment", when:"Wrong, or a vowel slip that changes the meaning"},
+  {label:"Didn't know", short:"Didn't know", hint:"again soon", when:""},
+  {label:"Shaky", short:"Shaky", hint:"again later", when:"Right, but slow, unsure or a small slip"},
+  {label:"Knew it", short:"Knew it", hint:"in a few days", when:"Right with normal effort"},
+  {label:"Too easy", short:"Too easy", hint:"in a week+", when:"Instant — bored seeing it soon"}];
 // state per card: ease (how easy), ivl (days until next review), due (timestamp), last (last rating), reps
 const st=c=>S.r[c.id];
 const known=c=>{const r=st(c); return !!r && r.ivl>=4;};
@@ -965,7 +966,7 @@ function renderStudy(){
        <button data-g="f" class="${sess.answered?(c.g==='f'?'right':sess.answered==='f'?'wrong':''):''}">Feminine <span class="ar">مُؤَنَّث</span></button></div>
        ${sess.answered?`<div class="rate" style="grid-template-columns:1fr"><button class="g" id="next">Next →</button></div>`:''}`;
   } else if(sess.flipped){
-    h+=`<div class="rate6">${SHOWN.map((i,k)=>`<button class="q${i}" data-r="${i}" title="${RATINGS[i].label} — key ${k+1}"><i>${R_ICON[i]}</i><b>${RATINGS[i].short}</b><small>${fmtIn(nextIn(c,i))}</small></button>`).join('')}<button class="qs" id="skip" title="Skip — key S"><i>${SKIP_ICON}</i><b>Skip</b><small>later today</small></button></div>`;
+    h+=`<div class="rate6">${SHOWN.map((i,k)=>`<button class="q${i}" data-r="${i}" title="${RATINGS[i].label} — key ${k+1}"><i>${R_ICON[i]}</i><b>${RATINGS[i].short}</b><em>${RATINGS[i].when}</em><small>${fmtIn(nextIn(c,i))}</small></button>`).join('')}<button class="qs" id="skip" title="Skip — key S"><i>${SKIP_ICON}</i><b>Skip</b><small>later today</small></button></div>`;
   } else {
     h+=`<div class="under"><button class="reveal" id="reveal">Reveal answer</button><button class="skip" id="skip">Skip</button></div>`;
   }
