@@ -906,6 +906,7 @@ function renderHome(){
       <button class="cta" id="start" ${pool.length?'':'disabled'}>${pool.length?`Study ${pool.length} cards`:'Study'}</button></div>
   </section>`;
   for(const [gi,[gname,list]] of GROUPS.entries()){
+    if(!list.some(c=>(cats[c]||[]).length)) continue;   // e.g. “My words” before any word is added
     const allSel=list.every(c=>selected.has(c));
     h+=`<div class="rowhead" ${gi===0?'id="topics"':''}><h2>${gname}</h2><button class="seeall" data-group="${esc(gname)}">${allSel?'Clear':'Select all'}</button></div><div class="row">`;
     for(const c of list){ const arr=cats[c]||[]; if(!arr.length)continue;
