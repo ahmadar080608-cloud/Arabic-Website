@@ -240,6 +240,20 @@ h2{font-family:Lora,Georgia,serif;font-size:24px;font-weight:700;margin:0}
 .tw{cursor:pointer;border-radius:6px;transition:background .12s}.tw:hover{background:rgba(185,130,43,.16)}.tw.tw-on{background:rgba(185,130,43,.3)}
 #wpop{position:fixed;z-index:50;display:none;background:var(--card,#fff);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.22);padding:18px 20px 16px;font-family:Inter,sans-serif}
 #wpop.on{display:block}
+.wp-add{display:block;width:100%;margin:8px 0 0;border:1px dashed var(--accent,#b9822b);background:transparent;color:var(--accent,#b9822b);border-radius:12px;padding:9px;font:700 14px Inter,sans-serif;cursor:pointer}
+#wpop .af{display:flex;flex-direction:column;gap:8px;padding-top:2px}
+.af-k{display:flex;gap:6px}.af-k button{flex:1;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px;font:600 13px Inter,sans-serif;cursor:pointer}.af-k button.on{background:var(--accent,#b9822b);border-color:transparent;color:#fff}
+.af-f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.af-f input,.af-f select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.af-f input.ar{font-family:var(--arfont);font-size:22px;padding:2px 10px}
+.af-sub{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.af-note{font-size:12px;color:var(--muted);margin:2px 0}
+.af-ctx .ar,.ctx .ar{font-size:20px;line-height:1.8}
+.af-ctx mark,.ctx mark{background:rgba(185,130,43,.3);color:inherit;border-radius:4px;padding:0 2px}
+.ctx-l{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ctx{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;max-width:90%}
+.af-btns{display:flex;gap:8px;justify-content:flex-end}.af-btns button{border:0;border-radius:10px;padding:9px 16px;font:700 14px Inter,sans-serif;cursor:pointer}
+.af-c{background:transparent;color:var(--muted)}.af-s{background:var(--accent,#b9822b);color:#fff}
 #wpop.sheet{left:0!important;right:0;bottom:0;top:auto!important;width:auto!important;border-radius:22px 22px 0 0;padding:20px 22px calc(22px + env(safe-area-inset-bottom));max-height:70vh;overflow:auto}
 .wp-x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:24px;color:var(--muted);cursor:pointer}
 .wp-w{font-size:34px;text-align:center;margin:0 0 6px;font-family:var(--arfont)}
@@ -564,6 +578,7 @@ header nav button small{margin-right:4px}
 .g0{background-color:#e0603f!important}.g1{background-color:#1f4f4a!important}.g2{background-color:#b9822b!important}.g3{background-color:#283746!important}.g4{background-color:#7a2e3c!important}
 .cover.g0{background-color:#e0603f}.cover.g1{background-color:#1f4f4a}.cover.g2{background-color:#b9822b}.cover.g3{background-color:#283746}.cover.g4{background-color:#7a2e3c}
 .cover.g1 .tag,.cover.g3 .tag,.cover.g4 .tag{border-color:rgba(255,255,255,.55)}
+.g5{background-color:#2f5d6e}.g5 .tag{border-color:rgba(255,255,255,.55)}.g5 .cb{color:rgba(255,255,255,.55)}
 .cover.g2 .tag{border-color:rgba(0,0,0,.5)}
 .cover.g1 .cb,.cover.g3 .cb,.cover.g4 .cb{color:rgba(255,255,255,.55)}
 .cover.g2 .cb{color:rgba(0,0,0,.6)}
@@ -726,13 +741,13 @@ header nav .sm{display:none}
 <script src="quran.js?v=202611301830"></script>
 <script>
 const CARDS = window.CARDS;
-const ORDER = ["People & Family","School & Classroom","Home & Furniture","Kitchen & Table","Food & Drink","Body","Clothes & Accessories","Numbers, Ordinals & Clock","Time & Days","Weather & Seasons","Nature & the Outdoors","Animals & Insects","Transport & Cars","Play & Sport","Post & Mail","Travel & Immigration","Office & Business","Verbs","Verbal Nouns (Maṣdar)","Ism Fāʿil (Doers)","Adjectives","Colours","Pronouns & Pointing Words","Question Words","Prepositions & Particles","Common Phrases"];
-const ICON = {"People & Family":"👪","Pronouns & Pointing Words":"👉","Question Words":"❓","Jobs":"🧑‍⚕️","School & Classroom":"📚","Home & Furniture":"🏠","Kitchen & Table":"🍽️","Food & Drink":"🍞","Body":"✋","Clothes & Accessories":"👕","Colours":"🎨","Adjectives":"⚖️","Numbers, Ordinals & Clock":"🔢","Time & Days":"🕰️","Weather & Seasons":"🌦️","Nature & the Outdoors":"🏞️","Animals & Insects":"🐪","Transport & Cars":"🚗","Play & Sport":"⚽","Post & Mail":"✉️","Travel & Immigration":"🛂","Office & Business":"💼","Prepositions & Particles":"📍","Verbs":"🏃","Verbal Nouns (Maṣdar)":"📝","Doers (Ism Fāʿil)":"🧑‍🏫","Common Phrases":"💬","Ism Fāʿil (Doers)":"🧑‍🏫"};
-const AR_NAME={"People & Family":"النَّاسُ وَالأُسْرَةُ","Pronouns & Pointing Words":"الضَّمَائِرُ وَأَسْمَاءُ الإِشَارَةِ","Question Words":"أَدَوَاتُ الاِسْتِفْهَامِ","School & Classroom":"المَدْرَسَةُ وَالفَصْلُ","Home & Furniture":"البَيْتُ وَالأَثَاثُ","Kitchen & Table":"المَطْبَخُ وَالمَائِدَةُ","Food & Drink":"الطَّعَامُ وَالشَّرَابُ","Body":"الجِسْمُ","Clothes & Accessories":"المَلَابِسُ وَالزِّينَةُ","Colours":"الأَلْوَانُ","Adjectives":"الصِّفَاتُ","Numbers, Ordinals & Clock":"الأَعْدَادُ وَالسَّاعَةُ","Time & Days":"الوَقْتُ وَالأَيَّامُ","Weather & Seasons":"الطَّقْسُ وَالفُصُولُ","Nature & the Outdoors":"الطَّبِيعَةُ","Animals & Insects":"الحَيَوَانَاتُ وَالحَشَرَاتُ","Transport & Cars":"المُوَاصَلَاتُ","Play & Sport":"اللَّعِبُ وَالرِّيَاضَةُ","Post & Mail":"البَرِيدُ","Travel & Immigration":"السَّفَرُ وَالجَوَازَاتُ","Office & Business":"المَكْتَبُ وَالعَمَلُ","Prepositions & Particles":"حُرُوفُ الجَرِّ وَالأَدَوَاتُ","Verbs":"الأَفْعَالُ","Verbal Nouns (Maṣdar)":"المَصَادِرُ","Common Phrases":"عِبَارَاتٌ شَائِعَةٌ","Ism Fāʿil (Doers)":"اِسْمُ الفَاعِلِ"};
+const ORDER = ["People & Family","School & Classroom","Home & Furniture","Kitchen & Table","Food & Drink","Body","Clothes & Accessories","Numbers, Ordinals & Clock","Time & Days","Weather & Seasons","Nature & the Outdoors","Animals & Insects","Transport & Cars","Play & Sport","Post & Mail","Travel & Immigration","Office & Business","Verbs","Verbal Nouns (Maṣdar)","Ism Fāʿil (Doers)","Adjectives","Colours","Pronouns & Pointing Words","Question Words","Prepositions & Particles","Common Phrases","My Words"];
+const ICON = {"People & Family":"👪","Pronouns & Pointing Words":"👉","Question Words":"❓","Jobs":"🧑‍⚕️","School & Classroom":"📚","Home & Furniture":"🏠","Kitchen & Table":"🍽️","Food & Drink":"🍞","Body":"✋","Clothes & Accessories":"👕","Colours":"🎨","Adjectives":"⚖️","Numbers, Ordinals & Clock":"🔢","Time & Days":"🕰️","Weather & Seasons":"🌦️","Nature & the Outdoors":"🏞️","Animals & Insects":"🐪","Transport & Cars":"🚗","Play & Sport":"⚽","Post & Mail":"✉️","Travel & Immigration":"🛂","Office & Business":"💼","Prepositions & Particles":"📍","Verbs":"🏃","Verbal Nouns (Maṣdar)":"📝","Doers (Ism Fāʿil)":"🧑‍🏫","Common Phrases":"💬","Ism Fāʿil (Doers)":"🧑‍🏫","My Words":"📖"};
+const AR_NAME={"People & Family":"النَّاسُ وَالأُسْرَةُ","Pronouns & Pointing Words":"الضَّمَائِرُ وَأَسْمَاءُ الإِشَارَةِ","Question Words":"أَدَوَاتُ الاِسْتِفْهَامِ","School & Classroom":"المَدْرَسَةُ وَالفَصْلُ","Home & Furniture":"البَيْتُ وَالأَثَاثُ","Kitchen & Table":"المَطْبَخُ وَالمَائِدَةُ","Food & Drink":"الطَّعَامُ وَالشَّرَابُ","Body":"الجِسْمُ","Clothes & Accessories":"المَلَابِسُ وَالزِّينَةُ","Colours":"الأَلْوَانُ","Adjectives":"الصِّفَاتُ","Numbers, Ordinals & Clock":"الأَعْدَادُ وَالسَّاعَةُ","Time & Days":"الوَقْتُ وَالأَيَّامُ","Weather & Seasons":"الطَّقْسُ وَالفُصُولُ","Nature & the Outdoors":"الطَّبِيعَةُ","Animals & Insects":"الحَيَوَانَاتُ وَالحَشَرَاتُ","Transport & Cars":"المُوَاصَلَاتُ","Play & Sport":"اللَّعِبُ وَالرِّيَاضَةُ","Post & Mail":"البَرِيدُ","Travel & Immigration":"السَّفَرُ وَالجَوَازَاتُ","Office & Business":"المَكْتَبُ وَالعَمَلُ","Prepositions & Particles":"حُرُوفُ الجَرِّ وَالأَدَوَاتُ","Verbs":"الأَفْعَالُ","Verbal Nouns (Maṣdar)":"المَصَادِرُ","Common Phrases":"عِبَارَاتٌ شَائِعَةٌ","Ism Fāʿil (Doers)":"اِسْمُ الفَاعِلِ","My Words":"كَلِمَاتِي"};
 const plainAr=s=>s.replace(/[\u064B-\u0652\u0670]/g,'');
 const coverLetters=c=>{const w=plainAr(AR_NAME[c]||'عربية').replace(/^ال/,'').replace(/\s.*$/,''); return w.slice(0,3);};
 const secOf=cat=>{const i=GROUPS.findIndex(g=>g[1].includes(cat)); return i<0?0:i;};
-const GROUPS = [["Nouns",ORDER.slice(0,17)],["Verbs",ORDER.slice(17,20)],["Adjectives",ORDER.slice(20,22)],["Grammar",ORDER.slice(22,25)],["Phrases",ORDER.slice(25)]];
+const GROUPS = [["Nouns",ORDER.slice(0,17)],["Verbs",ORDER.slice(17,20)],["Adjectives",ORDER.slice(20,22)],["Grammar",ORDER.slice(22,25)],["Phrases",ORDER.slice(25,26)],["My words",["My Words"]]];
 const cats = {}; CARDS.forEach(c=>(cats[c.cat]??=[]).push(c));
 // words whose English is shared by a masculine and a feminine card (e.g. "Baby/young child", colours, adjectives, numbers)
 const normEn=e=>e.toLowerCase().replace(/\s+/g,' ').trim();
@@ -752,6 +767,7 @@ function mergeProgress(a,b){             // a = this device, b = the account; ke
   const byTime=(x,y,f)=>{ const o={...(y||{})}; for(const k in (x||{})){ if(!o[k]||(x[k][f]||0)>=(o[k][f]||0)) o[k]=x[k]; } return o; };
   out.r=byTime(a.r,b.r,'seen');
   out.sb=byTime(a.sb,b.sb,'t');
+  out.mine=byTime(a.mine,b.mine,'t');
   out.days={...(b.days||{})}; for(const k in (a.days||{})){ const x=a.days[k], y=out.days[k]; out.days[k]=y?{n:Math.max(x.n||0,y.n||0),ok:Math.max(x.ok||0,y.ok||0),learned:Math.max(x.learned||0,y.learned||0)}:x; }
   out.rcDone=[...new Set([...(a.rcDone||[]),...(b.rcDone||[])])];
   out.fix={...(b.fix||{}),...(a.fix||{})};
@@ -765,6 +781,7 @@ window.mergeIn=(cloud,settings,cloudT)=>{
   try{ if(typeof ORIG!=='undefined'){ Object.keys(ORIG).forEach(id=>{ if(!S.fix[id]) applyFix(id); }); Object.keys(S.fix).forEach(applyFix); } }catch(e){}
   if(settings && (cloudT||0)>(S._localSetT||0)){ try{ if(settings.theme){ localStorage.setItem('arabic-theme',settings.theme); if(settings.theme==='auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme=settings.theme; }
     if(settings.font){ localStorage.setItem('arabic-font',settings.font); document.documentElement.style.setProperty('--arfont',`"${settings.font}"`); document.documentElement.style.setProperty('--artitle',`"${settings.font}"`); } }catch(e){} }
+  try{ loadMine(); }catch(e){}
   save(true); if(!['study','sentence'].includes(view)) render();
 };
 S.r=S.r||{}; S.days=S.days||{};
@@ -957,9 +974,10 @@ function renderStudy(){
     face+=`<div class="hint">Tap to flip</div>`;
   } else {
     face= front? `${img}${arBlock}<hr>${enBlock}${gBadge(c.g)}` : `${img}${enBlock}<hr>${arBlock}${gBadge(c.g)}`;
+    if(c.ctx) face+=`<div class="ctx"><span class="ctx-l">Where you read it</span><div class="ar" dir="rtl">${ctxHtml(c)}</div></div>`;
   }
   const showAudio=(sess.flipped||front||isG);
-  let h=`<div class="study"><div class="topline"><span class="tl-l"><button class="ghost" onclick="go('home')">← Home</button>${sess.hist.length?`<button class="ghost" id="prevC" title="Previous card (key ←)">‹ Previous</button>`:''}</span><span class="tl-r"><button class="rptbtn" onclick="openReport(${c.id})" title="Report a mistake on this card">⚑ Report mistake${S.fix[c.id]?' · fixed':''}</button>${sess.queue.length-sess.i} left</span></div>
+  let h=`<div class="study"><div class="topline"><span class="tl-l"><button class="ghost" onclick="go('home')">← Home</button>${sess.hist.length?`<button class="ghost" id="prevC" title="Previous card (key ←)">‹ Previous</button>`:''}</span><span class="tl-r">${c.mine?`<button class="rptbtn" onclick="removeMine('${c.id}')" title="Remove this card">✕ Remove</button>`:''}<button class="rptbtn" onclick="openReport('${c.id}')" title="Report a mistake on this card">⚑ Report mistake${S.fix[c.id]?' · fixed':''}</button>${sess.queue.length-sess.i} left</span></div>
     <div class="flash" id="flash"><div class="fband grain g${secOf(c.cat)}"><span class="otag">${esc(c.cat)}</span><span class="fl">${esc(c.lesson||'')}</span></div>${showAudio?(c.aud?`<button class="audio" onclick="play('${c.aud}',event)" title="Play audio">🔊</button>`:`<button class="audio" onclick="say(this.dataset.t,event)" data-t="${esc(c.ar.split(/\s*\/\s*/)[0])}" title="Read aloud">🔊</button>`):''}${face}</div>`;
   if(isG){
     h+=`<div class="choices"><button data-g="m" class="${sess.answered?(c.g==='m'?'right':sess.answered==='m'?'wrong':''):''}">Masculine <span class="ar">مُذَكَّر</span></button>
@@ -1022,6 +1040,23 @@ document.addEventListener('keydown',e=>{
 // ---- sentence builder ----
 const SENT=window.SENTENCES||[];
 const CARD_BY_ID={}; CARDS.forEach(c=>CARD_BY_ID[c.id]=c);
+// ---- my own cards (added from what I read) — kept in S.mine so they sync with the account ----
+S.mine=S.mine||{};
+function loadMine(){
+  for(const m of Object.values(S.mine||{})){
+    const have=CARD_BY_ID[m.id];
+    if(m.del){ if(have){ const i=CARDS.indexOf(have); if(i>=0) CARDS.splice(i,1); const a=cats[have.cat]||[], j=a.indexOf(have); if(j>=0) a.splice(j,1); delete CARD_BY_ID[m.id]; } continue; }
+    if(have) continue;
+    const c={...m}; delete c.t; CARDS.push(c); (cats[c.cat]??=[]).push(c); CARD_BY_ID[c.id]=c;
+  }
+}
+loadMine();
+function removeMine(id){
+  if(!S.mine[id]||!confirm('Remove this card from your flashcards?')) return;
+  S.mine[id]={...S.mine[id],del:1,t:Date.now()}; delete S.r[id]; save(); loadMine();
+  if(sess&&sess.queue[sess.i]&&sess.queue[sess.i].id===id){ sess.queue.splice(sess.i,1); sess.total--; sess.flipped=false; renderStudy(); }
+  toast('Card removed');
+}
 // ---- report & fix a card ----
 S.fix=S.fix||{}; S.reports=S.reports||[];
 const ORIG={};
@@ -1258,7 +1293,8 @@ function showWord(el){
     ${ents.length?ents.map((e,i)=>`<div class="wp-e ${i?'alt':''}"><div class="wp-m">${esc(e.e)}</div>${!exact||e.a.replace(/[،.:!؟?]/g,'')!==word.replace(/[،.:!؟?«»]/g,'')?`<div class="wp-h"><span class="ar">${esc(e.a)}</span></div>`:''}${note(e)?`<div class="wp-n">${esc(note(e))}</div>`:''}</div>`).join('')
       :`<div class="wp-e"><div class="wp-m">Not in the dictionary yet</div><div class="wp-n">Let me know this word and I’ll add it.</div></div>`}
     ${rootHtml}
-    ${card?`<div class="wp-deck"><span>In your deck · ${esc(card.cat)}${card.ln>=1&&card.ln<100?` · Lesson ${card.ln}`:''}</span>${card.aud?`<button class="wp-play" data-aud="${card.aud}">▶ Listen</button>`:''}</div>`:''}`;
+    ${card?`<div class="wp-deck"><span>In your deck · ${esc(card.cat)}${card.ln>=1&&card.ln<100?` · Lesson ${card.ln}`:''}</span>${card.aud?`<button class="wp-play" data-aud="${card.aud}">▶ Listen</button>`:''}</div>`
+      :(()=>{ const g=guessAdd(r,el), have=inDeck(g.kind==='v'?g.past:g.ar); return have?`<div class="wp-deck"><span>✓ In your flashcards · ${esc(have.cat)}</span></div>`:`<button class="wp-add">＋ Add to my flashcards</button>`; })()}`;
   pop.classList.add('on');
   const b=el.getBoundingClientRect(), W=innerWidth;
   if(W<600){ pop.style.left='';pop.style.top=''; pop.classList.add('sheet'); }
@@ -1267,10 +1303,124 @@ function showWord(el){
     const below=b.bottom+10, h=pop.offsetHeight; pop.style.top=(below+h>innerHeight-10? Math.max(10,b.top-h-10):below)+'px'; }
   pop.querySelector('.wp-x').onclick=closePop;
   const pl=pop.querySelector('.wp-play'); if(pl) pl.onclick=()=>new Audio(pl.dataset.aud).play();
+  const ad=pop.querySelector('.wp-add'); if(ad) ad.onclick=ev=>{ ev.stopPropagation(); addForm(r,el); };
+}
+// ---- add a word you read to your flashcards ----
+const AR_W='[\u0621-\u063A\u0641-\u0652\u0670]+';
+const unmark=w=>(w||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[،.:!؟?؛«»"()﴿﴾]/g,'').trim();
+function inDeck(ar){ const k=unmark((ar||'').split(/\s*\/\s*/)[0]); if(!k) return null; return CARDS.find(c=>unmark(c.ar.split(/\s*\/\s*/)[0])===k)||null; }
+function sentenceOf(el){
+  const box=el.closest('.rc-s,p,h3,li,.sb-ar,.vq-w')||el.parentElement;
+  const ws=[...box.querySelectorAll('.tw')], i=ws.indexOf(el); if(i<0) return {ctx:el.textContent.trim(),at:0};
+  const end=w=>/[.؟!?۔]$/.test(w.textContent.trim());
+  let a=i; while(a>0&&!end(ws[a-1])&&i-a<14) a--;
+  let b=i; while(b<ws.length-1&&!end(ws[b])&&b-i<14) b++;
+  return {ctx:ws.slice(a,b+1).map(w=>w.textContent.trim()).join(' '), at:i-a};
+}
+function ctxHtml(c){ return (c.ctx||'').split(' ').map((w,k)=>k===c.at?`<mark>${esc(w)}</mark>`:esc(w)).join(' '); }
+// every dictionary entry (and this book's own word list) whose note says it comes from `base`
+function familyOf(base){
+  if(!base) return [];
+  const re=new RegExp('\\bof\\s+'+base.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\u064B-\\u0652\\u0621-\\u064A])'), out=[];
+  for(const e of DICT.E) if(e.a===base||re.test(e.n||'')) out.push(e);
+  if(curGloss) for(const k in curGloss){ const g=curGloss[k]; if(k===base||re.test(g[2]||'')) out.push({a:k,e:g[0],r:g[1]||'',n:g[2]||''}); }
+  return out;
+}
+const toHe=a=>a.replace(/^[أتني]/,'ي');               // أُرِيدُ / تُرِيدُ / نُرِيدُ → يُرِيدُ
+function toInfinitive(list){                            // “I want” → “to want”
+  for(const e of list) for(const p of (e.e||'').split(/\s*\/\s*/)){
+    const m=p.match(/^(?:I|we|you|they)(?:\s*\([^)]*\))?(?:\s+(?:all|both|two))?(?:\s*\([^)]*\))?\s+(.+)$/i);
+    if(m&&!/^(will|did|do|are|were|was|have|had)\b/i.test(m[1])) return 'to '+m[1];
+  }
+  return '';
+}
+function dictNoun(a,n){                                // البَيْتُ → بَيْتُ (drop “al-” and the sun-letter shadda)
+  if(/pronoun|particle|name|city|country/.test(n||'')) return a;
+  if(!/^ال/.test(a)||a.length<5) return /manṣūb|majrūr/.test(n||'')?a.replace(/\u064B(\u0651?)ا$|ا\u064B$/,'$1\u064C').replace(/\u0651\u064Bا$/,'\u0651\u064C').replace(/\u064D$/,'\u064C').replace(/[\u064E\u0650]$/,'\u064F'):a;
+  let w=a.slice(2).replace(/^\u0652/,'');
+  w=w.replace(/^(.)([\u064E\u064F\u0650]?)\u0651/,'$1$2');
+  return w.replace(/[\u064E\u064F\u0650]$/,'\u064C');   // the case ending becomes -un
+}
+function rootVerbs(r){                                   // verb entries sharing a root (dictionary + this book's list)
+  if(!r) return [];
+  const out=DICT.E.filter(e=>e.r===r&&/tense|command/.test(e.n||'')&&!/\+/.test(e.n||''));
+  if(curGloss) for(const k in curGloss){ const g=curGloss[k]; if(g[1]===r&&/tense|command/.test(g[2]||'')) out.push({a:k,e:g[0],r,n:g[2]||''}); }
+  return out;
+}
+const only=list=>{ const s=[...new Set(list.map(x=>x.replace(/[،.:!؟?«»]/g,'')))]; return s.length===1?s[0]:''; };
+function guessAdd(r,el){
+  const ents=(r&&r.entries)||[], e=ents[0]||{a:el.textContent,e:'',n:''}, n=e.n||'';
+  const base=((n.match(new RegExp('\\bof\\s+('+AR_W+')'))||[])[1])||'';
+  const bare=!n&&/^(he|it) \w/.test(e.e||'')&&/َ$/.test(e.a);       // “he entered” with no note
+  const isVerb=bare||/tense|command|subjunctive|jussive|passive|\bverb\b/i.test(n)&&!/maṣdar|verbal noun|doer|fāʿil/i.test(n);
+  const g={...sentenceOf(el), kind:isVerb?'v':'w', en:'', ar:'', pl:'', gen:'', past:'', pres:'', cmd:'', msd:'', fa:'', faEn:'Someone who '};
+  if(isVerb){
+    const isHePast=x=>(/past tense/.test(x.n||'')&&!/\+/.test(x.n||'')&&(/“he”/.test(x.n)||/^he\b/.test(x.e||'')))||(!x.n&&/^(he|it) /.test(x.e||'')&&/َ$/.test(x.a));
+    const isHePres=x=>/present tense/.test(x.n||'')&&!/\+/.test(x.n||'')&&(/“he”/.test(x.n)||/^he\b/.test(x.e||''));
+    const ofBase=familyOf(base), byRoot=rootVerbs(e.r);
+    g.past=base||(isHePast(e)?e.a.replace(/[،.:!؟?«»]/g,''):'')||only(byRoot.filter(isHePast).map(x=>x.a));
+    const fam=[...ofBase, ...(base?[]:familyOf(g.past)), ...ents];
+    const pool=fam.length>ents.length?fam:[...ents,...byRoot];
+    g.pres=only(pool.filter(isHePres).map(x=>x.a))
+      ||only(pool.filter(x=>/present tense/.test(x.n||'')&&!/\+/.test(x.n||'')&&/ُ$/.test(x.a)&&/^(I|we|you)\b(?! all)(?! \(f)/.test(x.e||'')).map(x=>toHe(x.a)));
+    const cmd=fam.find(x=>/command/.test(x.n)&&(!/“/.test(x.n)||/“you \(m/.test(x.n)));
+    if(cmd) g.cmd=cmd.a;
+    const ms=fam.find(x=>/maṣdar|verbal noun/i.test(x.n)&&x.a!==g.past); if(ms) g.msd=ms.a;
+    const fa=fam.find(x=>/fāʿil|doer/i.test(x.n)); if(fa) g.fa=fa.a;
+    g.en=toInfinitive(pool.filter(x=>/present tense/.test(x.n||'')));
+  } else {
+    if(/plural of/.test(n)&&base){ g.ar=base; g.pl=e.a; } else g.ar=e.a;
+    g.ar=dictNoun(g.ar.replace(/[،.:!؟?«»]/g,''),n);
+    const be=base&&familyOf(base).find(x=>x.a===base);
+    g.en=((be&&be.e)||e.e||'').replace(/^(the|a|an) /i,'');
+    g.gen=/feminine/.test(n)?'f':/masculine/.test(n)?'m':'';
+  }
+  return g;
+}
+function addForm(r,el){
+  const g=guessAdd(r,el);
+  const fld=(k,label,ar,ph)=>`<label class="af-f"><span>${label}</span><input data-f="${k}" ${ar?'class="ar" dir="rtl"':''} value="${esc(g[k])}" placeholder="${esc(ph||'')}"></label>`;
+  const draw=()=>{
+    pop.innerHTML=`<button class="wp-x" aria-label="Close">×</button><div class="af">
+      <div class="wp-rl">Add to my flashcards</div>
+      <div class="af-k"><button data-k="w" class="${g.kind==='w'?'on':''}">Word</button><button data-k="v" class="${g.kind==='v'?'on':''}">Verb</button></div>
+      ${g.kind==='w'?`${fld('ar','Arabic (dictionary form)',1)}${fld('en','Meaning',0,'e.g. house')}${fld('pl','Plural',1,'leave empty if none')}
+        <label class="af-f"><span>Gender</span><select data-f="gen"><option value="">—</option><option value="m" ${g.gen==='m'?'selected':''}>Masculine</option><option value="f" ${g.gen==='f'?'selected':''}>Feminine</option></select></label>`
+      :`${fld('en','Meaning',0,'to …')}${fld('past','He did (past)',1)}${fld('pres','He does (present)',1)}${fld('cmd','Do! (command)',1)}${fld('msd','Maṣdar',1)}
+        <div class="af-sub">Ism fāʿil — saved as its own card in <b>Ism Fāʿil (Doers)</b></div>${fld('fa','The doer',1,'leave empty to skip')}${fld('faEn','Meaning',0)}`}
+      <p class="af-note">Filled in from the dictionary where it could. Check the vowels, and leave a box empty if you’re not sure.</p>
+      <div class="af-ctx"><span class="ctx-l">Where you read it</span><div class="ar" dir="rtl">${ctxHtml(g)}</div></div>
+      <div class="af-btns"><button class="af-c">Cancel</button><button class="af-s">Save card</button></div></div>`;
+    pop.querySelector('.wp-x').onclick=closePop;
+    pop.querySelector('.af-c').onclick=e=>{ e.stopPropagation(); closePop(); };
+    pop.querySelectorAll('[data-f]').forEach(i=>i.oninput=i.onchange=()=>{ g[i.dataset.f]=i.value; });
+    pop.querySelectorAll('[data-k]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); g.kind=b.dataset.k; draw(); });
+    pop.querySelector('.af-s').onclick=e=>{ e.stopPropagation(); saveAdd(g); };
+  };
+  draw();
+}
+function saveAdd(g){
+  const t=s=>(s||'').trim(), now=Date.now(), base={ctx:g.ctx, at:g.at, mine:1, lesson:'Added from reading', ln:100, tr:''};
+  const cards=[];
+  if(g.kind==='w'){
+    if(!t(g.ar)||!t(g.en)) return toast('Fill in the Arabic and the meaning');
+    cards.push({...base, en:t(g.en), ar:t(g.ar), pl:t(g.pl), g:g.gen, cat:'My Words'});
+  } else {
+    if(!t(g.past)||!t(g.en)) return toast('Fill in the meaning and the past tense');
+    const f=[t(g.past),t(g.pres),t(g.cmd),t(g.msd)]; while(!f[f.length-1]) f.pop();
+    cards.push({...base, en:t(g.en), ar:f.map(x=>x||'—').join(' / '), pl:'', g:'', cat:'Verbs'});
+    if(t(g.fa)) cards.push({...base, en:t(g.faEn)&&t(g.faEn)!=='Someone who'?t(g.faEn):'Someone who '+t(g.en).replace(/^to\s+/,''), ar:t(g.fa), pl:'', g:'m', cat:'Ism Fāʿil (Doers)'});
+  }
+  const dup=cards.map(c=>inDeck(c.ar)).find(Boolean);
+  if(dup) return toast(`Already in your flashcards (${dup.cat})`);
+  cards.forEach((c,k)=>{ c.id=String(now+k); S.mine[c.id]={...c,t:now}; });
+  save(); loadMine(); closePop();
+  toast(cards.length>1?'Added — verb + ism fāʿil cards':'Added to your flashcards');
 }
 document.addEventListener('click',e=>{ const t=e.target.closest('.tw'); if(t){ showWord(t); return; } if(!e.target.closest('#wpop')) closePop(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closePop(); });
-addEventListener('scroll',()=>{ if(!pop.classList.contains('sheet')) closePop(); },{passive:true});
+addEventListener('scroll',()=>{ if(!pop.classList.contains('sheet')&&!pop.querySelector('.af')) closePop(); },{passive:true});
+pop.addEventListener('keydown',e=>{ if(e.target.matches('input,select')&&e.key!=='Escape') e.stopPropagation(); });
 
 
 // ---- My books: books the user adds from a file or by pasting chapters; kept on this device and in their account ----
