@@ -106,6 +106,10 @@ body{position:relative}
 .pill.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 select,input[type=search]{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 12px}
 input[type=search]{min-width:220px;flex:1}
+.own-box{margin-top:14px}.own-box label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.own-row{display:flex;gap:8px;flex-wrap:wrap}.own-row input{flex:1;min-width:220px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.own-err{color:#c0392b;margin:10px 0 0;font-size:14px}.own-wait{text-align:center;padding:40px 20px}
+.own-spin{width:34px;height:34px;margin:0 auto 14px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:ownspin 1s linear infinite}@keyframes ownspin{to{transform:rotate(360deg)}}
 .go{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:9px 18px;font-weight:600}
 .go:disabled{opacity:.4;cursor:default}
 .ghost{background:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px}
@@ -1525,7 +1529,7 @@ function renderBooks(){
 // ---- reading comprehension ----
 S.rc=S.rc||{n:0,right:0,total:0};
 let rc={tab:'q',level:S.rcLevel||'f',topic:'any',tash:S.rcTash??true,data:null,picks:{},marked:false,showEn:false,showVocab:false};
-const RC_TOPICS=[['any','🎲 Random topic'],['day','My day'],['family','Family & home'],['school','School'],['free','Free time'],['food','Food'],['town','My town'],['weather','Weather'],['trip','Travel'],['market','Shopping'],['ramadan','Ramadan & Eid'],['jumuah','Masjid & Jumuʿah'],['hajj','Hajj & ʿUmrah'],['doctor','Health'],['future','Jobs & future'],['ilm','Seeking knowledge'],['seerah','Seerah & Companions'],['quran','The Qur’an'],['nature','Nature & animals'],['manners','Manners & character'],['tech','Technology']];
+const RC_TOPICS=[['any','🎲 Random topic'],['day','My day'],['family','Family & home'],['school','School'],['free','Free time'],['food','Food'],['town','My town'],['weather','Weather'],['trip','Travel'],['market','Shopping'],['ramadan','Ramadan & Eid'],['jumuah','Masjid & Jumuʿah'],['hajj','Hajj & ʿUmrah'],['doctor','Health'],['future','Jobs & future'],['ilm','Seeking knowledge'],['seerah','Seerah & Companions'],['quran','The Qur’an'],['nature','Nature & animals'],['manners','Manners & character'],['tech','Technology'],['own','✏️ Your own topic']];
 const RC_LV={f:'Beginner',h:'Intermediate',x:'Hard'};
 const RC_TYPES={story:'Story',email:'Email',diary:'Diary',letter:'Letter',article:'Article',conversation:'Conversation',notice:'Notice',advert:'Advert',interview:'Interview',recipe:'Recipe'};
 S.rcDone=S.rcDone||[];
@@ -1541,6 +1545,7 @@ function libToComp(p){
 function rcLibPool(all){ return (window.LIB||[]).filter(p=>p.lv===rc.level&&(rc.topic==='any'||p.tp===rc.topic)&&(all||!S.rcDone.includes(p.id))); }
 const stripT=t=>t.replace(/[\u064B-\u0652\u0670]/g,'');
 function rcNew(){
+  if(rc.topic==='own'){ rc.data=rc.ownData||null; rc.picks={}; rc.marked=false; rc.showEn=false; rc.showVocab=false; return; }
   const canGen = rc.level!=='x' && (rc.topic==='any' || (window.COMP_TOPICS||[]).includes(rc.topic));
   let lib = rcLibPool(false); rc.restart=false;
   if(!lib.length && !canGen && rcLibPool(true).length){ const ids=rcLibPool(true).map(p=>p.id); S.rcDone=S.rcDone.filter(i=>!ids.includes(i)); save(); lib=rcLibPool(false); rc.restart=true; }
@@ -1556,6 +1561,7 @@ function renderReading(){
   if(rc.tab==='h') return hd.src==='j'?renderJawami():renderHadith();
   curGloss=null;
   if(!rc.data) rcNew();
+  if(!rc.data) return renderOwnEmpty();
   const D=rc.data, T=t=>rc.tash?t:stripT(t), total=D.qs.length;
   const score=D.qs.filter((q,i)=>rc.picks[i]===q.ans).length, answered=Object.keys(rc.picks).length;
   const passage=D.paras.map(p=>`<p class="rc-p">${p.map(s=>`<span class="rc-s">${tapAr(T(s.ar))}</span>${rc.showEn?`<span class="rc-en">${esc(s.en)}</span>`:''}`).join(' ')}</p>`).join('');
@@ -1572,10 +1578,10 @@ function renderReading(){
       <div><label>Topic</label><div>${RC_TOPICS.map(([k,n])=>rcPill('topic',k,n)).join('')}</div></div>
       <div><label>Text</label><div><button class="pill ${rc.tash?'on':''}" id="rctash">${rc.tash?'✓ ':''}Show tashkīl</button></div></div>
     </div>
-    <p class="muted small" style="margin:12px 0 0">${(()=>{const all=rcLibPool(true), unread=rcLibPool(false); const gen=rc.level!=='x'&&(rc.topic==='any'||(window.COMP_TOPICS||[]).includes(rc.topic)); return all.length?`Hand-written passages: ${all.length-unread.length} of ${all.length} read for this level and topic${rc.restart?' — you’d read them all, so they’re starting again':''}.${gen?' Generated passages are mixed in, so you won’t run out.':''}`:'Every passage for this level and topic is generated fresh each time.';})()}</p>
+    ${rc.topic==='own'?rcOwnBox():`<p class="muted small" style="margin:12px 0 0">${(()=>{const all=rcLibPool(true), unread=rcLibPool(false); const gen=rc.level!=='x'&&(rc.topic==='any'||(window.COMP_TOPICS||[]).includes(rc.topic)); return all.length?`Hand-written passages: ${all.length-unread.length} of ${all.length} read for this level and topic${rc.restart?' — you’d read them all, so they’re starting again':''}.${gen?' Generated passages are mixed in, so you won’t run out.':''}`:'Every passage for this level and topic is generated fresh each time.';})()}</p>`}
   </section>
   <div class="rc-grid">
-    <article class="flash rc-card"><div class="fband grain g2"><span class="otag">${RC_LV[D.lib?D.lv:rc.level]} · ${RC_TYPES[D.ty]||'Story'}${rc.topic==='any'?` · ${(RC_TOPICS.find(t=>t[0]===D.topic)||[,''])[1]}`:''} · ${D.words} words</span><span class="fl">${esc(D.title.en)}</span></div>
+    <article class="flash rc-card"><div class="fband grain g2"><span class="otag">${D.ai?'✨ AI · ':''}${RC_LV[D.lib?D.lv:rc.level]} · ${RC_TYPES[D.ty]||'Story'}${rc.topic==='any'?` · ${(RC_TOPICS.find(t=>t[0]===D.topic)||[,''])[1]}`:''} · ${D.words} words</span><span class="fl">${esc(D.title.en)}</span></div>
       <div class="rc-body"><div class="rc-title ar">${esc(T(D.title.ar))}</div><div class="rc-text ar" dir="rtl">${passage}</div>
         <div class="rc-tools"><button class="ghost" id="rcsay">🔊 Listen</button><button class="ghost" id="rcvocab">${rc.showVocab?'Hide':'Show'} vocabulary</button>${rc.marked?`<button class="ghost" id="rcen">${rc.showEn?'Hide':'Show'} translation</button>`:''}</div>
         ${rc.showVocab?`<div class="rc-vocab">${D.vocab.map(([a,e])=>`<span class="wchip"><span class="ar">${esc(T(a))}</span><em>${esc(e)}</em></span>`).join('')}</div>`:''}
@@ -1592,8 +1598,48 @@ function renderReading(){
   $('#rcvocab').onclick=()=>{rc.showVocab=!rc.showVocab; const y=scrollY; renderReading(); scrollTo(0,y);};
   $('#rcen')&&($('#rcen').onclick=()=>{rc.showEn=!rc.showEn; const y=scrollY; renderReading(); scrollTo(0,y);});
   document.querySelectorAll('.rc-o').forEach(b=>b.onclick=()=>{rc.picks[+b.dataset.q]=b.dataset.o; const y=scrollY; renderReading(); scrollTo(0,y);});
-  $('#rccheck')&&($('#rccheck').onclick=()=>{rc.marked=true; if(D.lib&&!S.rcDone.includes(D.id)) S.rcDone.push(D.id); S.rc.n++; S.rc.right+=score; S.rc.total+=total; D.qs.forEach((q,i)=>logReview(rc.picks[i]===q.ans)); save(); const y=scrollY; renderReading(); scrollTo(0,y);});
-  $('#rcnew')&&($('#rcnew').onclick=()=>{rcNew(); renderReading(); scrollTo(0,0);});
+  $('#rccheck')&&($('#rccheck').onclick=()=>{rc.marked=true; if(D.lib&&!D.ai&&!S.rcDone.includes(D.id)) S.rcDone.push(D.id); S.rc.n++; S.rc.right+=score; S.rc.total+=total; D.qs.forEach((q,i)=>logReview(rc.picks[i]===q.ans)); save(); const y=scrollY; renderReading(); scrollTo(0,y);});
+  $('#rcnew')&&($('#rcnew').onclick=()=>{ if(rc.topic==='own') return rcOwnGo(); rcNew(); renderReading(); scrollTo(0,0);});
+  rcOwnBind();
+}
+// ---- your own topic (AI) ----
+const OWN_IDEAS=['a visit to the dentist','bees and honey','the life of Imam al-Shāfiʿī','Ramadan in Indonesia','a lost cat','the history of Córdoba','a day at a farm','my first job','the water cycle','Masjid al-Aqṣā'];
+function rcOwnBox(){
+  const busy=rc.ownBusy, v=esc(S.rcOwnTopic||'');
+  return `<div class="own-box"><label for="owntopic">Your topic</label>
+    <div class="own-row"><input id="owntopic" maxlength="120" placeholder="e.g. ${esc(OWN_IDEAS[Math.floor(Date.now()/6e4)%OWN_IDEAS.length])}" value="${v}" ${busy?'disabled':''}>
+    <button class="cta" id="owngo" ${busy?'disabled':''}>${busy?'Writing…':'✨ Write a passage'}</button></div>
+    ${rc.ownErr?`<p class="own-err">${esc(rc.ownErr)}</p>`:''}
+    <p class="muted small">Type anything, and AI (Google Gemini) writes a new passage on it at your level, with questions. Each one is different. AI can make mistakes, so don’t treat it as a source for rulings or ḥadīth.</p></div>`;
+}
+function renderOwnEmpty(){
+  $('#app').innerHTML=`<div class="pagehead grain g2"><i class="bgl">فهم</i><span class="otag">Comprehension</span><div class="ph-ar">فَهْمُ المَقْرُوءِ</div><div class="ph-en">Read a new passage and answer the questions</div></div>${readTabs('p')}
+  <section class="panel rc-set"><div class="optgrid">
+      <div><label>Level</label><div>${rcPill('level','f','Beginner')}${rcPill('level','h','Intermediate')}${rcPill('level','x','Hard')}</div></div>
+      <div><label>Topic</label><div>${RC_TOPICS.map(([k,n])=>rcPill('topic',k,n)).join('')}</div></div>
+    </div>${rcOwnBox()}</section>
+  <section class="panel own-wait">${rc.ownBusy?`<div class="own-spin"></div><p>Writing a ${RC_LV[rc.level].toLowerCase()} passage about <b>${esc(S.rcOwnTopic||'')}</b>…<br><span class="muted small">This usually takes 10–30 seconds.</span></p>`:`<p class="muted">Type a topic above and press <b>✨ Write a passage</b>.</p>`}</section>`;
+  document.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>{rc[b.dataset.rk]=b.dataset.rv; if(b.dataset.rk==='level'){S.rcLevel=rc.level; save();} rcNew(); renderReading();});
+  rcOwnBind();
+}
+function rcOwnBind(){
+  const i=$('#owntopic'), b=$('#owngo'); if(!i||!b) return;
+  i.oninput=()=>{S.rcOwnTopic=i.value;};
+  i.onkeydown=e=>{ if(e.key==='Enter') rcOwnGo(); };
+  b.onclick=rcOwnGo;
+}
+async function rcOwnGo(){
+  const i=$('#owntopic'); if(i) S.rcOwnTopic=i.value.trim();
+  const topic=(S.rcOwnTopic||'').trim();
+  if(!topic){ rc.ownErr='Type a topic first.'; return renderReading(); }
+  if(rc.ownBusy) return;
+  save(); rc.ownBusy=true; rc.ownErr=''; rc.ownData=null; rcNew(); renderReading(); scrollTo(0,0);
+  try{
+    if(!window.AIPassage) await new Promise((ok,no)=>{ const t=setTimeout(()=>no(new Error('The AI part of the site didn’t load — check your connection and refresh.')),8000); addEventListener('aiready',()=>{clearTimeout(t);ok();},{once:true}); });
+    const p=await window.AIPassage.write(topic, rc.level);
+    rc.ownData=libToComp(p); rc.ownData.ai=1;
+  }catch(e){ rc.ownErr=e.message||String(e); }
+  rc.ownBusy=false; if(rc.topic==='own'){ rcNew(); renderReading(); }
 }
 
 
@@ -1727,5 +1773,6 @@ go('home');
 </script>
 <script src="features.js?v=202611292351"></script>
 <script type="module" src="account.js?v=202611292351"></script>
+<script type="module" src="ai.js?v=202612031400"></script>
 </body>
 </html>
