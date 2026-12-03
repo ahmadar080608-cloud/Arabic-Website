@@ -153,8 +153,13 @@ function myDay(P, L){
     d.fact(`What is ${N}'s favourite day?`, day, [...DAY,O('','Monday')], v=>`${N}'s favourite day is ${v}.`);
     d.fact(`Why is ${day.en} ${N}'s favourite day?`, act, ACT, null, {why:1});
   }
-  d.s(`يَوْمِي مُزْدَحِمٌ، لَكِنِّي ${g('سَعِيدٌ','سَعِيدَةٌ')} بِهِ.`, `My day is busy, but I am happy with it.`, [['مُزْدَحِمٌ','busy, crowded']]);
-  d.fact(`How does ${N} feel about ${his} day?`, O('','busy but happy with it'), [O('','busy but happy with it'),O('','bored'),O('','tired and unhappy'),O('','relaxed and quiet')], null);
+  const END = [[`يَوْمِي مُزْدَحِمٌ، لَكِنِّي ${g('سَعِيدٌ','سَعِيدَةٌ')} بِهِ.`,`My day is busy, but I am happy with it.`,'busy but happy with it',[['مُزْدَحِمٌ','busy, crowded']]],
+    [`أَحْيَانًا أَشْعُرُ بِالتَّعَبِ فِي آخِرِ اليَوْمِ، وَلَكِنِّي أَحْمَدُ اللّٰهَ عَلَى كُلِّ شَيْءٍ.`,`Sometimes I feel tired at the end of the day, but I thank Allah for everything.`,'sometimes tired, but thankful',[['أَحْيَانًا','sometimes'],['التَّعَبُ','tiredness'],['أَحْمَدُ','I praise, I thank']]],
+    [`يَوْمِي هَادِئٌ وَمُنَظَّمٌ، وَهَذَا يُعْجِبُنِي كَثِيرًا.`,`My day is calm and organised, and I like that a lot.`,'calm and organised, which '+he+' likes',[['هَادِئٌ','calm'],['مُنَظَّمٌ','organised'],['يُعْجِبُنِي','I like it']]],
+    [`أَتَمَنَّى أَنْ يَكُونَ عِنْدِي وَقْتٌ أَكْثَرُ لِلرَّاحَةِ، فَيَوْمِي طَوِيلٌ جِدًّا.`,`I wish I had more time to rest, because my day is very long.`,'too long, with not enough rest',[['أَتَمَنَّى','I wish'],['الرَّاحَةُ','rest']]]];
+  const en_ = R(END);
+  d.s(en_[0], en_[1], en_[3]);
+  d.fact(`How does ${N} feel about ${his} day?`, O('',en_[2]), END.map(e=>O('',e[2])), null);
   d.nm = [`${N}'s mother is a teacher.`,`${N}'s favourite food is pizza.`,`${N} has a part-time job.`,`${N} wants to travel abroad next year.`,`${N}'s best friend is called Sami.`,`${N} is learning to swim.`];
   return d;
 }
@@ -248,7 +253,8 @@ function myFamily(P, L){
     d.s(`أَتَقَاسَمُ غُرْفَتِي مَعَ ${same.refGen}.`, `I share my room with my ${same.refEn}.`, [['أَتَقَاسَمُ','I share']]);
     d.fact(null,null,null,null,{tf:[`${N} shares a bedroom.`, `${N} has a bedroom of ${his} own.`]});
   } else {
-    d.s(`عِنْدِي غُرْفَةٌ خَاصَّةٌ بِي.`, `I have my own room.`, [['خَاصَّةٌ بِي','my own']]);
+    const OWN = R([[`عِنْدِي غُرْفَةٌ خَاصَّةٌ بِي.`,`I have my own room.`],[`لِي غُرْفَةٌ وَحْدِي، وَأُحِبُّ أَنْ أُرَتِّبَهَا بِنَفْسِي.`,`I have a room to myself, and I like to tidy it myself.`],[`غُرْفَتِي لِي وَحْدِي، وَفِيهَا مَكْتَبٌ صَغِيرٌ لِلدِّرَاسَةِ.`,`My room is just for me, and it has a small desk for studying.`]]);
+    d.s(OWN[0], OWN[1], [['خَاصَّةٌ بِي','my own'],['وَحْدِي','on my own'],['أُرَتِّبُ','I tidy'],['مَكْتَبٌ','desk']].filter(v=>OWN[0].includes(v[0].replace(/ٌ$/,'').slice(0,4))));
     d.fact(null,null,null,null,{tf:[`${N} has a bedroom of ${his} own.`, `${N} shares a bedroom with ${his} brother.`]});
   }
   const FAV = [O('المَطْبَخَ','the kitchen',{w:O('لِأَنِّي أُحِبُّ الطَّبْخَ مَعَ أُمِّي',`because ${he} likes cooking with ${his} mother`,{e1:'because I love cooking with my mother'})}),
@@ -550,8 +556,10 @@ function myDoctor(P, L){
   d.fact(`What advice did the doctor give?`, a1, ADV.filter(a=>a!==a2).concat([O('','do lots of sport')]), v=>`The doctor told ${N} to ${v}.`, {why:1});
   const TASTE = [O('مُرًّا','bitter'),O('حُلْوًا','sweet')], ta = R(TASTE);
   const AFTER = [O('ثَلَاثَةِ أَيَّامٍ','three days'),O('أَرْبَعَةِ أَيَّامٍ','four days'),O('أُسْبُوعٍ','a week')], af = R(AFTER);
-  d.s(`بَعْدَ ذَلِكَ ذَهَبْنَا إِلَى الصَّيْدَلِيَّةِ وَاشْتَرَيْنَا الدَّوَاءَ، وَكَانَ طَعْمُهُ ${ta.ar}.`,
-      `After that we went to the pharmacy and bought the medicine; it tasted ${ta.en}.`, [['الصَّيْدَلِيَّةُ','the pharmacy'],['طَعْمُهُ','its taste'],['مُرٌّ','bitter'],['حُلْوٌ','sweet']].filter(v=>!['مُرٌّ','حُلْوٌ'].includes(v[0])||ta.ar.startsWith(v[0].slice(0,2))));
+  const PH = R([[`بَعْدَ ذَلِكَ ذَهَبْنَا إِلَى الصَّيْدَلِيَّةِ وَاشْتَرَيْنَا الدَّوَاءَ، وَكَانَ طَعْمُهُ ${ta.ar}.`,`After that we went to the pharmacy and bought the medicine; it tasted ${ta.en}.`],
+    [`ثُمَّ اشْتَرَى لِي أَبِي الدَّوَاءَ مِنَ الصَّيْدَلِيَّةِ، وَكَانَ طَعْمُهُ ${ta.ar}.`,`Then my father bought me the medicine from the pharmacy; it tasted ${ta.en}.`],
+    [`أَعْطَانِي الصَّيْدَلِيُّ الدَّوَاءَ وَشَرَحَ لِي كَيْفَ آخُذُهُ، وَكَانَ طَعْمُهُ ${ta.ar}.`,`The pharmacist gave me the medicine and explained how to take it; it tasted ${ta.en}.`]]);
+  d.s(PH[0], PH[1], [['الصَّيْدَلِيَّةُ','the pharmacy'],['طَعْمُهُ','its taste'],['مُرٌّ','bitter'],['حُلْوٌ','sweet']].filter(v=>!['مُرٌّ','حُلْوٌ'].includes(v[0])||ta.ar.startsWith(v[0].slice(0,2))));
   d.para();
   const HOME = [O('بَقِيتُ فِي السَّرِيرِ وَشَرِبْتُ الشَّايَ بِالعَسَلِ',`stayed in bed and drank tea with honey`,{e1:'I stayed in bed and drank tea with honey'}),O('قَرَأْتُ كِتَابًا وَنِمْتُ كَثِيرًا',`read a book and slept a lot`,{e1:'I read a book and slept a lot'}),O('شَاهَدْتُ دُرُوسًا عَلَى الإِنْتَرْنِت',`watched lessons online`,{e1:'I watched lessons online'})];
   const hm = R(HOME), called = Math.random()<.5;
@@ -582,7 +590,10 @@ function myJumuah(P, L){
   d.s(`قَبْلَ الصَّلَاةِ أَغْتَسِلُ وَأَلْبَسُ ${cl.ar} وَأَضَعُ العِطْرَ، وَنَصِلُ إِلَى المَسْجِدِ ${ar.ar}.`, `Before the prayer I have a bath (ghusl), put on ${cl.en} and wear perfume, and we arrive at the mosque ${ar.en}.`, [['أَغْتَسِلُ','I do ghusl, I bathe'],['أَلْبَسُ','I wear'],['أَضَعُ العِطْرَ','I put on perfume'],['نَصِلُ','we arrive'],['الأَذَانُ','the call to prayer'],['مُتَأَخِّرِينَ','late (plural)']].filter(v=>!['الأَذَانُ','مُتَأَخِّرِينَ'].includes(v[0])||ar.ar.includes(v[0].slice(2,6))));
   d.fact(`What does ${N} wear to the mosque?`, cl, CL.concat([O('','sports clothes'),O('','school uniform')]), v=>`${N} wears ${v} to the mosque.`);
   d.fact(`When do they arrive at the mosque?`, ar, ARR.concat([O('','after the khuṭbah')]), v=>`They arrive ${v}.`);
-  if(L==='h' || Math.random()<.6) { d.s(`وَأَقْرَأُ سُورَةَ الكَهْفِ قَبْلَ الخُطْبَةِ.`, `And I read Sūrat al-Kahf before the khuṭbah.`, [['سُورَةُ الكَهْفِ','Sūrat al-Kahf'],['الخُطْبَةُ','the sermon, khuṭbah']]); d.fact(null,null,null,null,{tf:[`${N} reads Sūrat al-Kahf before the khuṭbah.`,`${N} reads Sūrat al-Baqarah before the khuṭbah.`]}); }
+  if(Math.random()<(L==='h'?.6:.4)) { const KX = R([[`وَأَقْرَأُ سُورَةَ الكَهْفِ قَبْلَ الخُطْبَةِ.`,`And I read Sūrat al-Kahf before the khuṭbah.`,`${N} reads Sūrat al-Kahf before the khuṭbah.`,`${N} reads Sūrat al-Baqarah before the khuṭbah.`],
+      [`وَأُكْثِرُ مِنَ الصَّلَاةِ عَلَى النَّبِيِّ ﷺ فِي هَذَا اليَوْمِ.`,`And I send lots of blessings on the Prophet ﷺ on this day.`,`${N} sends lots of blessings on the Prophet ﷺ on Fridays.`,`${N} reads the whole Qur’an every Friday.`],
+      [`وَأَدْعُو كَثِيرًا فِي آخِرِ سَاعَةٍ بَعْدَ العَصْرِ.`,`And I make lots of duʿāʾ in the last hour after ʿAṣr.`,`${N} makes duʿāʾ in the last hour after ʿAṣr.`,`${N} makes duʿāʾ only before Fajr on Fridays.`]]);
+    d.s(KX[0], KX[1], [['سُورَةُ الكَهْفِ','Sūrat al-Kahf'],['الخُطْبَةُ','the sermon, khuṭbah'],['أُكْثِرُ مِنْ','I do a lot of'],['أَدْعُو','I supplicate']].filter(v=>KX[0].includes(v[0].split(' ')[0].slice(0,4)))); d.fact(null,null,null,null,{tf:[KX[2],KX[3]]}); }
   const LANG = [O('بِالعَرَبِيَّةِ وَالإِنْجِلِيزِيَّةِ','in Arabic and English'),O('بِالعَرَبِيَّةِ فَقَطْ','in Arabic only')], la = R(LANG);
   const TOP = [O('بِرِّ الوَالِدَيْنِ','being good to parents'),O('الصِّدْقِ','honesty'),O('الصَّبْرِ','patience'),O('أَهَمِّيَّةِ الصَّلَاةِ','the importance of prayer')], tp = R(TOP);
   d.para();
@@ -758,9 +769,13 @@ function myQuran(P, L){
       [['أَصْعَبُ','hardest'],['المُتَشَابِهَةُ','similar'],['الطَّوِيلَةُ','long'],['المُرَاجَعَةُ','revision'],['أُكْمِلَ','(to) complete'],['مَعَانِي','meanings'],['أُعَلِّمَ','(to) teach']].filter(v=>v[0]==='أَصْعَبُ'||(hd.ar+gl.ar).includes(v[0].replace(/^ال/,'').replace(/ُ$/,'').slice(0,4))));
   d.fact(`What does ${N} find hardest?`, hd, HARD.concat([O('','waking up for Fajr')]), null, {why:1});
   d.fact(`What is ${N}'s goal?`, gl, GOAL.concat([O('','win a recitation competition')]), v=>`${N} wants to ${v}.`, {noAr:1});
-  if(L==='h' || Math.random()<.5){
-    d.s(`وَأَتَذَكَّرُ دَائِمًا قَوْلَ النَّبِيِّ ﷺ: «خَيْرُكُمْ مَنْ تَعَلَّمَ القُرْآنَ وَعَلَّمَهُ».`, `And I always remember the saying of the Prophet ﷺ: “The best of you is the one who learns the Qur’an and teaches it.”`, [['أَتَذَكَّرُ','I remember'],['خَيْرُكُمْ','the best of you']]);
-    d.fact(`What ḥadīth does ${N} remember?`, O('',`the best of you is the one who learns the Qur’an and teaches it`), [O('','the best of you is the one who learns the Qur’an and teaches it'),O('','smiling at your brother is charity'),O('','the strong person controls himself when angry'),O('','deeds are by intentions')], null, {why:1});
+  if(Math.random()<(L==='h'?.7:.4)){
+    const QH = [[`خَيْرُكُمْ مَنْ تَعَلَّمَ القُرْآنَ وَعَلَّمَهُ`,`the best of you is the one who learns the Qur’an and teaches it`,[['خَيْرُكُمْ','the best of you']]],
+      [`اقْرَءُوا القُرْآنَ، فَإِنَّهُ يَأْتِي يَوْمَ القِيَامَةِ شَفِيعًا لِأَصْحَابِهِ`,`read the Qur’an, for it will come on the Day of Resurrection as an intercessor for its companions`,[['اقْرَءُوا','read! (plural)'],['شَفِيعًا','intercessor'],['يَوْمُ القِيَامَةِ','the Day of Resurrection']]],
+      [`مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللّٰهِ فَلَهُ بِهِ حَسَنَةٌ`,`whoever reads a letter of the Book of Allah gets a good deed for it`,[['حَرْفٌ','letter'],['حَسَنَةٌ','good deed']]]];
+    const qh = R(QH);
+    d.s(`وَأَتَذَكَّرُ دَائِمًا قَوْلَ النَّبِيِّ ﷺ: «${qh[0]}».`, `And I always remember the saying of the Prophet ﷺ: “${cap(qh[1])}.”`, [['أَتَذَكَّرُ','I remember'],...qh[2]]);
+    d.fact(`What ḥadīth does ${N} remember?`, O('',qh[1]), QH.map(x=>O('',x[1])).concat([O('','deeds are by intentions')]), null, {why:1});
   }
   d.nm = [`${N} wants to become an imam.`,`${N} has won a competition.`,`${N}'s sister also memorises the Qur’an.`,`${N} uses a muṣḥaf with colours for tajwīd.`];
   return d;
@@ -808,11 +823,17 @@ function myNature(P, L){
   d.s(`أَكْثَرُ شَيْءٍ أَعْجَبَنِي ${lk.ar}. تَذَكَّرْتُ أَنَّ كُلَّ هَذَا مِنْ خَلْقِ اللّٰهِ، فَقُلْتُ: سُبْحَانَ اللّٰهِ!`, `What I liked most was ${lk.en}. I remembered that all of this is Allah’s creation, so I said: subḥān Allāh!`,
       [['أَعْجَبَنِي','I liked'],['الهُدُوءُ','quiet, calm'],['النَّقِيُّ','pure, fresh'],['العَصَافِيرُ','small birds'],['مَنْظَرٌ','view'],['الغُرُوبُ','sunset'],['خَلْقٌ','creation']].filter(v=>['أَعْجَبَنِي','خَلْقٌ'].includes(v[0])||lk.ar.includes(v[0].replace(/^ال/,'').replace(/[ٌُ]$/,'').slice(0,4))));
   d.fact(`What did ${N} like most?`, lk, LIKE, v=>`What ${N} liked most was ${v}.`);
-  if(L==='h' || Math.random()<.5){
-    d.s(`وَلَكِنْ أَحْزَنَنِي شَيْءٌ وَاحِدٌ: رَأَيْنَا نُفَايَاتٍ كَثِيرَةً عَلَى الأَرْضِ، فَجَمَعْنَاهَا وَوَضَعْنَاهَا فِي سَلَّةِ المُهْمَلَاتِ.`, `But one thing made me sad: we saw lots of litter on the ground, so we collected it and put it in the bin.`,
-        [['أَحْزَنَنِي','it made me sad'],['نُفَايَاتٌ','litter, rubbish'],['جَمَعْنَاهَا','we collected it'],['سَلَّةُ المُهْمَلَاتِ','bin']]);
-    d.fact(`What made ${N} sad?`, O('','the litter on the ground'), [O('','the litter on the ground'),O('','the bad weather'),O('','a hurt animal'),O('','losing '+his+' phone')], null, {why:1});
-    d.fact(null,null,null,null,{tf:[`They picked up the litter they found.`,`They left the litter where it was.`]});
+  if(Math.random()<(L==='h'?.75:.45)){
+    const EVT = R([
+      [`وَلَكِنْ أَحْزَنَنِي شَيْءٌ وَاحِدٌ: رَأَيْنَا نُفَايَاتٍ كَثِيرَةً عَلَى الأَرْضِ، فَجَمَعْنَاهَا وَوَضَعْنَاهَا فِي سَلَّةِ المُهْمَلَاتِ.`, `But one thing made me sad: we saw lots of litter on the ground, so we collected it and put it in the bin.`,
+        [['أَحْزَنَنِي','it made me sad'],['نُفَايَاتٌ','litter, rubbish'],['جَمَعْنَاهَا','we collected it'],['سَلَّةُ المُهْمَلَاتِ','bin']], `What problem did they find?`, 'litter on the ground', [`They picked up the litter they found.`,`They left the litter where it was.`]],
+      [`وَفِي الطَّرِيقِ وَجَدْنَا طَائِرًا صَغِيرًا سَقَطَ مِنْ عُشِّهِ، فَأَرْجَعَهُ أَبِي إِلَى العُشِّ بِلُطْفٍ.`, `On the way we found a little bird that had fallen from its nest, so my father gently put it back in the nest.`,
+        [['طَائِرٌ','bird'],['سَقَطَ','it fell'],['عُشٌّ','nest'],['أَرْجَعَ','he returned'],['بِلُطْفٍ','gently']], `What did they find on the way?`, 'a little bird that had fallen from its nest', [`They put a baby bird back in its nest.`,`They took a baby bird home with them.`]],
+      [`وَفِي آخِرِ اليَوْمِ أَضَعْنَا الطَّرِيقَ سَاعَةً كَامِلَةً، ثُمَّ سَاعَدَنَا رَجُلٌ مِنْ أَهْلِ المِنْطَقَةِ.`, `At the end of the day we got lost for a whole hour, then a local man helped us.`,
+        [['أَضَعْنَا الطَّرِيقَ','we lost our way'],['سَاعَدَنَا','he helped us'],['أَهْلُ المِنْطَقَةِ','local people']], `What happened at the end of the day?`, 'they got lost for an hour', [`A local man helped them find their way.`,`A police officer helped them find their way.`]]]);
+    d.s(EVT[0], EVT[1], EVT[2]);
+    d.fact(EVT[3], O('',EVT[4]), [O('',EVT[4]),O('','a hurt animal'),O('','the car broke down'),O('',N+' lost '+his+' phone')].filter((x,i,a)=>a.findIndex(y=>y.en===x.en)===i), null, {why:1});
+    d.fact(null,null,null,null,{tf:EVT[5]});
   }
   const SEA = [O('فِي الرَّبِيعِ','in the spring'),O('فِي الصَّيْفِ','in the summer'),O('فِي الخَرِيفِ','in the autumn')], se = R(SEA);
   d.s(`نُرِيدُ أَنْ نَرْجِعَ ${se.ar}، إِنْ شَاءَ اللّٰهُ.`, `We want to go back ${se.en}, in shāʾ Allāh.`, [['نَرْجِعَ','(to) return'],['الرَّبِيعُ','spring'],['الصَّيْفُ','summer'],['الخَرِيفُ','autumn']].filter(v=>v[0]==='نَرْجِعَ'||se.ar.includes(v[0].slice(2,6))));
@@ -1018,6 +1039,297 @@ function mySeerah(P, L){
   return d;
 }
 
+// ---------------------------------------------------------------- Free time (present + a past weekend)
+function myFree(P, L){
+  const d = Doc(P), g = P.g, N = P.name.en, he = P.he, his = P.his;
+  d.title = R([O('وَقْتُ الفَرَاغِ', `${N}'s free time`), O('هِوَايَاتِي', `${N}'s hobbies`)]);
+  const HOB = [
+    O('قِرَاءَةَ الكُتُبِ','reading books',{f:1,pl:O('فِي المَكْتَبَةِ','in the library'),n:'قِرَاءَةُ'}),
+    O('لَعِبَ كُرَةِ القَدَمِ','playing football',{pl:O('فِي الحَدِيقَةِ','in the park'),n:'لَعِبُ'}),
+    O('السِّبَاحَةَ','swimming',{f:1,pl:O('فِي المَسْبَحِ','at the swimming pool'),n:'السِّبَاحَةُ'}),
+    O('الرَّسْمَ','drawing',{pl:O('فِي غُرْفَتِي','in '+his+' room',{e1:'in my room'}),n:'الرَّسْمُ'}),
+    O('الطَّبْخَ','cooking',{pl:O('فِي المَطْبَخِ','in the kitchen'),n:'الطَّبْخُ'}),
+    O('رُكُوبَ الدَّرَّاجَةِ','cycling',{pl:O('فِي الحَدِيقَةِ','in the park'),n:'رُكُوبُ'})];
+  const [h1,h2,h3] = pickN(HOB,3);
+  const WHO = [O('مَعَ أَصْدِقَائِي','with '+his+' friends',{e1:'with my friends'}),O('وَحْدِي','alone',{e1:'on my own'}),O(g('مَعَ أَخِي','مَعَ أُخْتِي'),'with '+his+' '+g('brother','sister'),{e1:'with my '+g('brother','sister')})];
+  const FREQ = [O('مَرَّةً فِي الأُسْبُوعِ','once a week'),O('مَرَّتَيْنِ فِي الأُسْبُوعِ','twice a week'),O('كُلَّ يَوْمٍ تَقْرِيبًا','almost every day')];
+  const wh = R(WHO), fr = R(FREQ);
+  d.s(`فِي وَقْتِ الفَرَاغِ أُحِبُّ ${h1.ar} وَ${h2.ar}.`, `In my free time I like ${h1.en} and ${h2.en}.`, [['وَقْتُ الفَرَاغِ','free time'],['أُحِبُّ','I like, I love']]);
+  d.s(`أُمَارِسُ ${h1.ar} ${h1.pl.ar} ${wh.ar}، ${fr.ar}.`, `I do ${h1.en} ${h1.pl.e1||h1.pl.en} ${wh.e1}, ${fr.en}.`, [['أُمَارِسُ','I practise, I do'],['وَحْدِي','on my own'],['مَرَّةً','once'],['تَقْرِيبًا','almost']].filter(v=>v[0]==='أُمَارِسُ'||(wh.ar+fr.ar).includes(v[0])));
+  d.fact(`Which TWO hobbies does ${N} like?`, O('',`${h1.en} and ${h2.en}`), [O('',`${h1.en} and ${h2.en}`),O('',`${h1.en} and ${h3.en}`),O('',`${h3.en} and ${h2.en}`),O('',`${h3.en} and watching TV`)], null, {why:1});
+  d.fact(`Where does ${N} do ${h1.en}?`, O(h1.pl.ar, h1.pl.en), HOB.map(h=>O(h.pl.ar,h.pl.en)).concat([O('','at school')]), v=>`${N} does ${h1.en} ${v}.`, {noAr:h1.pl.e1?1:0});
+  d.fact(`Who does ${N} do it with?`, wh, WHO.concat([O('','with '+his+' father')]), v=>`${N} does it ${v}.`, {noAr:1});
+  d.fact(`How often?`, fr, FREQ.concat([O('','once a month')]), v=>`${N} does it ${v}.`);
+  const DIS = [O('مُمِلٌّ','boring',{f:'مُمِلَّةٌ'}),O('صَعْبٌ','difficult',{f:'صَعْبَةٌ'}),O('مُتْعِبٌ','tiring',{f:'مُتْعِبَةٌ'})], ds = R(DIS);
+  d.s(`أَمَّا ${h3.n.startsWith('ال')?h3.n:h3.n+' '+h3.ar.split(' ').slice(1).join(' ')}، فَلَا أُحِبُّ${h3.f?'هَا':'هُ'} كَثِيرًا، لِأَنَّ${h3.f?'هَا':'هُ'} ${h3.f?ds.f:ds.ar} بِالنِّسْبَةِ لِي.`.replace('  ',' ').replace(/ ،/,'،'),
+      `As for ${h3.en}, I don’t like it much, because it is ${ds.en} for me.`, [['أَمَّا','as for'],['مُمِلٌّ','boring'],['صَعْبٌ','difficult'],['مُتْعِبٌ','tiring'],['بِالنِّسْبَةِ لِي','for me']].filter(v=>['أَمَّا','بِالنِّسْبَةِ لِي'].includes(v[0])||v[0]===ds.ar));
+  d.fact(`Which activity does ${N} NOT like much?`, O('',h3.en), HOB.map(h=>O('',h.en)), null, {why:1});
+  d.fact(`Why doesn't ${N} like it?`, O('',`it is ${ds.en} for ${g('him','her')}`), DIS.map(x=>O('',`it is ${x.en} for ${g('him','her')}`)).concat([O('','it is too expensive')]), null, {why:1});
+  const EV = [
+    [O('ذَهَبْنَا إِلَى مُتْحَفِ التَّارِيخِ','we went to the history museum'),'They went to the history museum.',[['مُتْحَفٌ','museum'],['التَّارِيخُ','history']]],
+    [O('زُرْنَا جَدِّي وَجَدَّتِي فِي مَدِينَةٍ أُخْرَى','we visited my grandparents in another town'),`They visited ${his} grandparents.`,[['زُرْنَا','we visited']]],
+    [O('لَعِبْنَا مُبَارَاةً ضِدَّ فَرِيقِ الحَيِّ المُجَاوِرِ','we played a match against the team from the next neighbourhood'),'They played a match against another team.',[['مُبَارَاةٌ','match'],['ضِدَّ','against'],['فَرِيقٌ','team'],['المُجَاوِرُ','neighbouring']]],
+    [O('خَيَّمْنَا لَيْلَةً وَاحِدَةً فِي الجِبَالِ','we camped for one night in the mountains'),'They camped in the mountains.',[['خَيَّمْنَا','we camped'],['الجِبَالُ','the mountains']]]];
+  const [ev,ev2] = pickN(EV,2);
+  const FEEL = [O('كَانَ يَوْمًا رَائِعًا','it was a wonderful day'),O('كَانَ مُمْتِعًا وَلَكِنَّهُ مُتْعِبٌ','it was fun but tiring'),O('لَمْ يَكُنْ مُمْتِعًا كَمَا تَوَقَّعْتُ','it wasn’t as fun as I expected')], fl = R(FEEL);
+  d.para();
+  d.s(`فِي نِهَايَةِ الأُسْبُوعِ المَاضِي ${ev[0].ar}، وَ${fl.ar}.`, `Last weekend ${ev[0].en}, and ${fl.en}.`, [...ev[2],['رَائِعٌ','wonderful'],['مُمْتِعٌ','enjoyable, fun'],['تَوَقَّعْتُ','I expected']].filter(v=>!['رَائِعٌ','مُمْتِعٌ','تَوَقَّعْتُ'].includes(v[0])||fl.ar.includes(v[0].replace(/ٌ$/,'').slice(0,4))));
+  d.fact(null,null,null,null,{tf:[ev[1], ev2[1]]});
+  d.fact(`How was last weekend for ${N}?`, fl, FEEL, null, {why:1, noAr:1});
+  const NEW = [O('رُكُوبَ الخَيْلِ','horse riding'),O('الرِّمَايَةَ','archery'),O('الخَطَّ العَرَبِيَّ','Arabic calligraphy'),O('التَّصْوِيرَ','photography')], nw = R(NEW);
+  if(L==='h' || Math.random()<.6){
+    const TAIL = R([O('وَلَكِنِّي أَحْتَاجُ إِلَى مَالٍ لِذَلِكَ','but I need money for that'),O('وَسَأَبْدَأُ فِي الصَّيْفِ إِنْ شَاءَ اللّٰهُ','and I will start in the summer, in shāʾ Allāh')]);
+    d.s(`وَفِي المُسْتَقْبَلِ أُرِيدُ أَنْ أَتَعَلَّمَ ${nw.ar}، ${TAIL.ar}.`, `And in the future I want to learn ${nw.en}, ${TAIL.en}.`, [['أَتَعَلَّمَ','(to) learn'],['رُكُوبُ الخَيْلِ','horse riding'],['الرِّمَايَةُ','archery'],['الخَطُّ','calligraphy'],['التَّصْوِيرُ','photography']].filter(v=>v[0]==='أَتَعَلَّمَ'||nw.ar.includes(v[0].split(' ')[0].replace(/ُ$/,'').slice(0,5))));
+    d.fact(`What does ${N} want to learn in the future?`, nw, NEW.concat([O('','playing the piano')]), v=>`${N} wants to learn ${v}.`);
+  }
+  d.nm = [`${N} plays for a football club.`,`${N} spends a lot of time on ${his} phone.`,`${N}'s best friend is called Yusuf.`,`${N} has a pet.`];
+  return d;
+}
+
+// ---------------------------------------------------------------- Food
+function myFood(P, L){
+  const d = Doc(P), g = P.g, N = P.name.en, he = P.he, his = P.his;
+  d.title = R([O('الطَّعَامُ عِنْدَنَا', `Food in ${N}'s house`), O('أَكْلَتِي المُفَضَّلَةُ', `${N}'s favourite food`)]);
+  const DISH = [O('الكَبْسَةُ','kabsa'),O('المَقْلُوبَةُ','maqlūbah'),O('البِرْيَانِي','biryani'),O('المَعْكَرُونَةُ بِالدَّجَاجِ','chicken pasta'),O('السَّمَكُ مَعَ الأَرُزِّ','fish with rice',{fish:1})];
+  const COOK = [O('تَطْبُخُهَا أُمِّي',`${his} mother cooks it`,{e1:'my mother cooks it'}),O('تَطْبُخُهَا جَدَّتِي',`${his} grandmother cooks it`,{e1:'my grandmother cooks it'}),O('يَطْبُخُهَا أَبِي',`${his} father cooks it`,{e1:'my father cooks it'})];
+  const WHEN = [O('كُلَّ يَوْمِ جُمُعَةٍ','every Friday'),O('فِي المُنَاسَبَاتِ فَقَطْ','only on special occasions'),O('عِنْدَمَا يَزُورُنَا الضُّيُوفُ','when guests visit')];
+  const ds = R(DISH), ck = R(COOK), wn = R(WHEN);
+  d.s(`أَكْلَتِي المُفَضَّلَةُ هِيَ ${ds.ar}. ${ck.ar} ${wn.ar}، وَرَائِحَتُهَا تَمْلَأُ البَيْتَ.`, `My favourite dish is ${ds.en}. ${cap(ck.e1)} ${wn.en}, and its smell fills the house.`,
+      [['أَكْلَةٌ','dish, meal'],['المُفَضَّلَةُ','favourite'],['تَطْبُخُ','she cooks'],['المُنَاسَبَاتُ','occasions'],['الضُّيُوفُ','guests'],['رَائِحَةٌ','smell'],['تَمْلَأُ','it fills']].filter(v=>!['المُنَاسَبَاتُ','الضُّيُوفُ'].includes(v[0])||wn.ar.includes(v[0].slice(2,6))));
+  d.fact(`What is ${N}'s favourite dish?`, ds, DISH, v=>`${N}'s favourite dish is ${v}.`);
+  d.fact(`Who cooks it?`, ck, COOK.concat([O('',N+' cooks it')]), null, {why:1, noAr:1});
+  d.fact(`When do they have it?`, wn, WHEN.concat([O('','every day')]), v=>`They have it ${v}.`);
+  const DIS = [O('البَصَلَ','onions'),O('البَاذِنْجَانَ','aubergine'),O('الطَّعَامَ الحَارَّ','spicy food')].concat(ds.fish?[]:[O('السَّمَكَ','fish')]), dl = R(DIS);
+  d.s(`وَلَكِنِّي لَا أُحِبُّ ${dl.ar} أَبَدًا!`, `But I don’t like ${dl.en} at all!`, [['أَبَدًا','at all, never'],['البَصَلُ','onions'],['البَاذِنْجَانُ','aubergine'],['الحَارُّ','spicy']].filter(v=>v[0]==='أَبَدًا'||dl.ar.includes(v[0].replace(/ُ$/,'').slice(2,6))));
+  d.fact(`What doesn't ${N} like?`, dl, DIS.concat([O('','chicken'),O('','dates')]), v=>`${N} doesn't like ${v}.`);
+  const HE = [O('أَشْرَبُ كَثِيرًا مِنَ المَاءِ','drinks lots of water',{e1:'I drink lots of water'}),O('آكُلُ الفَوَاكِهَ كُلَّ يَوْمٍ','eats fruit every day',{e1:'I eat fruit every day'}),O('لَا أَشْرَبُ المَشْرُوبَاتِ الغَازِيَّةَ',`doesn’t drink fizzy drinks`,{e1:'I don’t drink fizzy drinks'})];
+  const he1 = R(HE);
+  d.para();
+  d.s(`أُحَاوِلُ أَنْ آكُلَ طَعَامًا صِحِّيًّا، فَمَثَلًا ${he1.ar}.`, `I try to eat healthy food; for example, ${he1.e1}.`, [['أُحَاوِلُ','I try'],['صِحِّيٌّ','healthy'],['مَثَلًا','for example'],['الفَوَاكِهُ','fruit'],['المَشْرُوبَاتُ الغَازِيَّةُ','fizzy drinks']].filter(v=>!['الفَوَاكِهُ','المَشْرُوبَاتُ الغَازِيَّةُ'].includes(v[0])||he1.ar.includes(v[0].split(' ')[0].slice(2,6))));
+  d.fact(`What does ${N} do to eat healthily?`, O(he1.ar,he1.en), HE.map(h=>O(h.ar,h.en)).concat([O('','skips breakfast')]), null, {noAr:1});
+  if(Math.random()<(L==='h'?.7:.4)){
+    const SU = R([
+      [`وَقَبْلَ الأَكْلِ أَقُولُ «بِسْمِ اللّٰهِ»، وَآكُلُ بِيَدِي اليُمْنَى، كَمَا عَلَّمَنَا النَّبِيُّ ﷺ.`, `And before eating I say “Bismillāh” and eat with my right hand, as the Prophet ﷺ taught us.`, [['اليُمْنَى','right (hand)'],['عَلَّمَنَا','he taught us']], [`${N} eats with ${his} right hand.`,`${N} says “al-ḥamdu lillāh” before eating.`]],
+      [`وَلَا أَعِيبُ طَعَامًا أَبَدًا، لِأَنَّ النَّبِيَّ ﷺ مَا عَابَ طَعَامًا قَطُّ: إِذَا أَعْجَبَهُ أَكَلَهُ، وَإِلَّا تَرَكَهُ.`, `And I never criticise food, because the Prophet ﷺ never criticised food: if he liked it he ate it, and if not he left it.`, [['أَعِيبُ','I criticise'],['قَطُّ','ever, never'],['أَعْجَبَهُ','he liked it'],['تَرَكَهُ','he left it']], [`${N} tries never to criticise food.`,`${N} complains when ${he} doesn't like the food.`]],
+      [`وَأُحَاوِلُ أَلَّا أَمْلَأَ بَطْنِي، فَالنَّبِيُّ ﷺ قَالَ: «مَا مَلَأَ آدَمِيٌّ وِعَاءً شَرًّا مِنْ بَطْنٍ».`, `And I try not to fill my stomach, because the Prophet ﷺ said: “No human fills a vessel worse than his stomach.”`, [['أَمْلَأَ','(to) fill'],['بَطْنٌ','stomach'],['وِعَاءٌ','vessel, container'],['شَرٌّ','worse']], [`${N} tries not to overeat.`,`${N} always eats until ${he} is completely full.`]]]);
+    d.s(SU[0], SU[1], SU[2]);
+    d.fact(null,null,null,null,{tf:SU[3]});
+  }
+  const REST = [O('يَمَنِيٍّ','Yemeni'),O('تُرْكِيٍّ','Turkish'),O('هِنْدِيٍّ','Indian'),O('لُبْنَانِيٍّ','Lebanese')];
+  const ORD = [O('دَجَاجًا مَشْوِيًّا','grilled chicken'),O('لَحْمًا مَعَ الأَرُزِّ','meat with rice'),O('شُورْبَةَ عَدَسٍ','lentil soup'),O('سَلَطَةً كَبِيرَةً','a big salad')];
+  const OP = [O('كَانَ الطَّعَامُ لَذِيذًا جِدًّا','the food was delicious',{good:1}),O('كَانَ الطَّعَامُ بَارِدًا قَلِيلًا','the food was a bit cold'),O('كَانَ الطَّعَامُ لَذِيذًا، وَلَكِنَّ الأَسْعَارَ غَالِيَةٌ','the food was tasty but the prices were high',{good:1})];
+  const rs = R(REST), od = R(ORD), op = R(OP);
+  const OCC = [O('لِأَنَّهُ كَانَ عِيدَ مِيلَادِ أُمِّي',`because it was ${his} mother’s birthday`),O('لِأَنَّ أَخِي نَجَحَ فِي امْتِحَانَاتِهِ',`because ${his} brother passed his exams`),O('لِأَنَّ ابْنَ عَمِّي جَاءَ مِنَ السَّفَرِ',`because ${his} cousin came back from travelling`)], oc = R(OCC);
+  d.para();
+  d.s(`الأُسْبُوعَ المَاضِيَ ذَهَبْنَا إِلَى مَطْعَمٍ ${rs.ar} ${oc.ar}. طَلَبْتُ ${od.ar}، وَ${op.ar}.`, `Last week we went to a ${rs.en} restaurant ${oc.en.replace(his,'my')}. I ordered ${od.en}, and ${op.en}.`,
+      [['مَطْعَمٌ','restaurant'],['طَلَبْتُ','I ordered'],['مَشْوِيٌّ','grilled'],['شُورْبَةٌ','soup'],['عَدَسٌ','lentils'],['لَذِيذٌ','delicious'],['الأَسْعَارُ','the prices'],['غَالِيَةٌ','expensive'],['نَجَحَ','he passed, succeeded'],['امْتِحَانَاتٌ','exams'],['عِيدُ مِيلَادٍ','birthday']].filter(v=>['مَطْعَمٌ','طَلَبْتُ'].includes(v[0])||(od.ar+op.ar+oc.ar).includes(v[0].split(' ')[0].replace(/^ال/,'').replace(/[ٌُ]$/,'').slice(0,4))));
+  d.fact(`What kind of restaurant did they go to?`, O(rs.ar, rs.en), REST.concat([O('','Chinese')]), v=>`They went to a ${v} restaurant.`, {noAr:1});
+  d.fact(`Why did they go to the restaurant?`, oc, OCC.concat([O('','because there was no food at home')]), null, {why:1, noAr:1});
+  d.fact(`What did ${N} order?`, od, ORD, v=>`${N} ordered ${v}.`);
+  d.fact(`What did ${N} think of the meal?`, op, OP, null, {why:1, noAr:1});
+  d.nm = [`${N} is vegetarian.`,`${N} wants to become a chef.`,`They paid fifty pounds.`,`${N}'s mother doesn't like cooking.`];
+  return d;
+}
+
+// ---------------------------------------------------------------- My town
+function myTown(P, L){
+  const d = Doc(P), g = P.g, N = P.name.en, he = P.he, his = P.his;
+  d.title = R([O('مَدِينَتِي', `${N}'s town`), O('الحَيُّ الَّذِي أَسْكُنُ فِيهِ', `${N}'s neighbourhood`)]);
+  const city = R(CITY);
+  const ADJ = [O('مُزْدَحِمَةٌ','crowded'),O('هَادِئَةٌ','quiet'),O('جَمِيلَةٌ','beautiful'),O('قَدِيمَةٌ','old')];
+  const [a1,a2] = pickN(ADJ,2);
+  const YRS = [O('خَمْسِ سَنَوَاتٍ','five years'),O('عَشْرِ سَنَوَاتٍ','ten years'),O('سَنَتَيْنِ','two years')], yr = R(YRS);
+  d.s(`أَسْكُنُ فِي ${city.ar} مُنْذُ ${yr.ar}. هِيَ مَدِينَةٌ ${a1.ar} وَ${a2.ar}.`, `I have lived in ${city.en} for ${yr.en}. It is a ${a1.en} and ${a2.en} city.`, [['أَسْكُنُ','I live'],['مُنْذُ','since, for'],['مُزْدَحِمَةٌ','crowded'],['هَادِئَةٌ','quiet'],['قَدِيمَةٌ','old']].filter(v=>['أَسْكُنُ','مُنْذُ'].includes(v[0])||[a1,a2].some(a=>a.ar===v[0])));
+  d.fact(`Where does ${N} live?`, city, CITY, v=>`${N} lives in ${v}.`);
+  d.fact(`How long has ${N} lived there?`, yr, YRS.concat([O('','one month')]), v=>`${N} has lived there for ${v}.`);
+  d.fact(null,null,null,null,{tf:[`${N} says the city is ${a1.en}.`, `${N} says the city is ${ADJ.find(a=>a!==a1&&a!==a2).en}.`]});
+  const PL = [O('مَسْجِدٌ كَبِيرٌ','a big mosque'),O('مَكْتَبَةٌ عَامَّةٌ','a public library'),O('سُوقٌ شَعْبِيٌّ','a local market'),O('حَدِيقَةٌ وَاسِعَةٌ','a large park'),O('مُسْتَشْفًى','a hospital'),O('مَحَطَّةُ قِطَارٍ','a train station')];
+  const [p1,p2,p3] = pickN(PL,3);
+  d.para();
+  d.s(`فِي حَيِّنَا ${p1.ar} وَ${p2.ar}، وَلَكِنْ لَيْسَ فِيهِ ${p3.ar.replace(/ٌ /,'ٌ ')}.`, `In our neighbourhood there is ${p1.en} and ${p2.en}, but there is no ${p3.en.replace(/^an? /,'')}.`,
+      [['حَيٌّ','neighbourhood'],['عَامَّةٌ','public'],['شَعْبِيٌّ','local, popular'],['وَاسِعَةٌ','large, spacious'],['مَحَطَّةٌ','station']].filter(v=>v[0]==='حَيٌّ'||[p1,p2,p3].some(p=>p.ar.includes(v[0].replace(/ٌ$/,'').slice(0,4)))));
+  d.fact(`What is NOT in ${N}'s neighbourhood?`, p3, PL, null, {why:1, noAr:1});
+  d.fact(null,null,null,null,{tf:[`There is ${p2.en} in ${N}'s neighbourhood.`, `There is ${p3.en} in ${N}'s neighbourhood.`]});
+  const FAV = [O('الحَدِيقَةُ','the park',{w:O('لِأَنِّي أَمْشِي فِيهَا بَعْدَ العَصْرِ','because '+he+' walks there after ʿAṣr',{e1:'because I walk there after ʿAṣr'})}),O('المَكْتَبَةُ','the library',{w:O('لِأَنَّهَا هَادِئَةٌ وَمُنَاسِبَةٌ لِلدِّرَاسَةِ','because it is quiet and good for studying')}),O('المَسْجِدُ','the mosque',{w:O('لِأَنِّي أَلْتَقِي فِيهِ بِأَصْدِقَائِي','because '+he+' meets '+his+' friends there',{e1:'because I meet my friends there'})}),O('السُّوقُ','the market',{w:O('لِأَنَّ فِيهِ أَطْيَبَ الفَوَاكِهِ','because it has the best fruit')})];
+  const fv = R(FAV);
+  d.s(`مَكَانِي المُفَضَّلُ هُوَ ${fv.ar}، ${fv.w.ar}.`.replace('هُوَ الحَدِيقَةُ','هُوَ الحَدِيقَةُ').replace('هُوَ المَكْتَبَةُ','هُوَ المَكْتَبَةُ'), `My favourite place is ${fv.en}, ${fv.w.e1||fv.w.en}.`, [['مَكَانٌ','place'],['المُفَضَّلُ','favourite'],['مُنَاسِبَةٌ','suitable'],['أَلْتَقِي بِـ','I meet'],['أَطْيَبُ','the best, the tastiest']].filter(v=>['مَكَانٌ','المُفَضَّلُ'].includes(v[0])||fv.w.ar.includes(v[0].split(' ')[0].replace(/ٌ$/,'').slice(0,4))));
+  d.fact(`What is ${N}'s favourite place?`, fv, FAV, v=>`${N}'s favourite place is ${v}.`, {noAr:1});
+  d.fact(`Why is it ${N}'s favourite place?`, fv.w, FAV.map(f=>f.w), null, {why:1, noAr:1});
+  const HOW = [O('بِالحَافِلَةِ','by bus'),O('مَشْيًا','on foot'),O('بِالدَّرَّاجَةِ','by bike')], hw = R(HOW);
+  d.s(`أَتَنَقَّلُ فِي المَدِينَةِ ${hw.ar} غَالِبًا.`, `I usually get around the city ${hw.en}.`, [['أَتَنَقَّلُ','I get around'],['غَالِبًا','usually']]);
+  d.fact(`How does ${N} usually get around?`, hw, HOW.concat([O('','by taxi')]), v=>`${N} usually gets around ${v}.`);
+  const PROB = [O('الزِّحَامُ فِي الشَّوَارِعِ','traffic in the streets'),O('الضَّوْضَاءُ فِي اللَّيْلِ','noise at night'),O('غَلَاءُ الأَسْعَارِ','high prices'),O('قِلَّةُ الحَدَائِقِ','lack of parks')];
+  const WISH = [O('أَنْ تَكُونَ المُوَاصَلَاتُ أَرْخَصَ','that transport were cheaper'),O('أَنْ يُبْنَى مَسْجِدٌ أَكْبَرُ','that a bigger mosque were built'),O('أَنْ يَكُونَ فِيهَا مَرَاكِزُ لِلشَّبَابِ','that there were youth centres')];
+  const quiet=[a1,a2].some(a=>a.en==='quiet'), pb = R(quiet?PROB.filter(p=>!/traffic|noise/.test(p.en)):PROB), ws = R(WISH);
+  d.para();
+  d.s(`وَلَكِنْ فِي مَدِينَتِي مُشْكِلَةٌ: ${pb.ar}. وَأَتَمَنَّى ${ws.ar}.`, `But there is a problem in my city: ${pb.en}. And I wish ${ws.en.replace(/^that /,'')}.`,
+      [['مُشْكِلَةٌ','problem'],['الزِّحَامُ','traffic, crowding'],['الضَّوْضَاءُ','noise'],['غَلَاءٌ','high cost'],['قِلَّةٌ','lack'],['أَتَمَنَّى','I wish'],['المُوَاصَلَاتُ','transport'],['أَرْخَصُ','cheaper'],['يُبْنَى','(that) it is built'],['مَرَاكِزُ','centres'],['الشَّبَابُ','young people']].filter(v=>['مُشْكِلَةٌ','أَتَمَنَّى'].includes(v[0])||(pb.ar+ws.ar).includes(v[0].replace(/^ال/,'').replace(/[ٌُ]$/,'').slice(0,4))));
+  d.fact(`What problem does ${N} mention?`, pb, PROB, null, {why:1});
+  d.fact(`What does ${N} wish for?`, ws, WISH.concat([O('','that the city were smaller')]), null, {why:1, noAr:1});
+  if(L==='h' || Math.random()<.5){
+    const grew = Math.random()<.5;
+    d.s(grew ? `يَقُولُ جَدِّي إِنَّ المَدِينَةَ كَانَتْ قَبْلَ ثَلَاثِينَ سَنَةً أَصْغَرَ وَأَهْدَأَ بِكَثِيرٍ.` : `يَقُولُ جَدِّي إِنَّ المَدِينَةَ لَمْ تَتَغَيَّرْ كَثِيرًا مُنْذُ ثَلَاثِينَ سَنَةً.`,
+        grew ? `My grandfather says that thirty years ago the city was much smaller and quieter.` : `My grandfather says the city hasn’t changed much in thirty years.`, [['تَتَغَيَّرْ','(did not) change'],['أَهْدَأُ','quieter']].filter(v=>grew?v[0]==='أَهْدَأُ':v[0]!=='أَهْدَأُ'));
+    d.fact(null,null,null,null,{tf: grew?[`${N}'s grandfather says the city used to be smaller.`,`${N}'s grandfather says the city has always been this size.`]:[`${N}'s grandfather says the city hasn't changed much.`,`${N}'s grandfather says the city used to be much smaller.`]});
+  }
+  d.nm = [`${N}'s house is next to the mosque.`,`${N} wants to move to another city.`,`The city has a football stadium.`,`${N}'s school is near the station.`];
+  return d;
+}
+
+// ---------------------------------------------------------------- Weather
+function myWeather(P, L){
+  const d = Doc(P), g = P.g, N = P.name.en, he = P.he, his = P.his;
+  d.title = R([O('الطَّقْسُ فِي بَلَدِي', `The weather where ${N} lives`), O('الفُصُولُ الأَرْبَعَةُ', `The four seasons`)]);
+  const city = R(CITY);
+  const SEA = [
+    {s:O('الشِّتَاءِ','winter'), w:[O('بَارِدًا وَمُمْطِرًا','cold and rainy'),O('بَارِدًا جِدًّا','very cold')], cl:O('أَلْبَسُ مِعْطَفًا ثَقِيلًا وَقُفَّازَيْنِ','I wear a heavy coat and gloves')},
+    {s:O('الصَّيْفِ','summer'), w:[O('حَارًّا وَمُشْمِسًا','hot and sunny'),O('حَارًّا وَرَطْبًا','hot and humid')], cl:O('أَلْبَسُ مَلَابِسَ خَفِيفَةً وَقُبَّعَةً','I wear light clothes and a hat')},
+    {s:O('الرَّبِيعِ','spring'), w:[O('مُعْتَدِلًا وَجَمِيلًا','mild and pleasant')], cl:O('أَلْبَسُ سُتْرَةً خَفِيفَةً','I wear a light jacket')},
+    {s:O('الخَرِيفِ','autumn'), w:[O('عَاصِفًا وَغَائِمًا','windy and cloudy')], cl:O('أَحْمِلُ مِظَلَّةً دَائِمًا','I always carry an umbrella')}];
+  const [s1,s2] = pickN(SEA,2), w1 = R(s1.w), w2 = R(s2.w);
+  d.s(`أَسْكُنُ فِي ${city.ar}. فِي ${s1.s.ar} يَكُونُ الجَوُّ ${w1.ar}، وَفِي ${s2.s.ar} يَكُونُ ${w2.ar}.`, `I live in ${city.en}. In ${s1.s.en} the weather is ${w1.en}, and in ${s2.s.en} it is ${w2.en}.`,
+      [['الجَوُّ','the weather'],['بَارِدٌ','cold'],['مُمْطِرٌ','rainy'],['حَارٌّ','hot'],['مُشْمِسٌ','sunny'],['رَطْبٌ','humid'],['مُعْتَدِلٌ','mild'],['عَاصِفٌ','windy, stormy'],['غَائِمٌ','cloudy'],['الشِّتَاءُ','winter'],['الصَّيْفُ','summer'],['الرَّبِيعُ','spring'],['الخَرِيفُ','autumn']].filter(v=>v[0]==='الجَوُّ'||(w1.ar+w2.ar+s1.s.ar+s2.s.ar).includes(v[0].replace(/^ال/,'').replace(/[ٌُ]$/,'').slice(0,3))));
+  d.fact(`What is the weather like in ${s1.s.en}?`, w1, SEA.flatMap(x=>x.w), v=>`In ${s1.s.en} the weather is ${v}.`);
+  d.fact(`Where does ${N} live?`, city, CITY, v=>`${N} lives in ${v}.`);
+  const fav = R(SEA);
+  const WHY = {الشِّتَاءِ:O('لِأَنِّي أُحِبُّ المَطَرَ وَالشَّايَ السَّاخِنَ','because '+he+' loves rain and hot tea',{e1:'because I love rain and hot tea'}), الصَّيْفِ:O('لِأَنَّ النَّهَارَ طَوِيلٌ وَالعُطْلَةُ طَوِيلَةٌ','because the days and the holidays are long'), الرَّبِيعِ:O('لِأَنَّ الأَزْهَارَ تَتَفَتَّحُ فِي كُلِّ مَكَانٍ','because flowers bloom everywhere'), الخَرِيفِ:O('لِأَنَّ أَلْوَانَ الأَشْجَارِ جَمِيلَةٌ','because the colours of the trees are beautiful')};
+  const wy = WHY[fav.s.ar];
+  d.s(`فَصْلِي المُفَضَّلُ هُوَ ${fav.s.ar.replace(/ِ$/,'ُ')}، ${wy.ar}. وَفِيهِ ${fav.cl.ar}.`, `My favourite season is ${fav.s.en}, ${wy.e1||wy.en}. In it ${fav.cl.en}.`,
+      [['فَصْلٌ','season'],['السَّاخِنُ','hot (drink)'],['النَّهَارُ','daytime'],['العُطْلَةُ','holiday'],['الأَزْهَارُ','flowers'],['تَتَفَتَّحُ','they bloom'],['أَلْوَانٌ','colours'],['مِعْطَفٌ','coat'],['ثَقِيلٌ','heavy'],['قُفَّازَانِ','gloves'],['خَفِيفَةٌ','light'],['قُبَّعَةٌ','hat'],['سُتْرَةٌ','jacket'],['مِظَلَّةٌ','umbrella']].filter(v=>v[0]==='فَصْلٌ'||(wy.ar+fav.cl.ar).includes(v[0].replace(/^ال/,'').replace(/[ٌُ]$/,'').replace(/انِ$/,'').slice(0,4))));
+  d.fact(`What is ${N}'s favourite season?`, O(fav.s.ar.replace(/ِ$/,'ُ'),fav.s.en), SEA.map(x=>O(x.s.ar.replace(/ِ$/,'ُ'),x.s.en)), v=>`${N}'s favourite season is ${v}.`);
+  d.fact(`Why does ${N} like it?`, wy, Object.values(WHY), null, {why:1, noAr:1});
+  const TOD = [O('مُشْمِسٌ','sunny',{t:O('عِشْرُونَ دَرَجَةً','twenty degrees'),p:O('سَنَذْهَبُ إِلَى الحَدِيقَةِ بَعْدَ العَصْرِ','we will go to the park after ʿAṣr')}),
+    O('مُمْطِرٌ','rainy',{t:O('عَشْرُ دَرَجَاتٍ','ten degrees'),p:O('سَأَبْقَى فِي البَيْتِ وَأَقْرَأُ كِتَابًا','I will stay at home and read a book')}),
+    O('بَارِدٌ جِدًّا','very cold',{t:O('دَرَجَتَانِ فَقَطْ','only two degrees'),p:O('سَأَلْبَسُ مِعْطَفِي قَبْلَ أَنْ أَخْرُجَ','I will put on my coat before going out')}),
+    O('حَارٌّ جِدًّا','very hot',{t:O('خَمْسٌ وَثَلَاثُونَ دَرَجَةً','thirty-five degrees'),p:O('سَأَشْرَبُ مَاءً كَثِيرًا وَأَبْقَى فِي الظِّلِّ','I will drink lots of water and stay in the shade')})];
+  const td = R(TOD);
+  d.para();
+  d.s(`اليَوْمَ الجَوُّ ${td.ar}، وَدَرَجَةُ الحَرَارَةِ ${td.t.ar}، لِذَلِكَ ${td.p.ar}.`, `Today the weather is ${td.en}, and the temperature is ${td.t.en}, so ${td.p.en}.`, [['دَرَجَةُ الحَرَارَةِ','temperature'],['الظِّلُّ','shade'],['أَبْقَى','I stay']].filter(v=>v[0]==='دَرَجَةُ الحَرَارَةِ'||td.p.ar.includes(v[0].replace(/^ال/,'').replace(/ُّ$/,'').slice(0,3))));
+  d.fact(`What is the temperature today?`, td.t, TOD.map(x=>x.t), v=>`The temperature today is ${v}.`);
+  d.fact(`What will ${N} do today because of the weather?`, O(td.p.ar, td.p.en.replace(/^we/,'they').replace(/^I will/,he+' will').replace(/\bmy\b/,his)), TOD.map(x=>O(x.p.ar, x.p.en.replace(/^we/,'they').replace(/^I will/,he+' will').replace(/\bmy\b/,his))), null, {why:1, noAr:1});
+  const PAST = [O('نَزَلَ الثَّلْجُ بِكَثْرَةٍ، فَأُغْلِقَتِ المَدَارِسُ يَوْمَيْنِ','it snowed heavily and the schools were closed for two days',{tf:'The schools closed because of snow.'}),
+    O('هَبَّتْ عَاصِفَةٌ قَوِيَّةٌ، فَسَقَطَتْ شَجَرَةٌ كَبِيرَةٌ فِي شَارِعِنَا','a strong storm blew and a big tree fell in our street',{tf:'A tree fell in their street during a storm.'}),
+    O('كَانَ الجَوُّ حَارًّا جِدًّا، فَذَهَبْنَا إِلَى البَحْرِ كُلَّ أُسْبُوعٍ','it was very hot, so we went to the sea every week',{tf:'They went to the sea every week because of the heat.'})];
+  const [pa,pa2] = pickN(PAST,2);
+  d.s(`وَأَتَذَكَّرُ أَنَّهُ فِي السَّنَةِ المَاضِيَةِ ${pa.ar}.`, `And I remember that last year ${pa.en}.`, [['أَتَذَكَّرُ','I remember'],['الثَّلْجُ','snow'],['أُغْلِقَتْ','(it) was closed'],['عَاصِفَةٌ','storm'],['سَقَطَتْ','(it) fell'],['البَحْرُ','the sea']].filter(v=>v[0]==='أَتَذَكَّرُ'||pa.ar.includes(v[0].replace(/^ال/,'').replace(/[ٌُ]$/,'').slice(0,4))));
+  d.fact(null,null,null,null,{tf:[pa.tf, pa2.tf]});
+  if(Math.random()<(L==='h'?.7:.4)){
+    const DU = R([
+      [`وَعِنْدَمَا يَنْزِلُ المَطَرُ أَقُولُ مَا كَانَ يَقُولُهُ النَّبِيُّ ﷺ: «اللّٰهُمَّ صَيِّبًا نَافِعًا».`, `And when it rains I say what the Prophet ﷺ used to say: “O Allah, (make it) a beneficial rain.”`, [['صَيِّبًا','a downpour, rain'],['نَافِعًا','beneficial']], `What does ${N} say when it rains?`, 'O Allah, (make it) a beneficial rain'],
+      [`وَإِذَا هَبَّتِ الرِّيحُ أَقُولُ كَمَا كَانَ النَّبِيُّ ﷺ يَقُولُ: «اللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا».`, `And when the wind blows I say, as the Prophet ﷺ used to say: “O Allah, I ask You for its good.”`, [['هَبَّتْ','it blew'],['الرِّيحُ','the wind'],['أَسْأَلُكَ','I ask You'],['خَيْرَهَا','its good']], `What does ${N} say when the wind blows?`, 'O Allah, I ask You for its good'],
+      [`وَتَعَلَّمْتُ أَنَّ النَّبِيَّ ﷺ كَانَ يَكْشِفُ عَنْ جُزْءٍ مِنْ ثَوْبِهِ حَتَّى يُصِيبَهُ المَطَرُ، وَقَالَ: «لِأَنَّهُ حَدِيثُ عَهْدٍ بِرَبِّهِ».`, `And I learned that the Prophet ﷺ used to uncover part of his garment so the rain would touch him, and he said: “Because it has just come from its Lord.”`, [['يَكْشِفُ','he uncovers'],['ثَوْبٌ','garment'],['يُصِيبَهُ','(that) it touches him'],['حَدِيثُ عَهْدٍ','newly come']], `Why did the Prophet ﷺ let the rain touch him?`, 'because it had just come from its Lord']]);
+    d.s(DU[0], DU[1], DU[2]);
+    d.fact(DU[3], O('',DU[4]), [O('',DU[4]),O('','In the name of Allah'),O('','All praise is for Allah'),O('','because it was hot')], null, {why:1, noAr:1});
+  }
+  d.nm = [`${N} has never seen snow.`,`${N}'s family has air conditioning.`,`${N} checks the weather on ${his} phone every morning.`,`It is winter now.`];
+  return d;
+}
+
+// ---------------------------------------------------------------- Hajj & ʿUmrah (past)
+function myHajj(P, L){
+  const d = Doc(P), g = P.g, N = P.name.en, he = P.he, his = P.his;
+  const hajj = Math.random()<.35;
+  d.title = hajj ? O('رِحْلَتِي إِلَى الحَجِّ', `${N}'s Hajj`) : O('عُمْرَتِي الأُولَى', `${N}'s first ʿUmrah`);
+  const WHO = [O('أُسْرَتِي','my family',{e3:`${his} family`}),O('أَبِي وَأُمِّي','my parents',{e3:`${his} parents`}),O('أَبِي وَجَدِّي','my father and my grandfather',{e3:`${his} father and grandfather`})];
+  const WHEN = hajj ? [O('السَّنَةَ المَاضِيَةَ','last year'),O('قَبْلَ سَنَتَيْنِ','two years ago')] : [O('فِي رَمَضَانَ','in Ramadan'),O('فِي العُطْلَةِ الصَّيْفِيَّةِ','in the summer holidays'),O('فِي عُطْلَةِ الشِّتَاءِ','in the winter holidays')];
+  const FROM = [O('لَنْدَنَ','London',{h:O('سِتَّ سَاعَاتٍ','six hours')}),O('بِرْمِنْغْهَامَ','Birmingham',{h:O('سِتَّ سَاعَاتٍ','six hours')}),O('القَاهِرَةِ','Cairo',{h:O('سَاعَتَيْنِ','two hours')}),O('عَمَّانَ','Amman',{h:O('سَاعَتَيْنِ','two hours')})];
+  const who = R(WHO), wn = R(WHEN), fr = R(FROM);
+  d.s(`${wn.ar} ذَهَبْتُ مَعَ ${who.ar} ${hajj?'لِأَدَاءِ فَرِيضَةِ الحَجِّ':'لِأَدَاءِ العُمْرَةِ'}. سَافَرْنَا بِالطَّائِرَةِ مِنْ ${fr.ar} إِلَى جُدَّةَ، وَاسْتَغْرَقَتِ الرِّحْلَةُ ${fr.h.ar}.`,
+      `${cap(wn.en)} I went with ${who.en} to perform ${hajj?'the obligation of Hajj':'ʿUmrah'}. We flew from ${fr.en} to Jeddah, and the flight took ${fr.h.en}.`,
+      [['أَدَاءٌ','performing'],['فَرِيضَةٌ','obligation'],['الطَّائِرَةُ','the plane'],['اسْتَغْرَقَتْ','it took (time)']].filter(v=>v[0]!=='فَرِيضَةٌ'||hajj));
+  d.fact(`Who did ${N} go with?`, O(who.ar,who.e3), WHO.map(w=>O(w.ar,w.e3)).concat([O('',`${his} school`)]), v=>`${N} went with ${v}.`, {noAr:1});
+  d.fact(`When did ${N} go?`, wn, WHEN.concat(hajj?[O('','in Ramadan')]:[O('','last Hajj season')]), v=>`${N} went ${v}.`);
+  d.fact(`Where did they fly from?`, fr, FROM.concat([O('','Jeddah')]), v=>`They flew from ${v}.`);
+  d.fact(`How long was the flight?`, fr.h, [O('','six hours'),O('','two hours'),O('','ten hours'),O('','one hour')], v=>`The flight took ${v}.`);
+  if(Math.random()<(L==='h'?.8:.55)){
+    const IH = R([
+      [`وَقَبْلَ أَنْ نَصِلَ إِلَى المِيقَاتِ أَحْرَمْنَا فِي الطَّائِرَةِ، وَبَدَأْنَا نُرَدِّدُ التَّلْبِيَةَ: «لَبَّيْكَ اللّٰهُمَّ لَبَّيْكَ».`, `Before we reached the mīqāt we entered iḥrām on the plane, and began repeating the talbiyah: “Here I am, O Allah, here I am.”`],
+      [`اغْتَسَلْنَا فِي البَيْتِ قَبْلَ السَّفَرِ، ثُمَّ أَعْلَنَ الطَّيَّارُ أَنَّنَا اقْتَرَبْنَا مِنَ المِيقَاتِ، فَأَحْرَمْنَا وَرَفَعْنَا أَصْوَاتَنَا بِالتَّلْبِيَةِ.`, `We did ghusl at home before travelling, then the pilot announced that we were near the mīqāt, so we entered iḥrām and raised our voices with the talbiyah.`],
+      [`لَمْ أَنَمْ فِي الطَّائِرَةِ، لِأَنِّي كُنْتُ أَنْتَظِرُ المِيقَاتَ. وَعِنْدَمَا وَصَلْنَا إِلَيْهِ أَحْرَمْنَا، وَبَدَأَ الجَمِيعُ يُرَدِّدُونَ التَّلْبِيَةَ مَعًا.`, `I didn’t sleep on the plane, because I was waiting for the mīqāt. When we reached it we entered iḥrām, and everyone began repeating the talbiyah together.`]]);
+    d.s(IH[0], IH[1], [['المِيقَاتُ','the mīqāt (boundary for iḥrām)'],['أَحْرَمْنَا','we entered iḥrām'],['التَّلْبِيَةُ','the talbiyah'],['نُرَدِّدُ','we repeat'],['اغْتَسَلْنَا','we did ghusl'],['الطَّيَّارُ','the pilot'],['اقْتَرَبْنَا','we got near']].filter(v=>IH[0].includes(v[0].replace(/^ال/,'').replace(/ُ$/,'').slice(0,4))));
+    d.fact(null,null,null,null,{tf:[`They entered iḥrām during the flight.`,`They entered iḥrām after arriving in Makkah.`]});
+  }
+  const FEEL = [O('بَكَيْتُ مِنَ الفَرَحِ','I cried with joy',{e3:`${he} cried with joy`}),O('شَعَرْتُ بِسَكِينَةٍ عَجِيبَةٍ','I felt an amazing calm',{e3:`${he} felt an amazing calm`}),O('لَمْ أُصَدِّقْ عَيْنَيَّ','I couldn’t believe my eyes',{e3:`${he} couldn’t believe ${his} eyes`})], fe = R(FEEL);
+  d.para();
+  d.s(`عِنْدَمَا رَأَيْتُ الكَعْبَةَ أَوَّلَ مَرَّةٍ ${fe.ar}.`, `When I saw the Kaʿbah for the first time ${fe.en}.`, [['أَوَّلَ مَرَّةٍ','for the first time'],['سَكِينَةٌ','calm, tranquillity'],['عَجِيبَةٌ','amazing'],['أُصَدِّقْ','(did not) believe']].filter(v=>v[0]==='أَوَّلَ مَرَّةٍ'||fe.ar.includes(v[0].replace(/ٌ$/,'').slice(0,4))));
+  d.fact(`How did ${N} feel on first seeing the Kaʿbah?`, O(fe.ar,fe.e3), FEEL.map(f=>O(f.ar,f.e3)).concat([O('',`${he} felt tired`)]), null, {why:1, noAr:1});
+  if(hajj){
+    d.s(`وَفِي يَوْمِ عَرَفَةَ وَقَفْنَا بِعَرَفَاتٍ نَدْعُو اللّٰهَ حَتَّى غُرُوبِ الشَّمْسِ، ثُمَّ بِتْنَا فِي مُزْدَلِفَةَ، وَفِي يَوْمِ العِيدِ رَمَيْنَا جَمْرَةَ العَقَبَةِ.`, `On the day of ʿArafah we stood at ʿArafāt making duʿāʾ until sunset, then we spent the night at Muzdalifah, and on the day of Eid we stoned Jamrat al-ʿAqabah.`,
+        [['وَقَفْنَا','we stood'],['نَدْعُو','we supplicate'],['غُرُوبُ الشَّمْسِ','sunset'],['بِتْنَا','we spent the night'],['رَمَيْنَا','we threw, stoned']]);
+    d.fact(`Until when did they stand at ʿArafāt?`, O('حَتَّى غُرُوبِ الشَّمْسِ','until sunset'), [O('حَتَّى غُرُوبِ الشَّمْسِ','until sunset'),O('','until Ẓuhr'),O('','until Fajr'),O('','until midnight')], v=>`They stood at ʿArafāt ${v}.`);
+    d.fact(`Where did they spend the night after ʿArafah?`, O('مُزْدَلِفَةَ','Muzdalifah'), [O('مُزْدَلِفَةَ','Muzdalifah'),O('','Minā'),O('','Madinah'),O('','Jeddah')], v=>`They spent the night at ${v}.`, {noAr:1});
+  } else {
+    const RT = R([
+      [`طُفْنَا حَوْلَ الكَعْبَةِ سَبْعَةَ أَشْوَاطٍ، ثُمَّ صَلَّيْنَا رَكْعَتَيْنِ خَلْفَ مَقَامِ إِبْرَاهِيمَ، ثُمَّ سَعَيْنَا بَيْنَ الصَّفَا وَالمَرْوَةِ سَبْعَةَ أَشْوَاطٍ.`, `We went around the Kaʿbah seven times, then prayed two rakʿahs behind Maqām Ibrāhīm, then walked between al-Ṣafā and al-Marwah seven times.`],
+      [`بَدَأْنَا بِالطَّوَافِ، وَكَانَ المَطَافُ مُزْدَحِمًا جِدًّا، فَطُفْنَا سَبْعَةَ أَشْوَاطٍ بِبُطْءٍ. ثُمَّ صَلَّيْنَا رَكْعَتَيْنِ خَلْفَ مَقَامِ إِبْرَاهِيمَ، وَشَرِبْنَا مِنْ مَاءِ زَمْزَمَ.`, `We started with ṭawāf. The area around the Kaʿbah was very crowded, so we did seven circuits slowly. Then we prayed two rakʿahs behind Maqām Ibrāhīm, and drank Zamzam water.`],
+      [`بَعْدَ الطَّوَافِ وَصَلَاةِ رَكْعَتَيْنِ خَلْفَ مَقَامِ إِبْرَاهِيمَ، صَعِدْنَا عَلَى الصَّفَا، ثُمَّ مَشَيْنَا إِلَى المَرْوَةِ، حَتَّى أَكْمَلْنَا سَبْعَةَ أَشْوَاطٍ، وَانْتَهَيْنَا عِنْدَ المَرْوَةِ.`, `After ṭawāf and praying two rakʿahs behind Maqām Ibrāhīm, we climbed al-Ṣafā, then walked to al-Marwah, until we had completed seven circuits, finishing at al-Marwah.`]]);
+    d.s(RT[0], RT[1], [['طُفْنَا','we did ṭawāf'],['الطَّوَافُ','ṭawāf'],['أَشْوَاطٌ','circuits, laps'],['مَقَامُ إِبْرَاهِيمَ','the Station of Ibrāhīm'],['سَعَيْنَا','we did saʿy'],['المَطَافُ','the ṭawāf area'],['بِبُطْءٍ','slowly'],['صَعِدْنَا','we climbed'],['أَكْمَلْنَا','we completed']].filter(v=>RT[0].includes(v[0].replace(/^ال/,'').replace(/ُ$/,'').slice(0,4))));
+    d.s(g(`وَفِي النِّهَايَةِ حَلَقْتُ رَأْسِي، فَانْتَهَتِ العُمْرَةُ.`,`وَفِي النِّهَايَةِ قَصَّرْتُ شَعْرِي قَلِيلًا، فَانْتَهَتِ العُمْرَةُ.`), g(`Finally I shaved my head, and the ʿUmrah was complete.`,`Finally I cut my hair a little, and the ʿUmrah was complete.`), [[g('حَلَقْتُ','قَصَّرْتُ'),g('I shaved','I shortened')]]);
+    d.fact(`Where did they pray two rakʿahs?`, O('خَلْفَ مَقَامِ إِبْرَاهِيمَ','behind Maqām Ibrāhīm'), [O('خَلْفَ مَقَامِ إِبْرَاهِيمَ','behind Maqām Ibrāhīm'),O('','inside the Kaʿbah'),O('','at al-Ṣafā'),O('','in their hotel')], v=>`They prayed two rakʿahs ${v}.`);
+    d.fact(null,null,null,null,{tf: RT[0].includes('زَمْزَمَ') ? [`They drank Zamzam water after praying.`,`The Kaʿbah area was almost empty.`] : RT[0].includes('انْتَهَيْنَا') ? [`They finished the saʿy at al-Marwah.`,`They finished the saʿy at al-Ṣafā.`] : [`They walked between al-Ṣafā and al-Marwah seven times.`,`They walked between al-Ṣafā and al-Marwah three times.`]});
+  }
+  const HARD = [O('الزِّحَامُ الشَّدِيدُ','the huge crowds'),O('الحَرُّ','the heat'),O('المَشْيُ الطَّوِيلُ','the long walking')], hd = R(HARD);
+  const DAYS = [O('ثَلَاثَةَ أَيَّامٍ','three days'),O('أَرْبَعَةَ أَيَّامٍ','four days'),O('أُسْبُوعًا كَامِلًا','a whole week')], dy = R(DAYS);
+  d.para();
+  d.s(`كَانَ أَصْعَبُ شَيْءٍ ${hd.ar}، وَلَكِنَّنَا صَبَرْنَا. ثُمَّ زُرْنَا المَدِينَةَ، وَصَلَّيْنَا فِي المَسْجِدِ النَّبَوِيِّ ${dy.ar}.`, `The hardest thing was ${hd.en}, but we were patient. Then we visited Madinah, and prayed in the Prophet’s Mosque for ${dy.en}.`,
+      [['أَصْعَبُ','hardest'],['الزِّحَامُ','crowds'],['الحَرُّ','heat'],['صَبَرْنَا','we were patient'],['زُرْنَا','we visited']].filter(v=>!['الزِّحَامُ','الحَرُّ'].includes(v[0])||hd.ar.startsWith(v[0])));
+  d.fact(`What was the hardest thing?`, hd, HARD.concat([O('','the food')]), null, {why:1});
+  d.fact(`How long did they stay in Madinah?`, dy, DAYS.concat([O('','one day')]), v=>`They stayed in Madinah for ${v}.`);
+  const GIFT = [O('تَمْرًا مِنَ المَدِينَةِ','dates from Madinah'),O('سَجَّادَةَ صَلَاةٍ','a prayer mat'),O('مُصْحَفًا جَمِيلًا','a beautiful muṣḥaf')], gf = R(GIFT);
+  const FOR = [O('لِجَدَّتِي',`for ${his} grandmother`,{e1:'for my grandmother'}),O('لِصَدِيقِي',`for ${his} friend`,{e1:'for my friend'}),O('لِمُعَلِّمِي',`for ${his} teacher`,{e1:'for my teacher'})], fo = R(FOR);
+  d.s(`وَقَبْلَ أَنْ نَرْجِعَ اشْتَرَيْتُ ${gf.ar} هَدِيَّةً ${fo.ar}، وَأَحْضَرْنَا مَعَنَا مَاءَ زَمْزَمَ.`, `Before we came back I bought ${gf.en} as a present ${fo.e1}, and we brought Zamzam water with us.`, [['هَدِيَّةٌ','present'],['أَحْضَرْنَا','we brought'],['سَجَّادَةٌ','mat'],['مُصْحَفٌ','copy of the Qur’an']].filter(v=>['هَدِيَّةٌ','أَحْضَرْنَا'].includes(v[0])||gf.ar.includes(v[0].replace(/ٌ$/,'').slice(0,4))));
+  d.fact(`What did ${N} buy as a present?`, gf, GIFT.concat([O('','perfume')]), v=>`${N} bought ${v} as a present.`);
+  d.fact(`Who was the present for?`, O(fo.ar,fo.en), FOR.map(f=>O(f.ar,f.en)), null, {noAr:1});
+  d.nm = [`${N}'s grandmother had already done Hajj.`,`They stayed in a hotel next to the Ḥaram.`,`${N} lost ${his} shoes in the mosque.`,`They went to Jabal al-Nūr.`];
+  return d;
+}
+
+// ---------------------------------------------------------------- Jobs & future
+function myFuture(P, L){
+  const d = Doc(P), g = P.g, N = P.name.en, he = P.he, his = P.his;
+  d.title = R([O('مُسْتَقْبَلِي', `${N}'s future`), O('مِهْنَةُ أَحْلَامِي', `${N}'s dream job`)]);
+  const JOBS = [
+    {j:O(g('طَبِيبًا','طَبِيبَةً'),'a doctor'), w:O('لِأَنِّي أُحِبُّ مُسَاعَدَةَ المَرْضَى','because '+he+' loves helping sick people',{e1:'because I love helping sick people'}), y:O('سِتَّ سَنَوَاتٍ','six years'), p:O('مُسْتَشْفًى','a hospital')},
+    {j:O(g('طَبِيبَ أَسْنَانٍ','طَبِيبَةَ أَسْنَانٍ'),'a dentist'), w:O('لِأَنِّي أُحِبُّ العَمَلَ بِيَدَيَّ وَمُسَاعَدَةَ النَّاسِ','because '+he+' likes working with '+his+' hands and helping people',{e1:'because I like working with my hands and helping people'}), y:O('خَمْسَ سَنَوَاتٍ','five years'), p:O('عِيَادَةِ أَسْنَانٍ','a dental clinic')},
+    {j:O(g('مُهَنْدِسًا','مُهَنْدِسَةً'),'an engineer'), w:O('لِأَنِّي أُحِبُّ بِنَاءَ الأَشْيَاءِ','because '+he+' loves building things',{e1:'because I love building things'}), y:O('أَرْبَعَ سَنَوَاتٍ','four years'), p:O('شَرِكَةِ هَنْدَسَةٍ','an engineering company')},
+    {j:O(g('مُعَلِّمًا','مُعَلِّمَةً'),'a teacher'), w:O('لِأَنِّي أُحِبُّ نَشْرَ العِلْمِ','because '+he+' loves spreading knowledge',{e1:'because I love spreading knowledge'}), y:O('أَرْبَعَ سَنَوَاتٍ','four years'), p:O('مَدْرَسَةٍ ابْتِدَائِيَّةٍ','a primary school')},
+    {j:O(g('مُبَرْمِجًا','مُبَرْمِجَةً'),'a programmer'), w:O('لِأَنِّي أُحِبُّ الحَاسُوبَ وَحَلَّ المُشْكِلَاتِ','because '+he+' loves computers and solving problems',{e1:'because I love computers and solving problems'}), y:O('ثَلَاثَ سَنَوَاتٍ','three years'), p:O('شَرِكَةِ بَرْمَجَةٍ','a software company')},
+    {j:O(g('صَيْدَلِيًّا','صَيْدَلِيَّةً'),'a pharmacist'), w:O('لِأَنِّي أُحِبُّ الكِيمْيَاءَ','because '+he+' loves chemistry',{e1:'because I love chemistry'}), y:O('أَرْبَعَ سَنَوَاتٍ','four years'), p:O('صَيْدَلِيَّةٍ','a pharmacy')},
+    {j:O(g('مُحَامِيًا','مُحَامِيَةً'),'a lawyer'), w:O('لِأَنِّي أُرِيدُ أَنْ أُدَافِعَ عَنِ المَظْلُومِينَ','because '+he+' wants to defend the wronged',{e1:'because I want to defend people who are wronged'}), y:O('ثَلَاثَ سَنَوَاتٍ','three years'), p:O('مَكْتَبِ مُحَامَاةٍ','a law firm')}];
+  const [jb,alt] = pickN(JOBS,2);
+  const NOW = [O(g('طَالِبٌ فِي السَّنَةِ الأَخِيرَةِ مِنَ المَدْرَسَةِ','طَالِبَةٌ فِي السَّنَةِ الأَخِيرَةِ مِنَ المَدْرَسَةِ'),'in the last year of school'),O(g('طَالِبٌ فِي السَّنَةِ الأُولَى بِالجَامِعَةِ','طَالِبَةٌ فِي السَّنَةِ الأُولَى بِالجَامِعَةِ'),'in the first year of university')], nw = R(NOW);
+  d.s(`اسْمِي ${P.name.ar}، وَأَنَا ${nw.ar}. أُرِيدُ أَنْ أُصْبِحَ ${jb.j.ar} ${jb.w.ar}.`, `My name is ${N}, and I am ${nw.en.replace(/^in/,'a student in')}. I want to become ${jb.j.en} ${jb.w.e1}.`,
+      [['الأَخِيرَةُ','last, final'],['أُصْبِحَ','(to) become'],['المَرْضَى','sick people'],['بِنَاءٌ','building'],['نَشْرٌ','spreading'],['حَلٌّ','solving'],['أُدَافِعَ عَنْ','(to) defend'],['المَظْلُومُونَ','the wronged']].filter(v=>['أُصْبِحَ'].includes(v[0])||(nw.ar+jb.w.ar).includes(v[0].split(' ')[0].replace(/^ال/,'').replace(/(ٌّ|ٌ|ُ|ونَ)$/,'').slice(0,4))));
+  d.fact(`What job does ${N} want?`, O('',jb.j.en), JOBS.map(x=>O('',x.j.en)), v=>`${N} wants to become ${v}.`);
+  d.fact(`Why does ${N} want this job?`, jb.w, JOBS.map(x=>x.w), null, {why:1, noAr:1});
+  d.fact(`Where is ${N} in ${his} studies now?`, O('',nw.en), NOW.map(x=>O('',x.en)).concat([O('','in the final year of university')]), null, {why:1});
+  d.s(`يَجِبُ أَنْ أَدْرُسَ ${jb.y.ar} فِي الجَامِعَةِ، وَهَذَا وَقْتٌ طَوِيلٌ، وَلَكِنَّهُ يَسْتَحِقُّ.`, `I have to study for ${jb.y.en} at university, which is a long time, but it is worth it.`, [['يَجِبُ','it is necessary, must'],['يَسْتَحِقُّ','it is worth it']]);
+  d.fact(`How many years must ${N} study at university?`, jb.y, [O('','three years'),O('','four years'),O('','five years'),O('','six years')], v=>`${N} must study for ${v}.`);
+  const LES = [O('يَحْتَاجُ إِلَى صَبْرٍ كَبِيرٍ','needs a lot of patience'),O('مُتْعِبٌ وَلَكِنَّهُ مُمْتِعٌ','is tiring but enjoyable'),O('يَحْتَاجُ إِلَى دِقَّةٍ','needs precision')], ls = R(LES);
+  const WK = [O('أُسْبُوعًا','a week'),O('أُسْبُوعَيْنِ','two weeks'),O('شَهْرًا','a month')], wk = R(WK);
+  d.para();
+  d.s(`فِي الصَّيْفِ المَاضِي عَمِلْتُ ${wk.ar} فِي ${jb.p.ar.replace(/^(\S+)ً?$/,'$1')} لِأَكْتَسِبَ خِبْرَةً، وَتَعَلَّمْتُ أَنَّ هَذَا العَمَلَ ${ls.ar}.`.replace('فِي مُسْتَشْفًى','فِي مُسْتَشْفًى').replace('فِي صَيْدَلِيَّةٍ','فِي صَيْدَلِيَّةٍ'),
+      `Last summer I worked for ${wk.en} at ${jb.p.en} to gain experience, and I learned that this work ${ls.en}.`,
+      [['عَمِلْتُ','I worked'],['أَكْتَسِبَ','(to) gain'],['خِبْرَةٌ','experience'],['صَبْرٌ','patience'],['مُتْعِبٌ','tiring'],['مُمْتِعٌ','enjoyable'],['دِقَّةٌ','precision']].filter(v=>['عَمِلْتُ','أَكْتَسِبَ','خِبْرَةٌ'].includes(v[0])||ls.ar.includes(v[0].replace(/ٌ$/,'').slice(0,4))));
+  d.fact(`Where did ${N} do work experience?`, O('',jb.p.en), JOBS.map(x=>O('',x.p.en)), v=>`${N} did work experience at ${v}.`);
+  d.fact(`How long did ${N} work there?`, wk, WK.concat([O('','a year')]), v=>`${N} worked there for ${v}.`);
+  d.fact(`What did ${N} learn about the work?`, ls, LES.concat([O('','is very easy')]), null, {why:1, noAr:1});
+  const PR = R([
+    [`وَالِدَايَ يُشَجِّعَانِنِي كَثِيرًا عَلَى هَذَا الاخْتِيَارِ.`, `My parents encourage me a lot in this choice.`, [['وَالِدَايَ','my parents'],['يُشَجِّعَانِ','they (two) encourage'],['الاخْتِيَارُ','the choice']], [`${N}'s parents support ${his} choice.`,`${N}'s parents are against ${his} choice.`]],
+    [`أَمَّا أَبِي فَكَانَ يُرِيدُنِي أَنْ أُصْبِحَ ${alt.j.ar}، وَلَكِنَّهُ الآنَ يَحْتَرِمُ اخْتِيَارِي.`, `My father wanted me to become ${alt.j.en}, but now he respects my choice.`, [['يُرِيدُنِي','he wants me'],['يَحْتَرِمُ','he respects'],['اخْتِيَارٌ','choice']], [`${N}'s father wanted ${g('him','her')} to become ${alt.j.en}.`,`${N}'s father always wanted ${g('him','her')} to become ${jb.j.en}.`]],
+    [`وَعَمِّي يَعْمَلُ فِي هَذَا المَجَالِ مُنْذُ عِشْرِينَ سَنَةً، وَهُوَ يَنْصَحُنِي دَائِمًا وَيُجِيبُ عَنْ أَسْئِلَتِي.`, `My uncle has worked in this field for twenty years, and he always advises me and answers my questions.`, [['عَمِّي','my uncle'],['المَجَالُ','the field'],['يَنْصَحُنِي','he advises me'],['يُجِيبُ عَنْ','he answers']], [`${N}'s uncle works in the same field.`,`${N}'s uncle thinks it is a bad choice.`]],
+    [`وَمُعَلِّمَتِي فِي المَدْرَسَةِ قَالَتْ لِي إِنَّنِي مُنَاسِبٌ لِهَذَا العَمَلِ، وَهَذَا أَعْطَانِي ثِقَةً كَبِيرَةً.`.replace('مُنَاسِبٌ',g('مُنَاسِبٌ','مُنَاسِبَةٌ')), `My teacher at school told me that I am suited to this work, and that gave me a lot of confidence.`, [['مُنَاسِبٌ','suitable'],['ثِقَةٌ','confidence']], [`${N}'s teacher said ${he} is suited to the job.`,`${N}'s teacher advised ${g('him','her')} to choose another job.`]]]);
+  d.s(PR[0], PR[1], PR[2]);
+  d.fact(null,null,null,null,{tf:PR[3]});
+  if(L==='h' || Math.random()<.5){
+    const WHERE = [O('فِي بَلَدِي','in '+his+' own country',{e1:'in my own country'}),O('فِي بَلَدٍ فَقِيرٍ لِمُدَّةِ سَنَةٍ','in a poor country for a year'),O('فِي مُسْتَشْفًى خَيْرِيٍّ','in a charity hospital')].filter(x=>!x.ar.includes('مُسْتَشْفًى')||jb.j.en==='a doctor'), wr = R(WHERE);
+    d.s(`وَأَنْوِي أَنْ أَعْمَلَ ${wr.ar}، لِأَنِّي أُرِيدُ أَنْ يَكُونَ عَمَلِي فِي خِدْمَةِ النَّاسِ، لَا مِنْ أَجْلِ المَالِ فَقَطْ.`, `And I intend to work ${wr.e1||wr.en}, because I want my work to be in the service of people, not only for money.`, [['أَنْوِي','I intend'],['خِدْمَةٌ','service'],['مِنْ أَجْلِ','for the sake of']]);
+    d.fact(`Where does ${N} intend to work?`, wr, WHERE.concat([O('','in a big city abroad')]), null, {noAr:1});
+  }
+  d.nm = [`${N} has already chosen a university.`,`${N}'s brother is ${jb.j.en}.`,`${N} wants to earn a lot of money.`,`${N} got top grades last year.`];
+  return d;
+}
+
 // ---------------------------------------------------------------- questions
 function questions(d, L){
   const qs = [];
@@ -1056,7 +1368,7 @@ function questions(d, L){
 
 
 const ABOUT = {day:O('يَوْمِي','my day'), family:O('أُسْرَتِي وَبَيْتِي','my family and my home'), school:O('مَدْرَسَتِي','my school'), trip:O('رِحْلَتِي الأَخِيرَةِ','my last trip'),
-  market:O('يَوْمِي فِي السُّوقِ','my day at the market'), ramadan:O('رَمَضَانَ عِنْدَنَا','Ramadan at our house'), doctor:O('مَا حَدَثَ لِي الأُسْبُوعَ المَاضِي','what happened to me last week'), jumuah:O('يَوْمِ الجُمُعَةِ عِنْدِي','my Fridays'), ilm:O('دُرُوسِي الشَّرْعِيَّةِ','my Islamic studies'), quran:O('حِفْظِي','my Qur’an memorisation'), nature:O('رِحْلَتِي الأَخِيرَةِ','my last trip'), tech:O('حَيَاتِي مَعَ التِّكْنُولُوجِيَا','me and technology')};
+  market:O('يَوْمِي فِي السُّوقِ','my day at the market'), ramadan:O('رَمَضَانَ عِنْدَنَا','Ramadan at our house'), doctor:O('مَا حَدَثَ لِي الأُسْبُوعَ المَاضِي','what happened to me last week'), jumuah:O('يَوْمِ الجُمُعَةِ عِنْدِي','my Fridays'), ilm:O('دُرُوسِي الشَّرْعِيَّةِ','my Islamic studies'), quran:O('حِفْظِي','my Qur’an memorisation'), nature:O('رِحْلَتِي الأَخِيرَةِ','my last trip'), tech:O('حَيَاتِي مَعَ التِّكْنُولُوجِيَا','me and technology'), free:O('وَقْتِ فَرَاغِي','my free time'), food:O('الطَّعَامِ فِي بَيْتِنَا','food in our house'), town:O('مَدِينَتِي','my town'), weather:O('الطَّقْسِ فِي بَلَدِي','the weather where I live'), future:O('مُسْتَقْبَلِي','my future')};
 function wrapEmail(d, P, topic, g){
   const N = P.name.en, f = P.sex==='f';
   let to; do to = R(NAMES[P.sex]); while(to.en===N);
@@ -1082,8 +1394,8 @@ function wrapDiary(d, topic, P){
   d.vocab.unshift(['مُذَكِّرَاتِي','my diary'],['تُصْبِحُ عَلَى خَيْرٍ','good night']);
 }
 
-const FRAMES = {day:myDay, family:myFamily, trip:myTrip, school:mySchool, market:myMarket, ramadan:myRamadan, doctor:myDoctor, jumuah:myJumuah, ilm:myIlm, quran:myQuran, nature:myNature, manners:myManners, tech:myTech, seerah:mySeerah};
-function makeComprehension(o={}){
+const FRAMES = {day:myDay, family:myFamily, trip:myTrip, school:mySchool, market:myMarket, ramadan:myRamadan, doctor:myDoctor, jumuah:myJumuah, ilm:myIlm, quran:myQuran, nature:myNature, manners:myManners, tech:myTech, seerah:mySeerah, free:myFree, food:myFood, town:myTown, weather:myWeather, hajj:myHajj, future:myFuture};
+function makeOne(o={}){
   const level = o.level==='h' ? 'h' : 'f';
   const topic = FRAMES[o.topic] ? o.topic : R(Object.keys(FRAMES));
   const g = Math.random()<.5 ? 'm' : 'f';
@@ -1094,7 +1406,7 @@ function makeComprehension(o={}){
   const d = FRAMES[topic]({...P, g:gfn}, level);
   d.paras = d.paras.filter(p=>p.length);
   // dress the passage up as a different kind of text
-  const PAST = ['trip','market','doctor','nature'];
+  const PAST = ['trip','market','doctor','nature','hajj'];
   const r = Math.random();
   let ty = 'story';
   if(r < .4 && ABOUT[topic]) ty = 'email'; else if(r < .65 && PAST.includes(topic)) ty = 'diary';
@@ -1102,6 +1414,34 @@ function makeComprehension(o={}){
   const vocab = []; const seen = new Set();
   d.vocab.forEach(([a,e])=>{ if(!seen.has(a)){ seen.add(a); vocab.push([a,e]); } });
   return {topic, ty, title:d.title, paras:d.paras, vocab, qs:questions(d, level), words:d.paras.flat().map(s=>s.ar).join(' ').split(/\s+/).length};
+}
+// Variety: try several candidates and keep the one that shares the fewest sentences and
+// questions with the last few passages on that topic (remembered in this browser).
+const RKEY='rcRecent', KEEP=6;
+const recentLoad=()=>{ try{ return JSON.parse(localStorage.getItem(RKEY))||{}; }catch(e){ return {}; } };
+const recentSave=r=>{ try{ localStorage.setItem(RKEY, JSON.stringify(r)); }catch(e){} };
+const sents=c=>c.paras.flat().map(s=>s.ar.slice(0,48));
+const qtexts=c=>c.qs.map(q=>q.q.slice(0,60)+'|'+q.ans.slice(0,30));
+function overlap(c, hist){
+  if(!hist||!hist.length) return 0;
+  const S=sents(c), Q=qtexts(c); let worst=0;
+  hist.forEach(h=>{ const hs=new Set(h.s), hq=new Set(h.q);
+    const so=S.filter(x=>hs.has(x)).length/Math.max(1,S.length), qo=Q.filter(x=>hq.has(x)).length/Math.max(1,Q.length);
+    worst=Math.max(worst, .55*so+.45*qo); });
+  // the most recent passages count most
+  return worst;
+}
+function makeComprehension(o={}){
+  const recent=recentLoad(); let best=null, bestSc=2;
+  for(let i=0;i<15;i++){
+    const c=makeOne(o), sc=overlap(c, recent[c.topic+(o.level==='h'?'h':'f')]);
+    if(sc<bestSc){ best=c; bestSc=sc; }
+    if(sc<.15) break;
+  }
+  const k=best.topic+(o.level==='h'?'h':'f');
+  recent[k]=[{s:sents(best),q:qtexts(best)}, ...(recent[k]||[])].slice(0,KEEP);
+  recentSave(recent);
+  return best;
 }
 window.makeComprehension = makeComprehension;
 window.COMP_TOPICS = Object.keys(FRAMES);
