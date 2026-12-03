@@ -602,6 +602,105 @@ function myJumuah(P, L){
   return d;
 }
 
+// ---------------------------------------------------------------- Seeking knowledge (present)
+function myIlm(P, L){
+  const d = Doc(P), g = P.g, N = P.name.en, he = P.he, his = P.his;
+  d.title = R([O('رِحْلَتِي فِي طَلَبِ العِلْمِ', `${N}'s journey of seeking knowledge`), O('دُرُوسِي', `${N}'s lessons`), O('أَنَا وَطَلَبُ العِلْمِ', `${N} and seeking knowledge`)]);
+  const SUBJ = [
+    O('اللُّغَةَ العَرَبِيَّةَ','Arabic',{k:'ar'}), O('التَّجْوِيدَ','tajwīd',{k:'tj'}), O('الفِقْهَ','fiqh',{k:'fq'}),
+    O('الحَدِيثَ','ḥadīth',{k:'hd'}), O('العَقِيدَةَ','ʿaqīdah',{k:'aq'})];
+  const BOOKS = {
+    ar:[O('الآجُرُّومِيَّةِ','al-Ājurrūmiyyah'),O('قِصَصِ النَّبِيِّينَ','Qiṣaṣ an-Nabiyyīn'),O('القِرَاءَةِ الرَّشِيدَةِ','al-Qirāʾah al-Rashīdah')],
+    tj:[O('تُحْفَةِ الأَطْفَالِ','Tuḥfat al-Aṭfāl')],
+    fq:[O('مَتْنِ أَبِي شُجَاعٍ','Matn Abī Shujāʿ'),O('مُخْتَصَرِ القُدُورِيِّ','Mukhtaṣar al-Qudūrī'),O('عُمْدَةِ الفِقْهِ','ʿUmdat al-Fiqh')],
+    hd:[O('الأَرْبَعِينَ النَّوَوِيَّةِ','al-Arbaʿīn al-Nawawiyyah'),O('رِيَاضِ الصَّالِحِينَ','Riyāḍ al-Ṣāliḥīn'),O('عُمْدَةِ الأَحْكَامِ','ʿUmdat al-Aḥkām')],
+    aq:[O('الأُصُولِ الثَّلَاثَةِ','al-Uṣūl al-Thalāthah'),O('العَقِيدَةِ الطَّحَاوِيَّةِ','al-ʿAqīdah al-Ṭaḥāwiyyah')]};
+  const ALLB = Object.values(BOOKS).flat();
+  const WHERE = [O('فِي المَسْجِدِ','at the mosque',{k:'m'}),O('فِي مَعْهَدٍ إِسْلَامِيٍّ','at an Islamic institute',{k:'i'}),O('عَلَى الإِنْتَرْنِت','online',{k:'o'})];
+  const SINCE = [O('ثَلَاثَةِ أَشْهُرٍ','three months'),O('سِتَّةِ أَشْهُرٍ','six months'),O('سَنَةٍ','a year'),O('سَنَتَيْنِ','two years')];
+  const sb = R(SUBJ), wh = R(WHERE), since = R(SINCE);
+  d.s(`اسْمِي ${P.name.ar}، وَأَنَا ${g('طَالِبُ','طَالِبَةُ')} عِلْمٍ. أَدْرُسُ ${sb.ar} ${wh.ar}، وَبَدَأْتُ قَبْلَ ${since.ar}.`,
+      `My name is ${N}, and I am a student of knowledge. I study ${sb.en} ${wh.en}, and I started ${since.en} ago.`,
+      [['طَالِبُ عِلْمٍ','student of knowledge'],['أَدْرُسُ','I study'],['بَدَأْتُ','I started'],['قَبْلَ','before, ago'],['التَّجْوِيدُ','rules of Qur’an recitation'],['الفِقْهُ','Islamic law'],['العَقِيدَةُ','creed'],['مَعْهَدٌ','institute'],['أَشْهُرٌ','months']].filter(v=>['طَالِبُ عِلْمٍ','أَدْرُسُ','بَدَأْتُ','قَبْلَ'].includes(v[0])||(sb.ar+wh.ar+since.ar).includes(v[0].replace(/^ال/,'').slice(0,3))));
+  d.fact(`What does ${N} study?`, sb, SUBJ, v=>`${N} studies ${v}.`);
+  d.fact(`Where does ${N} study?`, wh, WHERE.concat([O('','at university'),O('','at a friend’s house')]), v=>`${N} studies ${v}.`);
+  d.fact(`When did ${N} start?`, O(since.ar, since.en+' ago'), SINCE.map(s=>O(s.ar,s.en+' ago')), v=>`${N} started studying ${v}.`);
+
+  const WHEN = [O('كُلَّ يَوْمِ سَبْتٍ','every Saturday'),O('مَرَّتَيْنِ فِي الأُسْبُوعِ','twice a week'),O('كُلَّ يَوْمٍ بَعْدَ المَغْرِبِ','every day after Maghrib'),O('يَوْمَ الأَحَدِ صَبَاحًا','on Sunday mornings')];
+  const LEN = [O('سَاعَةً وَاحِدَةً','one hour'),O('سَاعَتَيْنِ','two hours'),O('سَاعَةً وَنِصْفًا','an hour and a half')];
+  const wn = R(WHEN), ln = R(LEN);
+  d.s(`الدَّرْسُ ${wn.ar}، وَيَسْتَمِرُّ ${ln.ar}.`, `The lesson is ${wn.en}, and it lasts ${ln.en}.`, [['يَسْتَمِرُّ','it lasts'],['مَرَّتَيْنِ','twice'],['صَبَاحًا','in the morning']].filter(v=>v[0]==='يَسْتَمِرُّ'||wn.ar.includes(v[0])));
+  d.fact(`When is the lesson?`, wn, WHEN, v=>`The lesson is ${v}.`);
+  d.fact(`How long does the lesson last?`, ln, LEN.concat([O('','three hours'),O('','half an hour')]), v=>`The lesson lasts ${v}.`);
+
+  const WHY = [O('لِأَنِّي أُرِيدُ أَنْ أَفْهَمَ القُرْآنَ','because '+he+' wants to understand the Qur’an',{e1:'because I want to understand the Qur’an'}),
+    O('لِأَنِّي أُرِيدُ أَنْ أَقْرَأَ كُتُبَ العُلَمَاءِ','because '+he+' wants to read the books of the scholars',{e1:'because I want to read the books of the scholars'}),
+    O('لِأَنِّي أُرِيدُ أَنْ أَعْرِفَ أَحْكَامَ دِينِي','because '+he+' wants to know the rulings of '+his+' religion',{e1:'because I want to know the rulings of my religion'}),
+    O('لِأَنَّ أَبِي نَصَحَنِي بِذَلِكَ','because '+his+' father advised '+(g('him','her')),{e1:'because my father advised me to'})];
+  const why = R(WHY);
+  d.s(`أَطْلُبُ العِلْمَ ${why.ar}.`, `I seek knowledge ${why.e1}.`, [['أَطْلُبُ','I seek'],['أَفْهَمَ','(to) understand'],['العُلَمَاءُ','the scholars'],['أَحْكَامٌ','rulings'],['نَصَحَنِي','he advised me']].filter(v=>v[0]==='أَطْلُبُ'||why.ar.includes(v[0].replace(/^ال/,'').slice(0,4))));
+  d.fact(`Why does ${N} seek knowledge?`, why, WHY.concat([O('','because '+his+' friends do')]), null, {why:1});
+
+  // teacher
+  const tm = Math.random()<.55;
+  let tn; do tn = R(NAMES[tm?'m':'f']); while(tn.en===N);
+  const FROM = [O('مِنْ مِصْرَ','Egypt'),O('مِنَ السُّودَانِ','Sudan'),O('مِنْ سُورِيَا','Syria'),O('مِنَ المَغْرِبِ','Morocco'),O('مِنَ اليَمَنِ','Yemen')];
+  const TA = tm ? [O('صَبُورٌ','patient'),O('لَطِيفٌ','kind'),O('حَازِمٌ','strict'),O('هَادِئٌ','calm')] : [O('صَبُورَةٌ','patient'),O('لَطِيفَةٌ','kind'),O('حَازِمَةٌ','strict'),O('هَادِئَةٌ','calm')];
+  const STARTS = [O('بِسُؤَالٍ عَنِ الدَّرْسِ المَاضِي','with a question about the last lesson'),O('بِقِصَّةٍ قَصِيرَةٍ','with a short story'),O('بِالدُّعَاءِ','with a duʿāʾ')];
+  const fr = R(FROM), ta = R(TA), stt = R(STARTS);
+  const T = tm?`الشَّيْخُ ${tn.ar}`:`الأُسْتَاذَةُ ${tn.ar}`, TE = tm?`Shaykh ${tn.en}`:`Ustādhah ${tn.en}`;
+  d.para();
+  d.s(tm ? `مُعَلِّمِي هُوَ ${T}، وَهُوَ ${fr.ar}. هُوَ ${ta.ar} جِدًّا، وَيَبْدَأُ كُلَّ دَرْسٍ ${stt.ar}.`
+         : `مُعَلِّمَتِي هِيَ ${T}، وَهِيَ ${fr.ar}. هِيَ ${ta.ar} جِدًّا، وَتَبْدَأُ كُلَّ دَرْسٍ ${stt.ar}.`,
+      `My teacher is ${TE}, and ${tm?'he':'she'} is from ${fr.en}. ${tm?'He':'She'} is very ${ta.en}, and ${tm?'he':'she'} starts every lesson ${stt.en}.`,
+      [[tm?'مُعَلِّمِي':'مُعَلِّمَتِي','my teacher'],['حَازِمٌ','strict'],['هَادِئٌ','calm'],['صَبُورٌ','patient'],['المَاضِي','last, previous'],['قِصَّةٌ','story'],['الدُّعَاءُ','supplication']].filter(v=>v[0].startsWith('مُعَلِّمِ')||(ta.ar+stt.ar).includes(v[0].replace(/^ال/,'').slice(0,3))));
+  d.fact(`Where is ${N}'s teacher from?`, fr, FROM, v=>`${N}'s teacher is from ${v}.`);
+  d.fact(`What is ${N}'s teacher like?`, ta, TA, v=>`${N}'s teacher is ${v}.`);
+  d.fact(`How does the teacher start every lesson?`, stt, STARTS.concat([O('','with a test')]), v=>`The teacher starts every lesson ${v}.`);
+  const NUM = [O('خَمْسَةُ طُلَّابٍ','five students'),O('عَشَرَةُ طُلَّابٍ','ten students'),O('عِشْرُونَ طَالِبًا','twenty students')], nu = R(NUM);
+  d.s(`فِي الفَصْلِ ${nu.ar}${L==='h'?`، وَكُلُّهُمْ ${nu.en==='five students'?'أَصْدِقَائِي':'مِنْ بُلْدَانٍ مُخْتَلِفَةٍ'}`:''}.`,
+      `There are ${nu.en} in the class${L==='h'?(nu.en==='five students'?', and they are all my friends':', and they are all from different countries'):''}.`, [['الفَصْلُ','the class'],['بُلْدَانٌ','countries'],['مُخْتَلِفَةٌ','different']].filter(v=>v[0]==='الفَصْلُ'||(L==='h'&&nu.en!=='five students')));
+  d.fact(`How many students are in the class?`, nu, NUM.concat([O('','fifty students')]), v=>`There are ${v} in the class.`);
+
+  // the book
+  const bk = R(BOOKS[sb.k]);
+  const PROG = [O('رُبُعَهُ','a quarter of it'),O('نِصْفَهُ','half of it'),O('أَكْثَرَ مِنْ نِصْفِهِ','more than half of it')], pg = R(PROG);
+  d.para();
+  d.s(`نَقْرَأُ الآنَ كِتَابَ «${bk.ar.replace(/ِ$/,'ِ')}»، وَقَدْ قَرَأْنَا ${pg.ar}.`, `We are now reading the book “${bk.en}”, and we have read ${pg.en}.`, [['نَقْرَأُ','we read'],['رُبُعٌ','a quarter'],['نِصْفٌ','half']].filter(v=>v[0]==='نَقْرَأُ'||pg.ar.includes(v[0].slice(0,3))));
+  d.fact(`Which book are they reading?`, bk, ALLB, v=>`They are reading ${v}.`, {noAr:1});
+  d.fact(`How much of the book have they read?`, pg, PROG.concat([O('','all of it')]), v=>`They have read ${v}.`);
+
+  const REV = [O('أُرَاجِعُ مَا كَتَبْتُ فِي دَفْتَرِي','reviews what '+he+' wrote in '+his+' notebook',{e1:'I review what I wrote in my notebook'}),
+    O('أَحْفَظُ الكَلِمَاتِ الجَدِيدَةَ بِالبِطَاقَاتِ','memorises the new words with flashcards',{e1:'I memorise the new words with flashcards'}),
+    O(`أُرَاجِعُ الدَّرْسَ مَعَ ${g('صَدِيقِي','صَدِيقَتِي')}`,'reviews the lesson with a friend',{e1:'I review the lesson with my friend'}),
+    O('أَسْتَمِعُ إِلَى تَسْجِيلِ الدَّرْسِ','listens to the recording of the lesson',{e1:'I listen to the recording of the lesson'})];
+  const HARD = [O('حِفْظُ المُتُونِ','memorising texts'),O('قَوَاعِدُ النَّحْوِ','the rules of grammar'),O('إِيجَادُ الوَقْتِ','finding the time'),O('فَهْمُ الكَلِمَاتِ القَدِيمَةِ','understanding old words')];
+  const rv = R(REV), hd = R(HARD);
+  d.s(`بَعْدَ الدَّرْسِ ${rv.ar}. وَأَصْعَبُ شَيْءٍ عِنْدِي ${hd.ar}${hd.en==='finding the time'?`، لِأَنِّي أَدْرُسُ فِي ${R(['المَدْرَسَةِ','الجَامِعَةِ'])} أَيْضًا`:''}.`,
+      `After the lesson ${rv.e1}. The hardest thing for me is ${hd.en}${hd.en==='finding the time'?', because I study at school or university too':''}.`,
+      [['أُرَاجِعُ','I review'],['دَفْتَرٌ','notebook'],['أَحْفَظُ','I memorise'],['البِطَاقَاتُ','flashcards'],['أَسْتَمِعُ إِلَى','I listen to'],['تَسْجِيلٌ','recording'],['أَصْعَبُ','hardest'],['المُتُونُ','texts (for memorising)'],['قَوَاعِدُ','rules'],['إِيجَادُ','finding'],['فَهْمٌ','understanding']].filter(v=>(rv.ar+' أَصْعَبُ '+hd.ar).includes(v[0].replace(/^ال/,'').slice(0,4))));
+  if(hd.en==='finding the time'){ const p=d.paras[d.paras.length-1], s=p[p.length-1]; s.en=s.en.replace('at school or university', s.ar.includes('الجَامِعَةِ')?'at university':'at school'); }
+  d.fact(`What does ${N} do after the lesson?`, rv, REV.concat([O('','goes straight to sleep')]), v=>`After the lesson ${N} ${v}.`, {noAr:1});
+  d.fact(`What is the hardest thing for ${N}?`, hd, HARD, null, {why:1});
+
+  if(L==='h' || Math.random()<.5){
+    const SAY = [O('العِلْمُ بِلَا عَمَلٍ كَالشَّجَرَةِ بِلَا ثَمَرٍ','knowledge without action is like a tree without fruit'),
+      O('قَلِيلٌ دَائِمٌ خَيْرٌ مِنْ كَثِيرٍ مُنْقَطِعٍ','a little that lasts is better than a lot that stops'),
+      O('اسْأَلْ عَمَّا لَا تَعْرِفُ، فَالسُّؤَالُ نِصْفُ العِلْمِ','ask about what you don’t know, for asking is half of knowledge')];
+    const sy = R(SAY);
+    d.s(`${tm?'يَقُولُ':'تَقُولُ'} ${T} دَائِمًا: «${sy.ar}».`, `${TE} always says: “${cap(sy.en)}.”`, [['دَائِمًا','always'],...({'knowledge without action is like a tree without fruit':[['عَمَلٌ','action'],['ثَمَرٌ','fruit']],'a little that lasts is better than a lot that stops':[['دَائِمٌ','lasting'],['مُنْقَطِعٌ','stopping, cut off']]}[sy.en]||[['اسْأَلْ','ask!'],['السُّؤَالُ','asking, the question']])]);
+    d.fact(`What does the teacher always say?`, sy, SAY.concat([O('','sleep early and wake early')]), null, {why:1, noAr:1});
+  }
+  const FUT = [O('أُسَافِرَ إِلَى المَدِينَةِ لِأَدْرُسَ هُنَاكَ','travel to Madinah to study there'),O('أُعَلِّمَ الأَطْفَالَ فِي المَسْجِدِ','teach children at the mosque'),
+    O('أُكْمِلَ حِفْظَ القُرْآنِ','finish memorising the Qur’an'),O('أَقْرَأَ تَفْسِيرَ القُرْآنِ بِالعَرَبِيَّةِ','read tafsīr of the Qur’an in Arabic')];
+  const fu = R(FUT);
+  d.para();
+  d.s(`فِي المُسْتَقْبَلِ أُرِيدُ أَنْ ${fu.ar}، إِنْ شَاءَ اللّٰهُ.`, `In the future I want to ${fu.en}, in shāʾ Allāh.`, [['المُسْتَقْبَلُ','the future'],['أُسَافِرَ','(to) travel'],['أُعَلِّمَ','(to) teach'],['أُكْمِلَ','(to) complete'],['تَفْسِيرٌ','tafsīr, explanation']].filter(v=>v[0]==='المُسْتَقْبَلُ'||fu.ar.includes(v[0].slice(0,4))));
+  d.fact(`What does ${N} want to do in the future?`, fu, FUT.concat([O('','open a bookshop')]), v=>`In the future ${N} wants to ${v}.`, {noAr:1});
+  d.nm = [`${N} pays for the lessons.`,`${N}'s brother goes to the same lessons.`,`${N} has an exam next month.`,`The teacher has written a book.`,`${N} is the youngest in the class.`];
+  return d;
+}
+
 // ---------------------------------------------------------------- questions
 function questions(d, L){
   const qs = [];
@@ -638,7 +737,7 @@ function questions(d, L){
 
 
 const ABOUT = {day:O('يَوْمِي','my day'), family:O('أُسْرَتِي وَبَيْتِي','my family and my home'), school:O('مَدْرَسَتِي','my school'), trip:O('رِحْلَتِي الأَخِيرَةِ','my last trip'),
-  market:O('يَوْمِي فِي السُّوقِ','my day at the market'), ramadan:O('رَمَضَانَ عِنْدَنَا','Ramadan at our house'), doctor:O('مَا حَدَثَ لِي الأُسْبُوعَ المَاضِي','what happened to me last week'), jumuah:O('يَوْمِ الجُمُعَةِ عِنْدِي','my Fridays')};
+  market:O('يَوْمِي فِي السُّوقِ','my day at the market'), ramadan:O('رَمَضَانَ عِنْدَنَا','Ramadan at our house'), doctor:O('مَا حَدَثَ لِي الأُسْبُوعَ المَاضِي','what happened to me last week'), jumuah:O('يَوْمِ الجُمُعَةِ عِنْدِي','my Fridays'), ilm:O('دُرُوسِي الشَّرْعِيَّةِ','my Islamic studies')};
 function wrapEmail(d, P, topic, g){
   const N = P.name.en, f = P.sex==='f';
   let to; do to = R(NAMES[P.sex]); while(to.en===N);
@@ -664,7 +763,7 @@ function wrapDiary(d, topic, P){
   d.vocab.unshift(['مُذَكِّرَاتِي','my diary'],['تُصْبِحُ عَلَى خَيْرٍ','good night']);
 }
 
-const FRAMES = {day:myDay, family:myFamily, trip:myTrip, school:mySchool, market:myMarket, ramadan:myRamadan, doctor:myDoctor, jumuah:myJumuah};
+const FRAMES = {day:myDay, family:myFamily, trip:myTrip, school:mySchool, market:myMarket, ramadan:myRamadan, doctor:myDoctor, jumuah:myJumuah, ilm:myIlm};
 function makeComprehension(o={}){
   const level = o.level==='h' ? 'h' : 'f';
   const topic = FRAMES[o.topic] ? o.topic : R(Object.keys(FRAMES));
