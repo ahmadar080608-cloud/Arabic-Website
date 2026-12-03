@@ -249,6 +249,7 @@ h2{font-family:Lora,Georgia,serif;font-size:24px;font-weight:700;margin:0}
 .af-k{display:flex;gap:6px}.af-k button{flex:1;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px;font:600 13px Inter,sans-serif;cursor:pointer}.af-k button.on{background:var(--accent,#b9822b);border-color:transparent;color:#fff}
 .af-f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
 .af-f input,.af-f select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.af-f.miss span{color:#e5484d;font-weight:600}.af-f.miss input{border-color:#e5484d;box-shadow:0 0 0 2px rgba(229,72,77,.25)}.af-err{color:#e5484d;font-size:13px;font-weight:600;margin:8px 0 0}
 .af-f input.ar{font-family:var(--arfont);font-size:22px;padding:2px 10px}
 .af-sub{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
 .af-note{font-size:12px;color:var(--muted);margin:2px 0}
@@ -1398,20 +1399,27 @@ function addForm(r,el){
       <div class="af-btns"><button class="af-c">Cancel</button><button class="af-s">Save card</button></div></div>`;
     pop.querySelector('.wp-x').onclick=closePop;
     pop.querySelector('.af-c').onclick=e=>{ e.stopPropagation(); closePop(); };
-    pop.querySelectorAll('[data-f]').forEach(i=>i.oninput=i.onchange=()=>{ g[i.dataset.f]=i.value; });
+    pop.querySelectorAll('[data-f]').forEach(i=>i.oninput=i.onchange=()=>{ g[i.dataset.f]=i.value; if(i.value.trim()) i.closest('.af-f').classList.remove('miss'); });
     pop.querySelectorAll('[data-k]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); g.kind=b.dataset.k; draw(); });
     pop.querySelector('.af-s').onclick=e=>{ e.stopPropagation(); saveAdd(g); };
   };
   draw();
 }
+function needFill(keys,msg){
+  pop.querySelectorAll('.af-f.miss').forEach(l=>l.classList.remove('miss'));
+  keys.forEach(k=>{ const i=pop.querySelector(`[data-f="${k}"]`); if(i) i.closest('.af-f').classList.add('miss'); });
+  const first=pop.querySelector(`[data-f="${keys[0]}"]`); if(first){ first.scrollIntoView({block:'center',behavior:'smooth'}); first.focus(); }
+  let m=pop.querySelector('.af-err'); if(!m){ m=document.createElement('p'); m.className='af-err'; pop.querySelector('.af-btns').before(m); }
+  m.textContent=msg; toast(msg);
+}
 function saveAdd(g){
   const t=s=>(s||'').trim(), now=Date.now(), base={ctx:g.ctx, at:g.at, mine:1, lesson:'Added from reading', ln:100, tr:''};
   const cards=[];
   if(g.kind==='w'){
-    if(!t(g.ar)||!t(g.en)) return toast('Fill in the Arabic and the meaning');
+    if(!t(g.ar)||!t(g.en)) return needFill(['ar','en'].filter(k=>!t(g[k])),'Fill in the Arabic and the meaning');
     cards.push({...base, en:t(g.en), ar:t(g.ar), pl:t(g.pl), g:g.gen, cat:'My Words'});
   } else {
-    if(!t(g.past)||!t(g.en)) return toast('Fill in the meaning and the past tense');
+    if(!t(g.past)||!t(g.en)) return needFill(['en','past'].filter(k=>!t(g[k])),'Type the meaning (e.g. “to go”) and the past tense first');
     const f=[t(g.past),t(g.pres),t(g.cmd),t(g.msd)]; while(!f[f.length-1]) f.pop();
     cards.push({...base, en:t(g.en), ar:f.map(x=>x||'—').join(' / '), pl:'', g:'', cat:'Verbs'});
     if(t(g.fa)) cards.push({...base, en:t(g.faEn)&&t(g.faEn)!=='Someone who'?t(g.faEn):'Someone who '+t(g.en).replace(/^to\s+/,''), ar:t(g.fa), pl:'', g:'m', cat:'Ism Fāʿil (Doers)'});
