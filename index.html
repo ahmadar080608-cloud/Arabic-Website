@@ -249,7 +249,7 @@ h2{font-family:Lora,Georgia,serif;font-size:24px;font-weight:700;margin:0}
 .af-k{display:flex;gap:6px}.af-k button{flex:1;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px;font:600 13px Inter,sans-serif;cursor:pointer}.af-k button.on{background:var(--accent,#b9822b);border-color:transparent;color:#fff}
 .af-f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
 .af-f input,.af-f select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
-.af-f.miss span{color:#e5484d;font-weight:600}.af-f.miss input{border-color:#e5484d;box-shadow:0 0 0 2px rgba(229,72,77,.25)}.af-err{color:#e5484d;font-size:13px;font-weight:600;margin:8px 0 0}
+.af-rule{font-style:normal;font-size:11px;color:#c98a1b;font-weight:600}.af-f.miss span{color:#e5484d;font-weight:600}.af-f.miss input{border-color:#e5484d;box-shadow:0 0 0 2px rgba(229,72,77,.25)}.af-err{color:#e5484d;font-size:13px;font-weight:600;margin:8px 0 0}
 .af-f input.ar{font-family:var(--arfont);font-size:22px;padding:2px 10px}
 .af-sub{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
 .af-note{font-size:12px;color:var(--muted);margin:2px 0}
@@ -1328,8 +1328,8 @@ function ctxHtml(c){ return (c.ctx||'').split(' ').map((w,k)=>k===c.at?`<mark>${
 function familyOf(base){
   if(!base) return [];
   const re=new RegExp('\\bof\\s+'+base.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\u064B-\\u0652\\u0621-\\u064A])'), out=[];
-  for(const e of DICT.E) if(e.a===base||re.test(e.n||'')) out.push(e);
-  if(curGloss) for(const k in curGloss){ const g=curGloss[k]; if(k===base||re.test(g[2]||'')) out.push({a:k,e:g[0],r:g[1]||'',n:g[2]||''}); }
+  for(const e of allEntries()) if(e.a===base||re.test(e.n||'')) out.push(e);
+  if(curGloss&&curGloss!==window.QURAN_GLOSS&&!Object.values(S.books||{}).some(b=>b.gloss===curGloss)) for(const k in curGloss){ const g=curGloss[k]; if(k===base||re.test(g[2]||'')) out.push({a:k,e:g[0],r:g[1]||'',n:g[2]||''}); }
   return out;
 }
 const toHe=a=>a.replace(/^[أتني]/,'ي');               // أُرِيدُ / تُرِيدُ / نُرِيدُ → يُرِيدُ
@@ -1347,22 +1347,81 @@ function dictNoun(a,n){                                // البَيْتُ → �
   w=w.replace(/^(.)([\u064E\u064F\u0650]?)\u0651/,'$1$2');
   return w.replace(/[\u064E\u064F\u0650]$/,'\u064C');   // the case ending becomes -un
 }
+// ---- every glossary on the site, not just the dictionary and the open book ----
+let ALLK='', ALLE=[];
+function allEntries(){
+  const bks=S.books||{}, key=Object.keys(bks).map(k=>k+(bks[k].gloss?Object.keys(bks[k].gloss).length:0)).join()+(window.QURAN_GLOSS?'q':'');
+  if(key===ALLK) return ALLE;
+  const out=[...DICT.E], seen=new Set(out.map(e=>e.a));
+  const add=G=>{ if(G) for(const k in G){ if(seen.has(k)) continue; seen.add(k); const g=G[k]; out.push({a:k,e:g[0],r:g[1]&&g[1]!=='—'?g[1]:'',n:g[2]||''}); } };
+  add(window.QURAN_GLOSS); for(const id in bks) add(bks[id].gloss);
+  ALLK=key; return ALLE=out;
+}
+const FORMTAG=n=>((n||'').match(/form (I|II|III|IV|V|VI|VII|VIII|IX|X)\b/)||[])[1]||'I';
+const plainLabel=(n,re)=>re.test(n||'')&&!/\+|plural|dual|fem|passive|subjunctive|jussive/.test(n||'');
+function rootAll(r){ return r?allEntries().filter(e=>e.r===r):[]; }
+const indefNoun=a=>{ a=(a||'').replace(/[،.:!؟?«»]/g,''); if(/^ال/.test(a)) return dictNoun(a,''); return a.replace(/ًا$|اً$/,'ٌ').replace(/[ًٍَُِ]$/,'ٌ'); };
+function heMeaning(e){                                    // “returns” → “to return”
+  const w=((e&&e.e)||'').split(/[,;/]/)[0].trim().replace(/^(he|it) /,''); if(!w||/^(is|was|has|does)\b/.test(w)) return '';
+  const m=w.match(/^(\w+)(.*)$/); if(!m) return ''; let v=m[1];
+  if(/ies$/.test(v)) v=v.slice(0,-3)+'y'; else if(/(ss|sh|ch|x|o|z)es$/.test(v)) v=v.slice(0,-2); else if(/[^s]s$/.test(v)) v=v.slice(0,-1); else return '';
+  return 'to '+v+m[2];
+}
+// work out the present, command, maṣdar and doer from the past tense by the standard patterns
+function conjugate(past,r){
+  const H='[ً-ْ]*', sk=unmark(past), out={};
+  let R=(r||'').split(' ').filter(Boolean); if(!R.length&&sk.length===3) R=[...sk];
+  if(R.length!==3||R.some(x=>/[ءأإؤئآ]/.test(x))) return out;
+  const [a,b,c]=R, weak=x=>/[وي]/.test(x), F=(re)=>new RegExp('^'+re+'$').test(sk);
+  const sound=!weak(a)&&!weak(b)&&!weak(c)&&b!==c;
+  const set=(p,m,ms,f)=>{ if(p) out.pres=p; if(m) out.cmd=m; if(ms) out.msd=ms; if(f) out.fa=f; };
+  if(sound&&(sk.length>3||/\u0651/.test(past.slice(1)))){
+    if(F(a+b+c)&&/ّ/.test(past)) set(`يُ${a}َ${b}ِّ${c}ُ`,`${a}َ${b}ِّ${c}ْ`,`تَ${a}ْ${b}ِي${c}ٌ`,`مُ${a}َ${b}ِّ${c}ٌ`);
+    else if(F(a+'ا'+b+c)) set(`يُ${a}َا${b}ِ${c}ُ`,`${a}َا${b}ِ${c}ْ`,`مُ${a}َا${b}َ${c}َةٌ`,`مُ${a}َا${b}ِ${c}ٌ`);
+    else if(F('[أا]'+a+b+c)) set(`يُ${a}ْ${b}ِ${c}ُ`,`أَ${a}ْ${b}ِ${c}ْ`,`إِ${a}ْ${b}َا${c}ٌ`,`مُ${a}ْ${b}ِ${c}ٌ`);
+    else if(F('ت'+a+b+c)) set(`يَتَ${a}َ${b}َّ${c}ُ`,`تَ${a}َ${b}َّ${c}ْ`,`تَ${a}َ${b}ُّ${c}ٌ`,`مُتَ${a}َ${b}ِّ${c}ٌ`);
+    else if(F('ت'+a+'ا'+b+c)) set(`يَتَ${a}َا${b}َ${c}ُ`,`تَ${a}َا${b}َ${c}ْ`,`تَ${a}َا${b}ُ${c}ٌ`,`مُتَ${a}َا${b}ِ${c}ٌ`);
+    else if(F('ان'+a+b+c)) set(`يَنْ${a}َ${b}ِ${c}ُ`,`انْ${a}َ${b}ِ${c}ْ`,`انْ${a}ِ${b}َا${c}ٌ`,`مُنْ${a}َ${b}ِ${c}ٌ`);
+    else if(F('است'+a+b+c)) set(`يَسْتَ${a}ْ${b}ِ${c}ُ`,`اسْتَ${a}ْ${b}ِ${c}ْ`,`اسْتِ${a}ْ${b}َا${c}ٌ`,`مُسْتَ${a}ْ${b}ِ${c}ٌ`);
+    else { const m=sk.match(new RegExp('^ا'+a+'([تطد])'+b+c+'$')); if(m){ const T=m[1]; set(`يَ${a}ْ${T}َ${b}ِ${c}ُ`,`ا${a}ْ${T}َ${b}ِ${c}ْ`,`ا${a}ْ${T}ِ${b}َا${c}ٌ`,`مُ${a}ْ${T}َ${b}ِ${c}ٌ`); } }
+    return out;
+  }
+  if(sk.length!==3) return out;
+  const v2=(past.match(new RegExp(b+'([َُِ])'))||[])[1];
+  if(sound&&F(a+b+c)){                                    // form I: the present vowel comes from a known form, or from faʿila / faʿula
+    const pv=presVowel(r,a,b,c)||(v2==='ِ'?'َ':v2==='ُ'?'ُ':'');
+    if(pv) set(`يَ${a}ْ${b}${pv}${c}ُ`,v2==='\u064F'?'':(pv==='ُ'?'اُ':'اِ')+`${a}ْ${b}${pv}${c}ْ`,'',v2==='ُ'?'':`${a}َا${b}ِ${c}ٌ`);
+    else out.fa=v2==='ُ'?'':`${a}َا${b}ِ${c}ٌ`;
+  } else if(!weak(a)&&b==='و'&&!weak(c)&&F(a+'ا'+c)) set(`يَ${a}ُو${c}ُ`,`${a}ُ${c}ْ`,'',`${a}َائِ${c}ٌ`);
+  else if(!weak(a)&&b==='ي'&&!weak(c)&&F(a+'ا'+c)) set(`يَ${a}ِي${c}ُ`,`${a}ِ${c}ْ`,'',`${a}َائِ${c}ٌ`);
+  else if(!weak(a)&&!weak(b)&&weak(c)){
+    if(/يَ?$/.test(sk)&&/ِي/.test(past)) set(`يَ${a}ْ${b}َى`,`اِ${a}ْ${b}َ`,'','');
+    else if(c==='و'&&F(a+b+'ا')) set(`يَ${a}ْ${b}ُو`,`اُ${a}ْ${b}ُ`,'',`${a}َا${b}ٍ`);
+    else if(c==='ي'&&F(a+b+'ى')) set(`يَ${a}ْ${b}ِي`,`اِ${a}ْ${b}ِ`,'',`${a}َا${b}ٍ`);
+  } else if(a==='و'&&!weak(b)&&!weak(c)&&b!==c&&F(a+b+c)&&v2==='َ'){
+    const pv=presVowel(r,'',b,c); if(pv==='ِ') set(`يَ${b}ِ${c}ُ`,`${b}ِ${c}ْ`,'',`وَا${b}ِ${c}ٌ`);
+  }
+  return out;
+}
+function presVowel(r,a,b,c){                             // the vowel on the 2nd root letter in any present form of this root we know
+  for(const e of rootAll(r)) if(/present|يَفْعَ/.test(e.n)&&FORMTAG(e.n)==='I'){
+    const m=e.a.match(new RegExp('^(?:[وفسل]َ?)*[يتأن]َ'+(a?a+'ْ':'')+b+'([َُِ])'+c)); if(m) return m[1]; }
+  return '';
+}
 function rootVerbs(r){                                   // verb entries sharing a root (dictionary + this book's list)
   if(!r) return [];
-  const out=DICT.E.filter(e=>e.r===r&&/tense|command/.test(e.n||'')&&!/\+/.test(e.n||''));
-  if(curGloss) for(const k in curGloss){ const g=curGloss[k]; if(g[1]===r&&/tense|command/.test(g[2]||'')) out.push({a:k,e:g[0],r,n:g[2]||''}); }
-  return out;
+  return rootAll(r).filter(e=>/tense|command|past verb|present verb|imperative/.test(e.n||'')&&!/\+/.test(e.n||''));
 }
 const only=list=>{ const s=[...new Set(list.map(x=>x.replace(/[،.:!؟?«»]/g,'')))]; return s.length===1?s[0]:''; };
 function guessAdd(r,el){
   const ents=(r&&r.entries)||[], e=ents[0]||{a:el.textContent,e:'',n:''}, n=e.n||'';
   const base=((n.match(new RegExp('\\bof\\s+('+AR_W+')'))||[])[1])||'';
   const bare=!n&&/^(he|it) \w/.test(e.e||'')&&/َ$/.test(e.a);       // “he entered” with no note
-  const isVerb=bare||/tense|command|subjunctive|jussive|passive|\bverb\b/i.test(n)&&!/maṣdar|verbal noun|doer|fāʿil/i.test(n);
+  const isVerb=bare||/tense|command|imperative|subjunctive|jussive|passive|\bverb\b/i.test(n)&&!/maṣdar|verbal noun|doer|fāʿil|participle/i.test(n);
   const g={...sentenceOf(el), kind:isVerb?'v':'w', en:'', ar:'', pl:'', gen:'', past:'', pres:'', cmd:'', msd:'', fa:'', faEn:'Someone who '};
   if(isVerb){
-    const isHePast=x=>(/past tense/.test(x.n||'')&&!/\+/.test(x.n||'')&&(/“he”/.test(x.n)||/^he\b/.test(x.e||'')))||(!x.n&&/^(he|it) /.test(x.e||'')&&/َ$/.test(x.a));
-    const isHePres=x=>/present tense/.test(x.n||'')&&!/\+/.test(x.n||'')&&(/“he”/.test(x.n)||/^he\b/.test(x.e||''));
+    const isHePast=x=>plainLabel(x.n,/^past verb\b/)||(/past tense/.test(x.n||'')&&!/\+/.test(x.n||'')&&(/“he”/.test(x.n)||/^he\b/.test(x.e||'')))||(!x.n&&/^(he|it) /.test(x.e||'')&&/َ$/.test(x.a));
+    const isHePres=x=>plainLabel(x.n,/^present verb\b/)||/present tense/.test(x.n||'')&&!/\+/.test(x.n||'')&&(/“he”/.test(x.n)||/^he\b/.test(x.e||''));
     const ofBase=familyOf(base), byRoot=rootVerbs(e.r);
     g.past=base||(isHePast(e)?e.a.replace(/[،.:!؟?«»]/g,''):'')||only(byRoot.filter(isHePast).map(x=>x.a));
     const fam=[...ofBase, ...(base?[]:familyOf(g.past)), ...ents];
@@ -1374,6 +1433,17 @@ function guessAdd(r,el){
     const ms=fam.find(x=>/maṣdar|verbal noun/i.test(x.n)&&x.a!==g.past); if(ms) g.msd=ms.a;
     const fa=fam.find(x=>/fāʿil|doer/i.test(x.n)); if(fa) g.fa=fa.a;
     g.en=toInfinitive(pool.filter(x=>/present tense/.test(x.n||'')));
+    // then every glossary on the site, by root and verb form
+    const pe=g.past&&allEntries().find(x=>x.a===g.past), r=e.r||(pe&&pe.r)||'', ft=FORMTAG(pe?pe.n:n), sib=rootAll(r).filter(x=>FORMTAG(x.n)===ft);
+    const pick=re=>{ const x=sib.find(y=>plainLabel(y.n,re)); return x?x.a.replace(/[،.:!؟?«»]/g,''):''; };
+    g._d={};
+    if(!g.pres) g.pres=pick(/^present verb\b/);
+    if(!g.cmd) g.cmd=pick(/^imperative\b/);
+    if(!g.msd){ const m=pick(/^verbal noun\b/); if(m) g.msd=indefNoun(m); }
+    if(!g.fa){ const f=pick(/^active participle\b/); if(f) g.fa=indefNoun(f); }
+    if(g.past){ const c=conjugate(g.past,r); for(const k of ['pres','cmd','msd','fa']) if(!g[k]&&c[k]){ g[k]=c[k]; g._d[k]=1; } }
+    if(!g.en){ const pr=sib.find(y=>plainLabel(y.n,/^present verb\b/)); g.en=pr?heMeaning(pr):''; }
+    if(!g.en){ const pp=sib.find(y=>plainLabel(y.n,/^past verb\b/))||pe; const w=((pp&&pp.e)||'').split(/[,;/]/)[0].trim(); if(w) g.enHint='seen as “'+w+'”'; }
   } else {
     if(/plural of/.test(n)&&base){ g.ar=base; g.pl=e.a; } else g.ar=e.a;
     g.ar=dictNoun(g.ar.replace(/[،.:!؟?«»]/g,''),n);
@@ -1385,14 +1455,14 @@ function guessAdd(r,el){
 }
 function addForm(r,el){
   const g=guessAdd(r,el);
-  const fld=(k,label,ar,ph)=>`<label class="af-f"><span>${label}</span><input data-f="${k}" ${ar?'class="ar" dir="rtl"':''} value="${esc(g[k])}" placeholder="${esc(ph||'')}"></label>`;
+  const fld=(k,label,ar,ph)=>`<label class="af-f"><span>${label}${g._d&&g._d[k]?' <em class="af-rule">worked out by rule — check</em>':''}</span><input data-f="${k}" ${ar?'class="ar" dir="rtl"':''} value="${esc(g[k])}" placeholder="${esc(ph||'')}"></label>`;
   const draw=()=>{
     pop.innerHTML=`<button class="wp-x" aria-label="Close">×</button><div class="af">
       <div class="wp-rl">Add to my flashcards</div>
       <div class="af-k"><button data-k="w" class="${g.kind==='w'?'on':''}">Word</button><button data-k="v" class="${g.kind==='v'?'on':''}">Verb</button></div>
       ${g.kind==='w'?`${fld('ar','Arabic (dictionary form)',1)}${fld('en','Meaning',0,'e.g. house')}${fld('pl','Plural',1,'leave empty if none')}
         <label class="af-f"><span>Gender</span><select data-f="gen"><option value="">—</option><option value="m" ${g.gen==='m'?'selected':''}>Masculine</option><option value="f" ${g.gen==='f'?'selected':''}>Feminine</option></select></label>`
-      :`${fld('en','Meaning',0,'to …')}${fld('past','He did (past)',1)}${fld('pres','He does (present)',1)}${fld('cmd','Do! (command)',1)}${fld('msd','Maṣdar',1)}
+      :`${fld('en','Meaning',0,g.enHint?'to …  ('+g.enHint+')':'to …')}${fld('past','He did (past)',1)}${fld('pres','He does (present)',1)}${fld('cmd','Do! (command)',1)}${fld('msd','Maṣdar',1)}
         <div class="af-sub">Ism fāʿil — saved as its own card in <b>Ism Fāʿil (Doers)</b></div>${fld('fa','The doer',1,'leave empty to skip')}${fld('faEn','Meaning',0)}`}
       <p class="af-note">Filled in from the dictionary where it could. Check the vowels, and leave a box empty if you’re not sure.</p>
       <div class="af-ctx"><span class="ctx-l">Where you read it</span><div class="ar" dir="rtl">${ctxHtml(g)}</div></div>
