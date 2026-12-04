@@ -249,7 +249,7 @@ h2{font-family:Lora,Georgia,serif;font-size:24px;font-weight:700;margin:0}
 .af-k{display:flex;gap:6px}.af-k button{flex:1;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px;font:600 13px Inter,sans-serif;cursor:pointer}.af-k button.on{background:var(--accent,#b9822b);border-color:transparent;color:#fff}
 .af-f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
 .af-f input,.af-f select{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
-.af-rule{font-style:normal;font-size:11px;color:#c98a1b;font-weight:600}.af-f.miss span{color:#e5484d;font-weight:600}.af-f.miss input{border-color:#e5484d;box-shadow:0 0 0 2px rgba(229,72,77,.25)}.af-err{color:#e5484d;font-size:13px;font-weight:600;margin:8px 0 0}
+.af-wk{font-style:normal;font-size:11px;color:#2f9e6e;font-weight:600}.af-rule{font-style:normal;font-size:11px;color:#c98a1b;font-weight:600}.af-f.miss span{color:#e5484d;font-weight:600}.af-f.miss input{border-color:#e5484d;box-shadow:0 0 0 2px rgba(229,72,77,.25)}.af-err{color:#e5484d;font-size:13px;font-weight:600;margin:8px 0 0}
 .af-f input.ar{font-family:var(--arfont);font-size:22px;padding:2px 10px}
 .af-sub{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
 .af-note{font-size:12px;color:var(--muted);margin:2px 0}
@@ -1368,7 +1368,7 @@ function heMeaning(e){                                    // “returns” → �
   return 'to '+v+m[2];
 }
 // work out the present, command, maṣdar and doer from the past tense by the standard patterns
-function conjugate(past,r){
+function conjugate(past,r,pvF){
   const H='[ً-ْ]*', sk=unmark(past), out={};
   let R=(r||'').split(' ').filter(Boolean); if(!R.length&&sk.length===3) R=[...sk];
   R=R.map((x,i)=>i&&/[ءأإؤئ]/.test(x)?'أ':x);
@@ -1392,10 +1392,11 @@ function conjugate(past,r){
   if(sk.length!==3) return out;
   const v2=(past.match(new RegExp(b+'([َُِ])'))||[])[1];
   if(sound&&F(a+b+c)){                                    // form I: the present vowel comes from a known form, or from faʿila / faʿula
-    const pv=presVowel(r,a,b,c)||(v2==='ِ'?'َ':v2==='ُ'?'ُ':(v2==='َ'&&/[حخعغهأ]/.test(b+c))?'َ':'');
+    const pv=pvF||presVowel(r,a,b,c)||(v2==='ِ'?'َ':v2==='ُ'?'ُ':(v2==='َ'&&/[حخعغهأ]/.test(b+c))?'َ':'');
     if(pv) set(`يَ${a}ْ${b}${pv}${c}ُ`,v2==='\u064F'?'':(pv==='ُ'?'اُ':'اِ')+`${a}ْ${b}${pv}${c}ْ`,'',v2==='ُ'?'':`${a}َا${b}ِ${c}ٌ`);
     else out.fa=v2==='ُ'?'':`${a}َا${b}ِ${c}ٌ`;
-  } else if(!weak(a)&&b==='و'&&!weak(c)&&F(a+'ا'+c)) set(`يَ${a}ُو${c}ُ`,`${a}ُ${c}ْ`,'',`${a}َائِ${c}ٌ`);
+  } else if(!weak(a)&&/[وي]/.test(b)&&!weak(c)&&F(a+'ا'+c)&&pvF==='\u064E') set(`يَ${a}َا${c}ُ`,`${a}َ${c}ْ`,'',`${a}َائِ${c}ٌ`);
+  else if(!weak(a)&&b==='و'&&!weak(c)&&F(a+'ا'+c)) set(`يَ${a}ُو${c}ُ`,`${a}ُ${c}ْ`,'',`${a}َائِ${c}ٌ`);
   else if(!weak(a)&&b==='ي'&&!weak(c)&&F(a+'ا'+c)) set(`يَ${a}ِي${c}ُ`,`${a}ِ${c}ْ`,'',`${a}َائِ${c}ٌ`);
   else if(!weak(a)&&!weak(b)&&weak(c)){
     if(/يَ?$/.test(sk)&&/ِي/.test(past)) set(`يَ${a}ْ${b}َى`,`اِ${a}ْ${b}َ`,'','');
@@ -1421,6 +1422,75 @@ function rootVerbs(r){                                   // verb entries sharing
   return rootAll(r).filter(e=>/tense|command|past verb|present verb|imperative/.test(e.n||'')&&!/\+/.test(e.n||''));
 }
 const only=list=>{ const s=[...new Set(list.map(x=>x.replace(/[،.:!؟?«»]/g,'')))]; return s.length===1?s[0]:''; };
+// ---- Wiktionary: looked up for every word, fills whatever is still empty ----
+const WK={};
+async function wikiAr(title){
+  if(!title) return '';
+  if(title in WK) return WK[title];
+  let w='';
+  try{ const r=await fetch('https://en.wiktionary.org/w/api.php?action=parse&prop=wikitext&format=json&formatversion=2&redirects=1&origin=*&page='+encodeURIComponent(title));
+       const j=await r.json(); w=(j.parse&&j.parse.wikitext)||''; }catch(e){ w=''; }
+  const i=w.indexOf('==Arabic=='); if(i<0) return WK[title]='';
+  const rest=w.slice(i+10), k=rest.search(/\n==[^=]/);
+  return WK[title]=k<0?rest:rest.slice(0,k);
+}
+function wkSenses(txt){
+  const out=[];
+  for(const l of txt.split('\n')){
+    if(!/^#\s/.test(l)) continue;
+    let t=l.replace(/^#\s*/,'').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1');
+    t=t.replace(/\{\{(?:l|m|gloss|gl)\|(?:en\|)?([^{}|]*)[^{}]*\}\}/g,'$1');
+    let p; do{ p=t; t=t.replace(/\{\{[^{}]*\}\}/g,''); }while(t!==p);
+    t=t.replace(/'{2,3}/g,'').replace(/\s+/g,' ').replace(/^[\s,;:.]+|[\s,;:]+$/g,'').trim();
+    if(t&&!/^(alternative|obsolete|misspelling|plural|feminine|form|verbal noun|active participle|passive participle) /i.test(t)) out.push(t);
+    if(out.length) break;
+  }
+  return (out[0]||'').length>70?out[0].split(/[;,] /).slice(0,2).join(', '):(out[0]||'');
+}
+function wkEntries(sec){                                   // each headword template with the meanings that follow it
+  const re=/\{\{ar-(verb|noun|adj|adv|prep|pron|particle|proper noun|nisba|coll-noun|sing-noun)\|([^\n]*)\}\}/g, hits=[]; let m;
+  while((m=re.exec(sec))) hits.push({pos:m[1],args:m[2],at:m.index,end:re.lastIndex});
+  return hits.map((h,i)=>({...h,senses:wkSenses(sec.slice(h.end,i+1<hits.length?hits[i+1].at:sec.length).split(/\n=/)[0])}));
+}
+const WV={a:'\u064E',i:'\u0650',u:'\u064F'};
+function wkTitle(R,form){                                  // the unvowelled “he did” that Wiktionary files a verb under
+  if(!R||R.length!==3) return '';
+  const [a,b,c]=R.map(x=>/[ءأإؤئ]/.test(x)?'أ':x);
+  switch(form){
+    case 'II': return a+b+c;            case 'III': return a+'ا'+b+c;
+    case 'IV': return 'أ'+a+b+c;        case 'V': return 'ت'+a+b+c;
+    case 'VI': return 'ت'+a+'ا'+b+c;    case 'VII': return 'ان'+a+b+c;
+    case 'VIII': return 'ا'+a+'ت'+b+c;  case 'X': return 'است'+a+b+c;
+    default: return /[وي]/.test(b)?a+'ا'+c:/[وي]/.test(c)?a+b+(c==='و'?'ا':'ى'):a+b+c;
+  }
+}
+async function wikiFill(g,e,n){
+  const got=new Set(), t=s=>(s||'').trim(), mark=k=>{ got.add(k); (g._w=g._w||{})[k]=1; if(g._d) delete g._d[k]; };
+  const stale=k=>!t(g[k])||(g._d&&g._d[k]);
+  if(g.kind==='v'){
+    let R=((e&&e.r)||'').split(' ').filter(Boolean), form=FORMTAG(n);
+    if(t(g.past)&&/\u0651/.test(g.past.slice(1))&&unmark(g.past).length===3) form='II';
+    const sec=await wikiAr(t(g.past)?unmark(g.past):wkTitle(R,form)); if(!sec) return got;
+    const rb=(sec.match(/\{\{ar-rootbox\|([^}|]+)/)||[])[1]; if(!R.length&&rb) R=rb.trim().split(/\s+/);
+    const vs=wkEntries(sec).filter(x=>x.pos==='verb').map(x=>{ const a=x.args;
+      return {...x, form:(a.match(/^(XI{0,3}|IX|IV|VI{0,3}|I{1,3})\b/)||a.match(/form=([IVX]+)/)||[])[1]||'I', v:a.match(/\/([aiu])~([aiu])/)||[], vn:((a.match(/vn:([^.|}]+)/)||[])[1]||'').split(',')[0]}; });
+    const v=vs.find(x=>x.form===form)||vs[0]; if(!v) return got;
+    if(!t(g.en)&&v.senses){ g.en=v.senses; mark('en'); }
+    if(!t(g.past)||(g._d&&g._d.past)){                    // vowelled past from the root and the dictionary's vowel
+      const [a,b,c]=R, H=x=>/[ءأإؤئ]/.test(x)?'أ':x;
+      if(R.length===3&&v.form==='I'&&v.v[1]&&!/[وي]/.test(b+c)){ g.past=`${a}\u064E${H(b)}${WV[v.v[1]]}${H(c)}\u064E`; mark('past'); }
+    }
+    if(t(g.past)){ const c=conjugate(g.past,R.join(' '),v.form==='I'&&v.v[2]?WV[v.v[2]]:''); for(const k of ['pres','cmd','fa']) if(c[k]&&stale(k)){ g[k]=c[k]; mark(k); } }
+    if(v.vn&&stale('msd')){ g.msd=/[\u064B-\u0652]$/.test(v.vn)?v.vn:v.vn.replace(/ة$/,'ةٌ').replace(/([^ةٌ])$/,'$1ٌ'); mark('msd'); }
+  } else {
+    const sec=await wikiAr(unmark(t(g.ar)).replace(/^ال/,'')); if(!sec) return got;
+    const x=wkEntries(sec).find(y=>y.pos!=='verb'); if(!x) return got;
+    if(!t(g.en)&&x.senses){ g.en=x.senses; mark('en'); }
+    const pl=(x.args.match(/(?:^|\|)pl=([^|}]+)/)||[])[1]; if(pl&&!t(g.pl)&&!/^(sp|p|cp)$/.test(pl)){ g.pl=pl.split(',')[0].replace(/<.*$/,''); mark('pl'); }
+    const gn=(x.args.match(/(?:^|\|)([mf])(?:\||$)/)||[])[1]; if(gn&&!g.gen){ g.gen=gn; got.add('gen'); }
+  }
+  return got;
+}
 function guessAdd(r,el){
   const ents=(r&&r.entries)||[], e=ents[0]||{a:el.textContent,e:'',n:''}, n=e.n||'';
   const base=((n.match(new RegExp('\\bof\\s+('+AR_W+')'))||[])[1])||'';
@@ -1468,7 +1538,7 @@ function guessAdd(r,el){
 }
 function addForm(r,el){
   const g=guessAdd(r,el);
-  const fld=(k,label,ar,ph)=>`<label class="af-f"><span>${label}${g._d&&g._d[k]?' <em class="af-rule">worked out by rule — check</em>':''}</span><input data-f="${k}" ${ar?'class="ar" dir="rtl"':''} value="${esc(g[k])}" placeholder="${esc(ph||'')}"></label>`;
+  const fld=(k,label,ar,ph)=>`<label class="af-f"><span>${label}${g._w&&g._w[k]?' <em class="af-wk">from Wiktionary</em>':g._d&&g._d[k]?' <em class="af-rule">worked out by rule — check</em>':''}</span><input data-f="${k}" ${ar?'class="ar" dir="rtl"':''} value="${esc(g[k])}" placeholder="${esc(ph||'')}"></label>`;
   const draw=()=>{
     pop.innerHTML=`<button class="wp-x" aria-label="Close">×</button><div class="af">
       <div class="wp-rl">Add to my flashcards</div>
@@ -1477,16 +1547,25 @@ function addForm(r,el){
         <label class="af-f"><span>Gender</span><select data-f="gen"><option value="">—</option><option value="m" ${g.gen==='m'?'selected':''}>Masculine</option><option value="f" ${g.gen==='f'?'selected':''}>Feminine</option></select></label>`
       :`${fld('en','Meaning',0,g.enHint?'to …  ('+g.enHint+')':'to …')}${fld('past','He did (past)',1,'e.g. فَعَلَ')}${fld('pres','He does (present)',1)}${fld('cmd','Do! (command)',1)}${fld('msd','Maṣdar',1)}
         <div class="af-sub">Ism fāʿil — saved as its own card in <b>Ism Fāʿil (Doers)</b></div>${fld('fa','The doer',1,'leave empty to skip')}${fld('faEn','Meaning',0)}`}
-      <p class="af-note">Filled in from the dictionary where it could. Check the vowels, and leave a box empty if you’re not sure.</p>
+      <p class="af-note">${g._wk==='busy'?'Looking the word up in Wiktionary…':g._wk==='none'?'Wiktionary had nothing more for this word — fill in what’s missing.':'Filled in from the site’s glossaries and Wiktionary. Check the vowels before saving.'}</p>
       <div class="af-ctx"><span class="ctx-l">Where you read it</span><div class="ar" dir="rtl">${ctxHtml(g)}</div></div>
       <div class="af-btns"><button class="af-c">Cancel</button><button class="af-s">Save card</button></div></div>`;
     pop.querySelector('.wp-x').onclick=closePop;
     pop.querySelector('.af-c').onclick=e=>{ e.stopPropagation(); closePop(); };
     pop.querySelectorAll('[data-f]').forEach(i=>i.oninput=i.onchange=()=>{ g[i.dataset.f]=i.value; if(i.value.trim()) i.closest('.af-f').classList.remove('miss'); });
-    pop.querySelectorAll('[data-k]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); g.kind=b.dataset.k; draw(); });
+    pop.querySelectorAll('[data-k]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); g.kind=b.dataset.k; draw(); look(); });
+    const pi=pop.querySelector('[data-f="past"]'); if(pi) pi.addEventListener('change',()=>look());
     pop.querySelector('.af-s').onclick=e=>{ e.stopPropagation(); saveAdd(g); };
   };
-  draw();
+  const ent=((r&&r.entries)||[])[0]||{}, look=async()=>{
+    g._wk='busy'; draw();
+    const got=await wikiFill(g,ent,ent.n||'');
+    if(!pop.querySelector('.af')) return;                  // the form was closed meanwhile
+    const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.f;
+    g._wk=got.size?'done':'none'; draw();
+    if(f){ const i=pop.querySelector(`[data-f="${f}"]`); if(i){ i.focus(); try{ i.setSelectionRange(i.value.length,i.value.length); }catch(_){} } }
+  };
+  draw(); look();
 }
 function needFill(keys,msg){
   pop.querySelectorAll('.af-f.miss').forEach(l=>l.classList.remove('miss'));
