@@ -252,6 +252,7 @@ h2{font-family:Lora,Georgia,serif;font-size:24px;font-weight:700;margin:0}
 .af-wk{font-style:normal;font-size:11px;color:#2f9e6e;font-weight:600}.af-rule{font-style:normal;font-size:11px;color:#c98a1b;font-weight:600}.af-f.miss span{color:#e5484d;font-weight:600}.af-f.miss input{border-color:#e5484d;box-shadow:0 0 0 2px rgba(229,72,77,.25)}.af-err{color:#e5484d;font-size:13px;font-weight:600;margin:8px 0 0}
 .af-f input.ar{font-family:var(--arfont);font-size:22px;padding:2px 10px}
 .af-sub{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.af-dict{font-size:12px;color:var(--muted);margin:4px 0}.af-dict a{font-weight:600}
 .af-note{font-size:12px;color:var(--muted);margin:2px 0}
 .af-ctx .ar,.ctx .ar{font-size:20px;line-height:1.8}
 .af-ctx mark,.ctx mark{background:rgba(185,130,43,.3);color:inherit;border-radius:4px;padding:0 2px}
@@ -1536,6 +1537,12 @@ function guessAdd(r,el){
   }
   return g;
 }
+const BW={'ا':'A','أ':'A','إ':'A','آ':'A','ء':'A','ؤ':'A','ئ':'A','ب':'b','ت':'t','ث':'v','ج':'j','ح':'H','خ':'x','د':'d','ذ':'*','ر':'r','ز':'z','س':'s','ش':'$','ص':'S','ض':'D','ط':'T','ظ':'Z','ع':'E','غ':'g','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'y','ة':'p'};
+function aaLink(g,e){
+  const src=(e&&e.r)||(g.kind==='v'&&g.past)||g.ar||'';
+  const q=[...src.replace(/[\u064B-\u0652\u0670\u0640\s]/g,'')].map(c=>BW[c]||'').join('');
+  return 'https://ejtaal.net/aa/#q='+encodeURIComponent(q);
+}
 function addForm(r,el){
   const g=guessAdd(r,el);
   const fld=(k,label,ar,ph)=>`<label class="af-f"><span>${label}${g._w&&g._w[k]?' <em class="af-wk">from Wiktionary</em>':g._d&&g._d[k]?' <em class="af-rule">worked out by rule — check</em>':''}</span><input data-f="${k}" ${ar?'class="ar" dir="rtl"':''} value="${esc(g[k])}" placeholder="${esc(ph||'')}"></label>`;
@@ -1548,6 +1555,7 @@ function addForm(r,el){
       :`${fld('en','Meaning',0,g.enHint?'to …  ('+g.enHint+')':'to …')}${fld('past','He did (past)',1,'e.g. فَعَلَ')}${fld('pres','He does (present)',1)}${fld('cmd','Do! (command)',1)}${fld('msd','Maṣdar',1)}
         <div class="af-sub">Ism fāʿil — saved as its own card in <b>Ism Fāʿil (Doers)</b></div>${fld('fa','The doer',1,'leave empty to skip')}${fld('faEn','Meaning',0)}`}
       <p class="af-note">${g._wk==='busy'?'Looking the word up in Wiktionary…':g._wk==='none'?'Wiktionary had nothing more for this word — fill in what’s missing.':'Filled in from the site’s glossaries and Wiktionary. Check the vowels before saving.'}</p>
+      <div class="af-dict"><a href="${aaLink(g,ent)}" target="_blank" rel="noopener">Look it up in Hans Wehr &amp; Lane’s Lexicon ↗</a> <span>(opens the root’s page in Arabic Almanac)</span></div>
       <div class="af-ctx"><span class="ctx-l">Where you read it</span><div class="ar" dir="rtl">${ctxHtml(g)}</div></div>
       <div class="af-btns"><button class="af-c">Cancel</button><button class="af-s">Save card</button></div></div>`;
     pop.querySelector('.wp-x').onclick=closePop;
