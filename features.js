@@ -16,6 +16,7 @@ const TTS = (()=>{
   const clean = t => String(t).replace(/ﷺ/g,' صلى الله عليه وسلم ').replace(/[«»﴿﴾()*]/g,' ').replace(/۝/g,'، ').replace(/\s+/g,' ').trim();
   // short pieces: Chrome cuts off long utterances and the online voice takes ~200 characters at a time
   const chunks = t => { const out=[]; t.split(/(?<=[.،؛؟!:])\s+/).forEach(s=>{ let cur=''; s.split(' ').forEach(w=>{ if((cur+' '+w).length>180){ out.push(cur); cur=w; } else cur=cur?cur+' '+w:w; }); if(cur) out.push(cur); }); return out.filter(Boolean); };
+  let last=null; const busy=()=> (ok&&(speechSynthesis.speaking||speechSynthesis.pending)) || (audio&&!audio.paused);
   const stop = ()=>{ gen++; if(ok) speechSynthesis.cancel(); if(audio){ audio.pause(); audio=null; } };
   // two forms of the online voice; Google refuses requests that carry another site's address, so index.html sends none
   const SRC=[q=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+q,
@@ -36,19 +37,34 @@ const TTS = (()=>{
   return {
     ok,
     say(text, rate, done){
-      stop(); const my=gen; rate = rate || S.ttsRate || 0.85;
+      // tapping 🔊 again while the same thing is playing stops it
+      if(text===last && busy() && !done){ stop(); return; }
+      last=text; stop(); const my=gen; rate = rate || S.ttsRate || 0.85;
       const parts = chunks(clean(text)); if(!parts.length){ done&&done(); return; }
       pick();
       if(ok && voice && S.ttsMode!=='online'){
         setTimeout(()=>{ if(my!==gen) return; parts.forEach((p,k)=>{ const u=new SpeechSynthesisUtterance(p); u.voice=voice; u.lang=voice.lang; u.rate=rate; if(k===parts.length-1&&done) u.onend=()=>{ if(my===gen) done(); }; speechSynthesis.speak(u); }); }, 60);
       } else online(parts, rate, my, done);
     },
-    stop,
+    stop, busy,
     voiceName(){ pick(); return voice ? voice.name+' ('+voice.lang+')' : null; },
     voices(){ pick(); return arVoices().map(v=>({name:v.name, lang:v.lang, g:gender(v), on:voice&&v.name===voice.name})); }
   };
 })();
 function say(t,e){ e&&e.stopPropagation(); TTS.say(t); }
+
+// ---------- one Stop button for every sound on the site ----------
+// Every <audio> that starts playing is remembered; while anything (recordings, recitation or the Arabic voice) is
+// playing, a ⏹ Stop button floats above the menu. Tapping it stops all of it.
+const SOUNDS=new Set();
+(function(){ const P=HTMLMediaElement.prototype, orig=P.play;
+  P.play=function(){ SOUNDS.add(this); stopBtn(); return orig.apply(this,arguments); }; })();
+function anySound(){ for(const a of SOUNDS){ if(!a.paused&&!a.ended) return true; SOUNDS.delete(a); } return TTS.busy(); }
+function stopAllSound(){ for(const a of SOUNDS){ try{ a.pause(); }catch(e){} } SOUNDS.clear(); TTS.stop(); if(typeof lsStop==='function') lsStop(); if(typeof ltMark==='function') try{ ltMark(); }catch(e){} stopBtn(); }
+function stopBtn(){ let b=document.getElementById('sndStop');
+  if(!b){ b=document.createElement('button'); b.id='sndStop'; b.innerHTML='⏹ Stop'; b.onclick=stopAllSound; document.body.appendChild(b); }
+  setTimeout(()=>b.classList.toggle('on',anySound()),120); }
+setInterval(()=>{ const b=document.getElementById('sndStop'); const on=anySound(); if(b) b.classList.toggle('on',on); else if(on) stopBtn(); },500);
 
 // ---------- verb patterns (أَوْزَانُ الْأَفْعَالِ) ----------
 // Form I is irregular so it is written out; forms II–X are built from sound roots.

@@ -200,12 +200,64 @@ q:[['m',0,'مَا اسْمُ الْإِمَامِ الْبُخَارِيِّ؟',
 ['t',2,'تُوُفِّيَ الْبُخَارِيُّ فِي بُخَارَى.','al-Bukhārī died in Bukhārā.',false]]}
 ];
 
+// harder talks: every wrong answer is something the speaker actually mentions
+window.TALKS.push(
+{id:'h01',lv:3,who:['مُذِيعُ الْمَحَطَّةِ','A station announcer'],ctx:'An announcement at a railway station. Listen for what has CHANGED.',ti:['إِعْلَانٌ فِي الْمَحَطَّةِ','A station announcement'],
+p:[['سَيِّدَاتِي وَسَادَتِي، نَعْتَذِرُ عَنْ تَأَخُّرِ الْقِطَارِ الْمُتَّجِهِ إِلَى مَانْشِسْتَرَ، الَّذِي كَانَ مِنَ الْمُقَرَّرِ أَنْ يَنْطَلِقَ فِي السَّاعَةِ الثَّالِثَةِ وَالرُّبْعِ. سَيَنْطَلِقُ الْآنَ فِي الثَّالِثَةِ وَخَمْسٍ وَأَرْبَعِينَ دَقِيقَةً.','Ladies and gentlemen, we apologise for the delay to the train to Manchester, which was due to leave at quarter past three. It will now leave at 3:45.'],
+['وَسَبَبُ التَّأْخِيرِ عُطْلٌ فِي الْإِشَارَاتِ قُرْبَ مَحَطَّةِ بِرْمِنْغْهَامَ، لَا سُوءُ الْأَحْوَالِ الْجَوِّيَّةِ كَمَا ذُكِرَ فِي الْإِعْلَانِ السَّابِقِ.','The delay is caused by a signal fault near Birmingham station, not bad weather as the previous announcement said.'],
+['وَنَرْجُو مِنَ الْمُسَافِرِينَ الِانْتِبَاهَ إِلَى أَنَّ الْقِطَارَ سَيَقِفُ عَلَى الرَّصِيفِ رَقْمِ تِسْعَةٍ بَدَلًا مِنَ الرَّصِيفِ رَقْمِ أَرْبَعَةٍ، وَأَنَّ الْعَرَبَتَيْنِ الْأُولَى وَالثَّانِيَةَ لِلدَّرَجَةِ الْأُولَى فَقَطْ.','Passengers please note that the train will stand at platform 9 instead of platform 4, and that coaches one and two are first class only.'],
+['وَمَنْ يُرِيدُ اسْتِرْدَادَ ثَمَنِ تَذْكِرَتِهِ فَلْيَتَوَجَّهْ إِلَى مَكْتَبِ التَّذَاكِرِ بِجَانِبِ الْمَدْخَلِ الرَّئِيسِيِّ، أَوْ لِيَمْلَأِ الِاسْتِمَارَةَ عَلَى مَوْقِعِنَا خِلَالَ ثَمَانِيَةٍ وَعِشْرِينَ يَوْمًا.','Anyone who wants a refund should go to the ticket office beside the main entrance, or fill in the form on our website within 28 days.']],
+q:[['m',0,'مَتَى سَيَنْطَلِقُ الْقِطَارُ الْآنَ؟','When will the train now leave?',['فِي الثَّالِثَةِ وَخَمْسٍ وَأَرْبَعِينَ دَقِيقَةً','3:45'],['فِي الثَّالِثَةِ وَالرُّبْعِ','3:15'],['فِي الثَّالِثَةِ وَالنِّصْفِ','3:30'],['فِي الرَّابِعَةِ وَالرُّبْعِ','4:15']],
+['m',1,'مَا سَبَبُ التَّأْخِيرِ؟','What caused the delay?',['عُطْلٌ فِي الْإِشَارَاتِ','A signal fault'],['سُوءُ الْأَحْوَالِ الْجَوِّيَّةِ','Bad weather'],['عُطْلٌ فِي الْقِطَارِ نَفْسِهِ','A fault on the train itself'],['ازْدِحَامٌ فِي مَحَطَّةِ بِرْمِنْغْهَامَ','Crowds at Birmingham station']],
+['t',1,'كَانَ الْإِعْلَانُ السَّابِقُ صَحِيحًا.','The previous announcement was correct.',false],
+['m',2,'مِنْ أَيِّ رَصِيفٍ يَنْطَلِقُ الْقِطَارُ؟','Which platform does the train leave from?',['الرَّصِيفُ رَقْمُ تِسْعَةٍ','Platform 9'],['الرَّصِيفُ رَقْمُ أَرْبَعَةٍ','Platform 4'],['الرَّصِيفُ رَقْمُ ثَمَانِيَةٍ','Platform 8'],['الرَّصِيفُ رَقْمُ اثْنَيْنِ','Platform 2']],
+['m',2,'مَنْ يَجْلِسُ فِي الْعَرَبَتَيْنِ الْأُولَى وَالثَّانِيَةِ؟','Who can sit in coaches one and two?',['رُكَّابُ الدَّرَجَةِ الْأُولَى فَقَطْ','First-class passengers only'],['كُلُّ الرُّكَّابِ','Anyone'],['الْمُسَافِرُونَ إِلَى بِرْمِنْغْهَامَ','People going to Birmingham'],['الْعَائِلَاتُ','Families']],
+['m',3,'أَيْنَ مَكْتَبُ التَّذَاكِرِ؟','Where is the ticket office?',['بِجَانِبِ الْمَدْخَلِ الرَّئِيسِيِّ','Beside the main entrance'],['عَلَى الرَّصِيفِ رَقْمِ تِسْعَةٍ','On platform 9'],['عِنْدَ الْمَخْرَجِ الْخَلْفِيِّ','By the back exit'],['فِي مَحَطَّةِ بِرْمِنْغْهَامَ','At Birmingham station']],
+['m',3,'خِلَالَ كَمْ يَوْمًا تُمْلَأُ الِاسْتِمَارَةُ؟','Within how many days must the form be filled in?',['ثَمَانِيَةٍ وَعِشْرِينَ','28'],['ثَمَانِيَةَ عَشَرَ','18'],['أَرْبَعَةٍ وَعِشْرِينَ','24'],['تِسْعَةٍ وَعِشْرِينَ','29']]]},
+
+{id:'h02',lv:3,who:['مُوَظَّفَةُ الْعِيَادَةِ','A clinic receptionist'],ctx:'A voicemail from a clinic about an appointment. Keep track of who, when and what.',ti:['رِسَالَةٌ مِنَ الْعِيَادَةِ','A message from the clinic'],
+p:[['السَّلَامُ عَلَيْكُمْ، هَذِهِ رِسَالَةٌ مِنْ عِيَادَةِ النُّورِ إِلَى الْأَخِ عُمَرَ. كَانَ مَوْعِدُكَ مَعَ الدُّكْتُورِ سَعِيدٍ يَوْمَ الِاثْنَيْنِ فِي الْعَاشِرَةِ صَبَاحًا، لَكِنَّ الدُّكْتُورَ سَعِيدًا مُسَافِرٌ ذَلِكَ الْأُسْبُوعَ.','Peace be upon you, this is a message from al-Nūr Clinic for brother Umar. Your appointment with Dr Saeed was on Monday at 10 a.m., but Dr Saeed is away that week.'],
+['فَعِنْدَنَا خِيَارَانِ: إِمَّا أَنْ تَأْتِيَ فِي الْمَوْعِدِ نَفْسِهِ وَتَرَى الدُّكْتُورَةَ هِنْدًا، وَإِمَّا أَنْ تَنْتَظِرَ الدُّكْتُورَ سَعِيدًا إِلَى يَوْمِ الْخَمِيسِ بَعْدَ الْقَادِمِ فِي الثَّانِيَةِ ظُهْرًا.','So there are two options: either you come at the same time and see Dr Hind, or you wait for Dr Saeed until Thursday week at 2 p.m.'],
+['وَأَرْجُو أَلَّا تَأْكُلَ شَيْئًا قَبْلَ الْمَوْعِدِ بِثَمَانِي سَاعَاتٍ، لِأَنَّنَا سَنَأْخُذُ عَيِّنَةَ دَمٍ. أَمَّا الْمَاءُ فَلَا بَأْسَ بِهِ.','Please don’t eat anything for eight hours before the appointment, because we will take a blood sample. Water is fine, though.'],
+['اتَّصِلْ بِنَا قَبْلَ يَوْمِ الْجُمُعَةِ عَلَى الرَّقْمِ نَفْسِهِ، وَإِذَا لَمْ نَسْمَعْ مِنْكَ فَسَنُبْقِي مَوْعِدَ يَوْمِ الِاثْنَيْنِ مَعَ الدُّكْتُورَةِ هِنْدٍ.','Call us before Friday on the same number; if we don’t hear from you, we will keep the Monday appointment with Dr Hind.']],
+q:[['m',0,'لِمَاذَا تَغَيَّرَ الْمَوْعِدُ؟','Why has the appointment changed?',['لِأَنَّ الدُّكْتُورَ سَعِيدًا مُسَافِرٌ','Dr Saeed is away'],['لِأَنَّ الْعِيَادَةَ مُغْلَقَةٌ يَوْمَ الِاثْنَيْنِ','The clinic is shut on Monday'],['لِأَنَّ عُمَرَ طَلَبَ ذَلِكَ','Umar asked for it'],['لِأَنَّ الدُّكْتُورَةَ هِنْدًا مَرِيضَةٌ','Dr Hind is ill']],
+['m',1,'إِذَا أَرَادَ عُمَرُ أَنْ يَرَى الدُّكْتُورَ سَعِيدًا، فَمَتَى يَأْتِي؟','If Umar wants to see Dr Saeed, when should he come?',['يَوْمَ الْخَمِيسِ بَعْدَ الْقَادِمِ ظُهْرًا','Thursday week at 2 p.m.'],['يَوْمَ الِاثْنَيْنِ فِي الْعَاشِرَةِ','Monday at 10'],['يَوْمَ الْخَمِيسِ الْقَادِمِ فِي الْعَاشِرَةِ','This Thursday at 10'],['يَوْمَ الْجُمُعَةِ ظُهْرًا','Friday at 2']],
+['m',2,'مَاذَا يَجُوزُ لَهُ قَبْلَ الْمَوْعِدِ؟','What is he allowed to have before the appointment?',['الْمَاءُ','Water'],['أَكْلٌ خَفِيفٌ','A light snack'],['الْعَصِيرُ','Juice'],['لَا شَيْءَ أَبَدًا','Nothing at all']],
+['m',2,'لِمَاذَا لَا يَأْكُلُ؟','Why mustn’t he eat?',['سَيَأْخُذُونَ عَيِّنَةَ دَمٍ','They will take a blood sample'],['سَتُجْرَى لَهُ عَمَلِيَّةٌ','He is having an operation'],['سَيُصَوِّرُونَ مَعِدَتَهُ','They will scan his stomach'],['لِأَنَّهُ صَائِمٌ','He is fasting']],
+['t',3,'إِذَا لَمْ يَتَّصِلْ عُمَرُ، يُلْغَى الْمَوْعِدُ.','If Umar doesn’t call, the appointment is cancelled.',false],
+['m',3,'مَنْ سَيَرَى عُمَرُ إِذَا لَمْ يَتَّصِلْ؟','Who will Umar see if he doesn’t call back?',['الدُّكْتُورَةَ هِنْدًا يَوْمَ الِاثْنَيْنِ','Dr Hind on Monday'],['الدُّكْتُورَ سَعِيدًا يَوْمَ الِاثْنَيْنِ','Dr Saeed on Monday'],['الدُّكْتُورَ سَعِيدًا يَوْمَ الْخَمِيسِ','Dr Saeed on Thursday'],['لَا أَحَدَ','Nobody']]]},
+
+{id:'h03',lv:3,who:['مُحَاضِرٌ','A lecturer'],ctx:'A lecture about the life of Imam Aḥmad ibn Ḥanbal.',ti:['الْإِمَامُ أَحْمَدُ بْنُ حَنْبَلٍ','Imam Aḥmad ibn Ḥanbal'],
+p:[['وُلِدَ الْإِمَامُ أَحْمَدُ بْنُ حَنْبَلٍ فِي بَغْدَادَ سَنَةَ أَرْبَعٍ وَسِتِّينَ وَمِائَةٍ، وَتُوُفِّيَ أَبُوهُ وَهُوَ صَغِيرٌ، فَرَبَّتْهُ أُمُّهُ وَشَجَّعَتْهُ عَلَى طَلَبِ الْعِلْمِ.','Imam Aḥmad ibn Ḥanbal was born in Baghdad in 164 AH. His father died when he was young, so his mother raised him and encouraged him to seek knowledge.'],
+['وَلَمْ يَكْتَفِ بِعُلَمَاءِ بَغْدَادَ، بَلْ رَحَلَ إِلَى الْكُوفَةِ وَالْبَصْرَةِ وَمَكَّةَ وَالْمَدِينَةِ، وَرَحَلَ إِلَى الْيَمَنِ لِيَسْمَعَ مِنْ عَبْدِ الرَّزَّاقِ الصَّنْعَانِيِّ. وَتَعَلَّمَ عَلَى الشَّافِعِيِّ لَمَّا قَدِمَ الشَّافِعِيُّ بَغْدَادَ.','He was not content with the scholars of Baghdad: he travelled to Kufa, Basra, Makkah and Madinah, and to Yemen to hear hadith from ʿAbd al-Razzāq al-Ṣanʿānī. And he studied under al-Shāfiʿī when al-Shāfiʿī came to Baghdad.'],
+['ثُمَّ جَاءَتِ الْمِحْنَةُ، فَقَدْ طُلِبَ مِنَ الْعُلَمَاءِ أَنْ يَقُولُوا إِنَّ الْقُرْآنَ مَخْلُوقٌ، فَأَبَى أَحْمَدُ، فَسُجِنَ وَضُرِبَ فِي عَهْدِ الْمُعْتَصِمِ، فَصَبَرَ وَلَمْ يُغَيِّرْ قَوْلَهُ.','Then came the Trial: scholars were required to say that the Qur’an is created. Aḥmad refused, and he was imprisoned and beaten in the reign of al-Muʿtaṣim, but he was patient and did not change his position.'],
+['وَمِنْ أَشْهَرِ كُتُبِهِ الْمُسْنَدُ، وَهُوَ مِنْ أَكْبَرِ كُتُبِ الْحَدِيثِ. وَتُوُفِّيَ فِي بَغْدَادَ سَنَةَ إِحْدَى وَأَرْبَعِينَ وَمِائَتَيْنِ، وَشَهِدَ جَنَازَتَهُ خَلْقٌ كَثِيرٌ.','His best-known book is the Musnad, one of the largest books of hadith. He died in Baghdad in 241 AH, and a vast crowd attended his funeral.']],
+q:[['m',0,'أَيْنَ وُلِدَ الْإِمَامُ أَحْمَدُ؟','Where was Imam Aḥmad born?',['فِي بَغْدَادَ','Baghdad'],['فِي الْكُوفَةِ','Kufa'],['فِي الْبَصْرَةِ','Basra'],['فِي الْيَمَنِ','Yemen']],
+['m',1,'لِمَاذَا رَحَلَ إِلَى الْيَمَنِ؟','Why did he travel to Yemen?',['لِيَسْمَعَ مِنْ عَبْدِ الرَّزَّاقِ','To hear hadith from ʿAbd al-Razzāq'],['لِيَتَعَلَّمَ عَلَى الشَّافِعِيِّ','To study under al-Shāfiʿī'],['لِيَهْرُبَ مِنَ الْمِحْنَةِ','To escape the Trial'],['لِلتِّجَارَةِ','For trade']],
+['t',1,'تَعَلَّمَ أَحْمَدُ عَلَى الشَّافِعِيِّ لَمَّا جَاءَ الشَّافِعِيُّ إِلَى بَغْدَادَ.','Aḥmad studied under al-Shāfiʿī when al-Shāfiʿī came to Baghdad.',true],
+['m',2,'مَاذَا طُلِبَ مِنَ الْعُلَمَاءِ فِي الْمِحْنَةِ؟','What were scholars required to do in the Trial?',['أَنْ يَقُولُوا إِنَّ الْقُرْآنَ مَخْلُوقٌ','Say the Qur’an is created'],['أَنْ يَخْرُجُوا مِنْ بَغْدَادَ','Leave Baghdad'],['أَنْ يَتْرُكُوا التَّدْرِيسَ','Stop teaching'],['أَنْ يَكْتُبُوا كُتُبَهُمْ مِنْ جَدِيدٍ','Rewrite their books']],
+['m',2,'فِي عَهْدِ أَيِّ خَلِيفَةٍ ضُرِبَ؟','Under which caliph was he beaten?',['الْمُعْتَصِمِ','al-Muʿtaṣim'],['الْمَأْمُونِ','al-Maʾmūn'],['هَارُونَ الرَّشِيدِ','Hārūn al-Rashīd'],['الْمُتَوَكِّلِ','al-Mutawakkil']],
+['m',3,'مَتَى تُوُفِّيَ؟','When did he die?',['سَنَةَ إِحْدَى وَأَرْبَعِينَ وَمِائَتَيْنِ','241 AH'],['سَنَةَ أَرْبَعٍ وَسِتِّينَ وَمِائَةٍ','164 AH'],['سَنَةَ أَرْبَعٍ وَمِائَتَيْنِ','204 AH'],['سَنَةَ سِتٍّ وَخَمْسِينَ وَمِائَتَيْنِ','256 AH']]]},
+
+{id:'h04',lv:3,who:['خَطِيبٌ','A speaker'],ctx:'A short talk. Some questions ask what the speaker MEANS, not just what he says.',ti:['الشُّكْرُ','Gratitude'],
+p:[['أَيُّهَا الْإِخْوَةُ، كَثِيرٌ مِنَّا إِذَا سُئِلَ عَنْ حَالِهِ ذَكَرَ مَا يَنْقُصُهُ، فَيَقُولُ: لَيْسَ عِنْدِي بَيْتٌ كَبِيرٌ، وَرَاتِبِي قَلِيلٌ، وَسَيَّارَتِي قَدِيمَةٌ. وَيَنْسَى مَا أَعْطَاهُ اللهُ.','Brothers, when many of us are asked how we are, we mention what we lack: I don’t have a big house, my salary is small, my car is old. And we forget what Allah has given us.'],
+['زُرْتُ قَبْلَ أُسْبُوعَيْنِ صَدِيقًا فِي الْمُسْتَشْفَى، لَا يَسْتَطِيعُ أَنْ يَمْشِيَ مُنْذُ سَنَةٍ. فَسَأَلْتُهُ عَنْ حَالِهِ فَقَالَ: الْحَمْدُ لِلّٰهِ، عَيْنَايَ تُبْصِرَانِ، وَأُذُنَايَ تَسْمَعَانِ، وَلِسَانِي يَذْكُرُ اللهَ.','Two weeks ago I visited a friend in hospital who hasn’t been able to walk for a year. I asked how he was and he said: Praise be to Allah — my eyes see, my ears hear, and my tongue remembers Allah.'],
+['فَخَرَجْتُ مِنْ عِنْدِهِ وَأَنَا أَسْتَحِي مِنْ نَفْسِي؛ هُوَ عَلَى فِرَاشِهِ يَشْكُرُ، وَأَنَا أَمْشِي عَلَى قَدَمَيَّ وَأَشْكُو.','I left him ashamed of myself: he lies in his bed giving thanks, while I walk on my own two feet and complain.'],
+['فَالشُّكْرُ لَيْسَ كَلِمَةً بِاللِّسَانِ فَقَطْ، بَلْ هُوَ أَنْ تَسْتَعْمِلَ النِّعْمَةَ فِي طَاعَةِ مَنْ أَعْطَاكَهَا، وَاللهُ يَقُولُ: لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ.','Gratitude is not only a word on the tongue; it is using a blessing in obedience to the One who gave it. And Allah says: “If you are grateful, I will surely give you more.”']],
+q:[['m',0,'مَا الْمُشْكِلَةُ الَّتِي يَذْكُرُهَا الْخَطِيبُ فِي الْبِدَايَةِ؟','What problem does the speaker describe at the start?',['نَذْكُرُ مَا يَنْقُصُنَا وَنَنْسَى النِّعَمَ','We mention what we lack and forget our blessings'],['النَّاسُ لَا يَسْأَلُونَ عَنْ أَحْوَالِ بَعْضِهِمْ','People don’t ask after each other'],['الْبُيُوتُ غَالِيَةٌ','Houses are expensive'],['الرَّوَاتِبُ قَلِيلَةٌ','Salaries are low']],
+['m',1,'مَتَى زَارَ صَدِيقَهُ؟','When did he visit his friend?',['قَبْلَ أُسْبُوعَيْنِ','Two weeks ago'],['قَبْلَ سَنَةٍ','A year ago'],['أَمْسِ','Yesterday'],['قَبْلَ شَهْرٍ','A month ago']],
+['m',1,'مَا حَالُ الصَّدِيقِ؟','What is wrong with the friend?',['لَا يَسْتَطِيعُ الْمَشْيَ','He can’t walk'],['لَا يَسْتَطِيعُ أَنْ يُبْصِرَ','He can’t see'],['لَا يَسْتَطِيعُ أَنْ يَسْمَعَ','He can’t hear'],['لَا يَسْتَطِيعُ أَنْ يَتَكَلَّمَ','He can’t speak']],
+['m',2,'لِمَاذَا اسْتَحْيَا الْخَطِيبُ مِنْ نَفْسِهِ؟','Why was the speaker ashamed of himself?',['لِأَنَّ الْمَرِيضَ يَشْكُرُ وَهُوَ يَشْكُو','The sick man gives thanks while he complains'],['لِأَنَّهُ تَأَخَّرَ فِي زِيَارَتِهِ','He was late visiting'],['لِأَنَّهُ لَمْ يُحْضِرْ هَدِيَّةً','He brought no gift'],['لِأَنَّ صَدِيقَهُ غَضِبَ مِنْهُ','His friend was angry with him']],
+['t',3,'يَرَى الْخَطِيبُ أَنَّ الشُّكْرَ بِاللِّسَانِ يَكْفِي.','The speaker thinks thanking with the tongue is enough.',false],
+['m',3,'مَا الشُّكْرُ الْحَقِيقِيُّ عِنْدَ الْخَطِيبِ؟','What is real gratitude, according to the speaker?',['أَنْ تَسْتَعْمِلَ النِّعْمَةَ فِي طَاعَةِ اللهِ','Using blessings in obedience to Allah'],['أَنْ تَقُولَ الْحَمْدُ لِلّٰهِ كَثِيرًا','Saying alḥamdulillāh often'],['أَنْ تَزُورَ الْمَرْضَى','Visiting the sick'],['أَنْ تُعْطِيَ الْفُقَرَاءَ','Giving to the poor']]]}
+);
+
 // ---------- Listening: someone speaks, you answer questions about it ----------
 // Sources: the hand-written talks above (questions in Arabic and English), the 200+ reading passages and the
 // endless site-made stories (English questions), and new talks written by AI on any topic.
 const LT_TF=[{a:'صَحِيحٌ',e:'True'},{a:'خَطَأٌ',e:'False'}], LT_NM={a:'لَمْ يُذْكَرْ',e:'Not mentioned'};
 const ltShuf=a=>{ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-let lt={view:'list', lv:S.ltLv||0, lang:S.ltLang||'mix', cur:null, ans:[], part:-1, plays:0, slow:false, showQ:S.ltShowQ!==false, txt:false, busy:false};
+let lt={view:'list', lv:S.ltLv||0, lang:S.ltLang||'mix', cur:null, ans:[], part:-1, plays:0, slow:false, showQ:S.ltShowQ!==false, txt:false, busy:false, exam:S.ltExam!==false, pick:[]};
 function ltFromTalk(t){
   return {id:t.id, src:'talk', lv:t.lv, who:t.who, ctx:t.ctx, ti:t.ti, p:t.p, ai:t.ai,
     q:t.q.map(x=>{ if(x[0]==='t'){ const opts=LT_TF.map(o=>({...o})); return {pt:x[1], qa:x[2], qe:x[3], tf:1, opts, ans:x[4]?0:1}; }
@@ -228,18 +280,42 @@ function ltFromGen(c, lv){
 }
 // which language this question shows in
 function ltQLang(q,i){ if(!q.qa) return 'en'; return lt.lang==='ar'?'ar':lt.lang==='en'?'en':(i%2===0?'ar':'en'); }
-function ltOpen(item){ lsStop(); lt.cur=item; lt.ans=item.q.map(()=>null); lt.part=-1; lt.plays=0; lt.txt=false; lt.view='talk'; renderSpeak(); scrollTo(0,0); }
+
+// "Sharp ear": which of these near-identical words did you hear? (letters that are easy to mix up, or a changed vowel)
+const LT_CONF=[['ح','ه','خ'],['ع','ء','أ'],['ق','ك'],['س','ص','ث','ش'],['د','ض'],['ت','ط'],['ذ','ز','ظ'],['ب','م']];
+const LT_V=['َ','ُ','ِ'];
+function ltVariants(w){
+  const con=new Set(), vow=new Set(), ch=[...w];
+  ch.forEach((c,i)=>{ const g=LT_CONF.find(G=>G.includes(c)); if(g&&!(i===0&&'أء'.includes(c))) g.filter(x=>x!==c&&!(i>0&&x==='أ')).forEach(x=>{ const v=[...ch]; v[i]=x; con.add(v.join('')); }); });
+  // a changed short vowel — not on a prefix (وَ فَ بِ لِ) or a hamza seat, and not the case ending
+  ch.forEach((c,i)=>{ if(LT_V.includes(c)&&i>=2&&i<ch.length-2&&!'أإاء'.includes(ch[i-1])) LT_V.filter(x=>x!==c).forEach(x=>{ const v=[...ch]; v[i]=x; vow.add(v.join('')); }); });
+  con.delete(w); vow.delete(w); return [...ltShuf([...con]),...ltShuf([...vow])];
+}
+const LT_STOP=new Set(['الذي','التي','الذين','هذا','هذه','ذلك','الله','عليكم','السلام','لانه','لان','ولكن','لكن','حتي','كانت','عندنا']);
+function ltEar(item){
+  const bare=w=>w.replace(/[ً-ْٰ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي');
+  const qs=[], parts=ltShuf(item.p.map((_,k)=>k));
+  for(const k of parts){ if(qs.length>=2) break;
+    const words=item.p[k][0].split(/\s+/).map(w=>w.replace(/[.،؛؟!:«»"()﴿﴾]/g,'')).filter(w=>bare(w).length>=4&&!LT_STOP.has(bare(w))&&!/ﷺ|\d/.test(w));
+    for(const w of ltShuf(words)){ const v=ltVariants(w); if(v.length>=3){ const right={a:w}, opts=ltShuf([right,...v.slice(0,3).map(x=>({a:x}))]);
+      qs.push({pt:k, ear:1, qe:`Sharp ear: which exact word did you hear in part ${k+1}?`, qa:`أَيَّ كَلِمَةٍ سَمِعْتَ فِي الْجُزْءِ رَقْمِ ${'٠١٢٣٤٥٦٧٨٩'[k+1]}؟`, arOpt:1, opts, ans:opts.indexOf(right)}); break; } } }
+  return qs;
+}
+function ltOpen(item){ lsStop(); if(!item.earDone){ item.q=item.q.concat(ltEar(item)); item.earDone=1; }
+  lt.cur=item; lt.ans=item.q.map(()=>null); lt.pick=item.q.map(()=>null); lt.part=-1; lt.plays=0; lt.txt=false; lt.view='talk'; renderSpeak(); scrollTo(0,0); }
 function lsStop(){ lt.part=-1; lt.playAll=false; if(window.TTS) TTS.stop(); }
 function ltPlay(k, all){
-  const it=lt.cur; if(!it) return; TTS.stop(); lt.playAll=!!all; lt.part=k; if(k===0||!all) lt.plays++;
+  const it=lt.cur; if(!it) return;
+  if(lt.exam&&!ltDone()){ lt.slow=false; if(!all) return toast('Exam mode: replay single parts after you check your answers'); if(lt.plays>=2) return toast('Exam mode: you’ve heard it twice — answer, then check'); }
+  TTS.stop(); lt.playAll=!!all; lt.part=k; if(k===0||!all) lt.plays++;
   ltMark();
   TTS.say(it.p[k][0], lt.slow?.65:undefined, ()=>{
     if(lt.playAll && k+1<it.p.length){ setTimeout(()=>{ if(lt.playAll&&lt.part===k) ltPlay(k+1,true); }, 700); }
     else { lt.part=-1; lt.playAll=false; ltMark(); } });
 }
 function ltMark(){ document.querySelectorAll('[data-pt]').forEach(b=>b.classList.toggle('on', +b.dataset.pt===lt.part));
-  const pb=$('#ltPlay'); if(pb) pb.textContent=lt.part>=0?'⏹':'▶';
-  const st=$('#ltStat'); if(st) st.textContent=lt.part>=0?`Playing part ${lt.part+1} of ${lt.cur.p.length}…`:(lt.plays?`Listened ${lt.plays}× — play again or a single part as often as you need`:'Tap ▶ to hear the whole thing, or a numbered part on its own'); }
+  const pb=$('#ltPlay'); if(pb){ pb.textContent=lt.part>=0?'⏹':'▶'; pb.disabled=lt.part<0&&lt.exam&&!ltDone()&&lt.plays>=2; }
+  const st=$('#ltStat'); if(st) st.textContent=lt.part>=0?`Playing part ${lt.part+1} of ${lt.cur.p.length}…`:(lt.exam&&!ltDone()?(lt.plays>=2?'You’ve heard it twice. Choose your answers, then tap “Check my answers”.':`Exam mode: you can hear it twice (${2-lt.plays} left). No slowing down.`):(lt.plays?`Listened ${lt.plays}× — play again or a single part as often as you need`:'Tap ▶ to hear the whole thing, or a numbered part on its own')); }
 function ltDone(){ return lt.cur && lt.ans.every(a=>a!==null); }
 function ltScore(){ return lt.ans.filter((a,i)=>a===lt.cur.q[i].ans).length; }
 function ltMyTalks(){ return (S.myTalks||[]).map(ltFromTalk); }
@@ -256,9 +332,10 @@ function renderListen(head,tabs){
   $('#app').innerHTML=head+tabs+`
   <section class="panel"><div class="panel-h"><h2>How it works</h2><span class="muted small">like a real listening exam</span></div>
     <ol class="ir-key small"><li>Pick a talk. You hear <b>someone speaking</b> — an imam, a teacher, a shopkeeper, a lecturer…</li>
-    <li>Read the questions first, then listen (as many times as you need — the whole talk or one part).</li>
+    <li>Read the questions first, then listen. In <b>Exam</b> mode you hear it twice and answers are marked at the end; in <b>Practice</b> mode replay any part as often as you like.</li>
     <li>Answer in Arabic or English. Afterwards you can see and hear exactly what was said, with every word tappable.</li></ol>
     <label class="small muted" style="display:block;margin-top:10px">Questions in</label><div>${G('ar','العربية')}${G('en','English')}${G('mix','Mixed')}</div>
+    <label class="small muted" style="display:block;margin-top:10px">Mode</label><div><button class="pill ${lt.exam?'on':''}" data-ex="1">🎓 Exam — hear it twice, marked at the end</button><button class="pill ${!lt.exam?'on':''}" data-ex="0">Practice — replay freely, marked as you go</button></div>
     <label class="small muted" style="display:block;margin-top:10px">Level</label><div>${L(0,'All')}${L(1,'●○○ Easy')}${L(2,'●●○ Medium')}${L(3,'●●● Harder')}</div></section>
   <section class="panel"><div class="panel-h"><h2>Talks</h2><span class="muted small">questions in Arabic & English</span></div>
     <div class="dl-grid">${talks.map(card).join('')||'<p class="muted">None at this level.</p>'}</div></section>
@@ -271,6 +348,7 @@ function renderListen(head,tabs){
     <div class="sp-btns" style="flex-wrap:wrap;gap:8px"><button class="ghost" id="ltGenF">🎲 New story — easier</button><button class="ghost" id="ltGenH">🎲 New story — harder</button><button class="ghost" id="ltLib">📚 Random passage from the reading library</button></div></section>`;
   spBindTabs();
   document.querySelectorAll('[data-llv]').forEach(b=>b.onclick=()=>{ lt.lv=+b.dataset.llv; S.ltLv=lt.lv; save(); renderSpeak(); });
+  document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{ lt.exam=b.dataset.ex==='1'; S.ltExam=lt.exam; save(); renderSpeak(); });
   document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{ lt.lang=b.dataset.lg; S.ltLang=lt.lang; save(); renderSpeak(); });
   document.querySelectorAll('[data-talk]').forEach(b=>b.onclick=e=>{
     if(e.target.dataset.ltdel){ e.stopPropagation(); S.myTalks=(S.myTalks||[]).filter(t=>t.id!==e.target.dataset.ltdel); save(); renderSpeak(); return; }
@@ -297,7 +375,7 @@ function renderTalk(head,tabs){
     const qt=L==='ar'?`<div class="ar lt-qa" dir="rtl">${esc(q.qa)}</div>`:`<div class="lt-qe">${esc(q.qe)}</div>`;
     const ol=q.arOpt?'ar':L;
     const opts=q.opts.map((o,k)=>{ const t=ol==='ar'?(o.a||o.e):(o.e||o.a); const isAr=ol==='ar'&&o.a;
-      return `<button class="rc-o ${isAr?'ar':''} ${ans?(k===q.ans?'right':k===a?'wrong':''):''}" data-q="${i}" data-o="${k}" ${ans?'disabled':''}>${esc(t)}</button>`; }).join('');
+      return `<button class="rc-o ${isAr?'ar':''} ${ans?(k===q.ans?'right':k===a?'wrong':''):(lt.pick[i]===k?'picked':'')}" data-q="${i}" data-o="${k}" ${ans?'disabled':''}>${esc(t)}</button>`; }).join('');
     const fb=ans?`<div class="lt-fb ${ok?'ok':'no'}">${ok?'✓ Correct':'✗ Not quite'}${q.pt!=null?` · <button class="linkish" data-pt="${q.pt}">🔁 hear part ${q.pt+1} again</button>`:''}${L==='ar'&&q.qe?`<div class="muted small">${esc(q.qe)}</div>`:''}</div>`:'';
     return `<div class="lt-q ${!lt.showQ&&!lt.plays?'lt-hide':''}"><div class="lt-qn">${i+1}</div><div class="lt-qb">${qt}<div class="rc-opts ${q.tf?'tf':''}">${opts}</div>${fb}</div></div>`; }).join('');
   const pct=Math.round(sc/n*100);
@@ -307,28 +385,32 @@ function renderTalk(head,tabs){
     <div class="lt-ctx">${it.who?`<span class="lt-who">${esc(it.who[1])}</span>`:''}${esc(it.ctx||'')}</div>
     ${done||lt.txt?`<div class="ar lt-ti">${esc(it.ti[0])}</div><div class="muted small">${esc(it.ti[1])}</div>`:''}
     <div class="lt-player"><button class="sp-mic" id="ltPlay">▶</button>
-      <div><div class="lt-parts"><span class="muted small">Parts:</span> ${parts}</div>
-      <label class="small"><input type="checkbox" id="ltSlow" ${lt.slow?'checked':''}> 🐢 Slower</label></div></div>
+      ${lt.exam&&!done?'<div class="muted small">🎓 Exam mode</div>':`<div><div class="lt-parts"><span class="muted small">Parts:</span> ${parts}</div>
+      <label class="small"><input type="checkbox" id="ltSlow" ${lt.slow?'checked':''}> 🐢 Slower</label></div>`}</div>
     <p class="muted small" id="ltStat"></p></section>
-  <section class="panel"><div class="panel-h"><h2>Questions</h2><span class="muted small">${lt.ans.filter(a=>a!==null).length} / ${n} answered</span></div>
+  <section class="panel"><div class="panel-h"><h2>Questions</h2><span class="muted small">${(lt.exam&&!done?lt.pick:lt.ans).filter(a=>a!==null).length} / ${n} answered</span></div>
     ${!lt.plays&&!lt.showQ?`<p class="muted small">The questions appear once you start listening. <button class="linkish" id="ltPeek">Show them now</button></p>`:''}
     ${qHTML}
     ${done?`<div class="vq-fb ${pct>=70?'ok':'no'}"><b class="rc-score">${sc} / ${n}</b> — ${pct>=90?'excellent, mā shāʾ Allāh!':pct>=70?'well done.':pct>=50?'good effort — listen to the parts you missed again.':'listen again with the transcript, then try another.'}</div>`:''}
-    <div class="sp-btns" style="flex-wrap:wrap">${!lt.txt?`<button class="ghost" id="ltTxt">${done?'📜 See & hear what was said':'📜 Show transcript (gives the answers away)'}</button>`:''}
+    ${lt.exam&&!done?`<div class="sp-btns"><span style="flex:1"></span><button class="cta" id="ltCheck" ${lt.pick.some(x=>x===null)?'disabled':''}>Check my answers</button></div>`:''}
+    <div class="sp-btns" style="flex-wrap:wrap">${!lt.txt&&!(lt.exam&&!done)?`<button class="ghost" id="ltTxt">${done?'📜 See & hear what was said':'📜 Show transcript (gives the answers away)'}</button>`:''}
       <span style="flex:1"></span>${done?`<button class="ghost" id="ltRetry">↺ Try again</button><button class="cta" id="ltNext">Next talk ›</button>`:''}</div></section>
   ${lt.txt?`<section class="panel"><div class="panel-h"><h2>What was said</h2><span class="muted small">tap any word for its meaning</span></div>${trans}</section>`:''}`;
   spBindTabs(); ltMark();
   $('#ltBack').onclick=()=>{ lsStop(); lt.view='list'; renderSpeak(); };
   $('#ltPlay').onclick=()=>{ if(lt.part>=0){ lsStop(); ltMark(); } else { const first=!lt.plays; ltPlay(0,true); if(first&&!lt.showQ) renderTalkKeep(); } };
   document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>ltPlay(+b.dataset.pt,false));
-  $('#ltSlow').onchange=e=>{ lt.slow=e.target.checked; };
+  if($('#ltSlow')) $('#ltSlow').onchange=e=>{ lt.slow=e.target.checked; };
   if($('#ltPeek')) $('#ltPeek').onclick=()=>{ lt.showQ=true; S.ltShowQ=true; save(); renderTalkKeep(); };
+  const finish=()=>{ it.q.forEach((q,i)=>logReview(lt.ans[i]===q.ans)); const p=Math.round(ltScore()/n*100); S.ltBest=S.ltBest||{}; if(it.src==='talk') S.ltBest[it.id]=Math.max(S.ltBest[it.id]||0,p); S.ltScore=S.ltScore||{n:0,ok:0}; S.ltScore.n+=n; S.ltScore.ok+=ltScore(); save(); };
+  if($('#ltCheck')) $('#ltCheck').onclick=()=>{ lsStop(); lt.ans=[...lt.pick]; finish(); renderSpeak(); scrollTo(0,0); };
   document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.q, k=+b.dataset.o; if(lt.ans[i]!==null) return;
-    lt.ans[i]=k; logReview(k===it.q[i].ans);
-    if(ltDone()){ const p=Math.round(ltScore()/n*100); S.ltBest=S.ltBest||{}; if(it.src==='talk') S.ltBest[it.id]=Math.max(S.ltBest[it.id]||0,p); S.ltScore=S.ltScore||{n:0,ok:0}; S.ltScore.n+=n; S.ltScore.ok+=ltScore(); save(); }
+    if(lt.exam){ lt.pick[i]=k; return renderTalkKeep(); }
+    lt.ans[i]=k;
+    if(ltDone()) finish();
     renderTalkKeep(); });
   if($('#ltTxt')) $('#ltTxt').onclick=()=>{ lt.txt=true; renderTalkKeep(); };
-  if($('#ltRetry')) $('#ltRetry').onclick=()=>{ lsStop(); lt.ans=it.q.map(()=>null); lt.txt=false; lt.plays=0; it.q.forEach(q=>{ if(!q.tf){ const r=q.opts[q.ans]; q.opts=ltShuf(q.opts); q.ans=q.opts.indexOf(r); } }); renderSpeak(); scrollTo(0,0); };
+  if($('#ltRetry')) $('#ltRetry').onclick=()=>{ lsStop(); lt.ans=it.q.map(()=>null); lt.pick=it.q.map(()=>null); lt.txt=false; lt.plays=0; it.q.forEach(q=>{ if(!q.tf){ const r=q.opts[q.ans]; q.opts=ltShuf(q.opts); q.ans=q.opts.indexOf(r); } }); renderSpeak(); scrollTo(0,0); };
   if($('#ltNext')) $('#ltNext').onclick=()=>{
     if(it.src==='gen') return ltOpen(ltFromGen(makeComprehension({level:it.lv===3?'h':'f'}),it.lv));
     if(it.src==='lib'){ const L=(window.LIB||[]).filter(x=>x.p&&x.q&&x.q.length); return ltOpen(ltFromLib(L[Math.floor(Math.random()*L.length)])); }

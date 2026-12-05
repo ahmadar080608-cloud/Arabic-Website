@@ -143,9 +143,9 @@ async function dialogue(topic, lv) {
 }
 
 // ---------- listening talks: one person speaking, with questions in Arabic and English ----------
-const TALK_LV = { 1: "Easy: 3 short parts of 1–2 simple sentences each, present tense, very common words",
-                  2: "Medium: 3 parts of 2–3 sentences each, past/present/future, everyday vocabulary",
-                  3: "Harder: 3–4 parts of 2–4 sentences each, connectors and richer vocabulary, like a short lecture or khutbah" };
+const TALK_LV = { 1: "Easy: 3 parts of 2 sentences each, mostly present tense, common words",
+                  2: "Medium: 4 parts of 2–3 sentences each, past/present/future, everyday and Islamic vocabulary",
+                  3: "Harder: 4–5 parts of 3–4 sentences each, connectors (لَكِنَّ، بَلْ، إِلَّا أَنَّ، بَيْنَمَا), richer vocabulary, like a real lecture, khutbah or news report" };
 function talkPrompt(topic, lv) {
   return `You write LISTENING exercises in Modern Standard Arabic (fuṣḥā) for a UK Muslim student. One person speaks (a monologue: announcement, talk, story, lecture, report, message…); the student listens and answers questions.
 
@@ -156,7 +156,12 @@ Rules:
 - FULL tashkīl on every Arabic word including case endings. Fuṣḥā only. Natural spoken style for that kind of speaker.
 - Each part has a natural English translation.
 - Do NOT quote or invent ḥadīth or Qur'an text; facts about scholars or history must be well-established — if unsure, leave the detail out.
-- 6 questions testing details the listener must actually hear (numbers, times, places, reasons, who did what). Spread them over the parts.
+- 6 or 7 questions that are genuinely hard to answer without understanding the audio:
+  * Build the talk with traps: mention several numbers, times, places and people, and include at least one CHANGE or correction (e.g. "not X but Y", "it was going to be X, now it is Y").
+  * WRONG options must mostly be things that ARE mentioned in the talk but do not answer the question (the old time, the other person, the other place). Never use obviously silly options.
+  * Correct options should PARAPHRASE the talk rather than copy its exact words, so the student cannot just match sounds.
+  * At least 2 questions ask WHY, or what the speaker MEANS / implies, not only what was said.
+  * Spread the questions over all the parts.
 - Every question is given in BOTH Arabic (fully vowelled) and English. Multiple-choice: 1 correct answer + 3 plausible wrong answers, each in Arabic and English. Include 1 or 2 true/false statements.
 - "part" is the 0-based index of the part that contains the answer.
 - Suitable for a Muslim student. If the topic is inappropriate, return only {"error":"short reason"}.
