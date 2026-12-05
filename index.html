@@ -720,6 +720,18 @@ header nav .sm{display:none}
 .qz-ctx{font-size:19px;line-height:1.9;text-align:center;margin:0 0 14px}.qz-ctx mark{background:var(--accent-soft,rgba(224,96,63,.2));color:inherit;border-radius:4px;padding:0 2px}
 .qz-opts{display:grid;gap:8px}.qz-opts .rc-o{text-align:left}.qz-info{text-align:center}
 .qz-score{font-size:46px;font-weight:700;text-align:center;margin:10px 0}.qz-miss{list-style:none;padding:0}.qz-miss li{padding:6px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}.qz-miss .ar{font-size:20px;margin-inline-end:8px}
+.rt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.rt-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;text-align:center}
+.rt-card:hover{border-color:var(--accent)}.rt-card .rt-l{font-size:24px}.rt-card .rt-c{font-size:12px;font-weight:600;color:var(--accent)}
+.rt-card.big{width:100%;padding:16px}.rt-card.big .rt-l{font-size:40px}
+.rt-big{font-size:54px;text-align:center;margin:6px 0}
+.rt-words{list-style:none;padding:0;margin:0}.rt-words li{padding:10px 0;border-bottom:1px solid var(--line)}
+.rt-w{display:flex;align-items:center;gap:8px}.rt-w .ar{font-size:24px}.rt-n{margin-left:auto;font-size:12px;font-weight:600;color:var(--accent)}
+.rt-refs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.rt-refs .ghost{padding:3px 8px;font-size:12px}
+.ir-ay{font-size:26px;line-height:2;text-align:center;margin:14px 0}.ir-w{background:var(--accent-soft,rgba(224,96,63,.2));color:inherit;border-radius:6px;padding:0 4px}
+.ir-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ir-opts .rc-o{text-align:center}.ir-opts .ar{font-size:20px;display:block}
+.ir-key{padding-left:18px}.ir-key li{margin:6px 0}
+@media (max-width:560px){.ir-opts{grid-template-columns:1fr}}
 .q-text .q-en{font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 12px;text-align:right;direction:ltr;padding-left:20%}
 .qn{display:inline-flex;align-items:center;justify-content:center;min-width:1.6em;height:1.6em;padding:0 .3em;border:1.5px solid var(--accent,#e0603f);border-radius:999px;background:none;color:var(--accent,#e0603f);font:inherit;font-size:.6em;cursor:pointer;vertical-align:middle}
 .q-bas{text-align:center;font-size:28px;margin:4px 0 14px}
@@ -735,6 +747,7 @@ header nav .sm{display:none}
     <button data-v="sentences"><span class="lg">Sentence builder</span><span class="sm">Sentences</span></button>
     <button data-v="reading"><span class="lg">Comprehension</span><span class="sm">Reading</span></button>
     <button data-v="verbs"><span class="lg">Verb patterns</span><span class="sm">Verbs</span></button>
+    <button data-v="roots"><span class="lg">Roots &amp; Iʿrāb</span><span class="sm">Roots</span></button>
     <button data-v="browse"><span class="lg">Browse words</span><span class="sm">Words</span></button>
     <button data-v="progress"><span class="lg">Progress</span><span class="sm">Progress</span></button>
     <button class="gear-nav" id="gear"><span>Settings</span></button>
@@ -859,7 +872,7 @@ function go(v){view=v; document.querySelectorAll('#nav button[data-v]').forEach(
 document.querySelectorAll('#nav button[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 
 const LESSONS=[...new Set(CARDS.map(c=>c.ln).filter(n=>n>=1&&n<100))].sort((a,b)=>a-b);
-function render(){ ({home:renderHome,browse:renderBrowse,study:renderStudy,progress:renderProgress,sentences:renderSentences,sentence:renderSentence,reading:renderReading,verbs:()=>renderVerbs(),admin:renderAdmin})[view](); }
+function render(){ ({home:renderHome,browse:renderBrowse,study:renderStudy,progress:renderProgress,sentences:renderSentences,sentence:renderSentence,reading:renderReading,verbs:()=>renderVerbs(),roots:()=>renderRoots(),admin:renderAdmin})[view](); }
 // a short summary saved with each account, so the admin page can show it
 window.getSummary=()=>{ const r=Object.values(S.r||{}), d=S.days||{};
   return {cards:r.length, known:r.filter(x=>(x.ivl||0)>=3).length, reviews:Object.values(d).reduce((a,x)=>a+(x.n||0),0), daysActive:Object.values(d).filter(x=>x.n>0).length,
@@ -1957,6 +1970,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 go('home');
 </script>
 <script src="features.js?v=20261205002046"></script>
+<script src="roots.js?v=202612051105"></script>
 <script type="module" src="account.js?v=202611292351"></script>
 <script type="module" src="ai.js?v=202612031400"></script>
 </body>
