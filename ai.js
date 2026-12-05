@@ -103,5 +103,44 @@ async function write(topic, lv) {
   throw new Error(friendly(last));
 }
 
-window.AIPassage = { write };
+// ---------- speaking dialogues: a short conversation on the student's topic ----------
+const DLG_LV = { 1: "Beginner: very short lines (3–7 words), present tense, the commonest words",
+                 2: "Intermediate: lines of 5–10 words, past/present/future, everyday vocabulary",
+                 3: "Advanced: lines of 7–14 words, connectors and richer vocabulary, still natural speech" };
+function dlgPrompt(topic, lv) {
+  return `You write short spoken dialogues in Modern Standard Arabic (fuṣḥā) for a UK Muslim student practising SPEAKING. The student says the lines of person "b"; the website says the lines of person "a".
+
+SITUATION / TOPIC chosen by the student: """${String(topic).slice(0, 200)}"""
+LEVEL: ${DLG_LV[lv] || DLG_LV[1]}.
+
+Rules:
+- 8 to 12 lines in total, alternating between "a" and "b" (either may start). Natural, polite, realistic conversation for that situation.
+- FULL tashkīl on every word including case endings. Fuṣḥā only, no dialect. Address the student as a man (masculine forms).
+- Islamic greetings and phrases where natural (السَّلَامُ عَلَيْكُمْ، إِنْ شَاءَ اللهُ، جَزَاكَ اللهُ خَيْرًا…). Do NOT quote or invent ḥadīth or Qur'an.
+- Each line has a natural English translation.
+- Give "a" a short role name in English (e.g. "Shopkeeper", "Friend", "Teacher").
+- Content must be suitable for a Muslim student. If the topic is inappropriate, return only {"error":"short reason"}.
+
+Return ONLY JSON: {"title_ar":"…","title_en":"…","a":"Role name","lines":[{"who":"a","ar":"…","en":"…"},{"who":"b","ar":"…","en":"…"}]}`;
+}
+async function dialogue(topic, lv) {
+  let last;
+  for (const name of MODELS) {
+    try {
+      const model = getGenerativeModel(ai, { model: name, generationConfig: { responseMimeType: "application/json", temperature: 1 } });
+      const res = await model.generateContent(dlgPrompt(topic, lv));
+      const j = JSON.parse(res.response.text().trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, ""));
+      if (j.error) throw Object.assign(new Error(j.error), { code: "refused" });
+      const l = (j.lines || []).filter(x => x && (x.who === "a" || x.who === "b") && x.ar && x.en).map(x => [x.who, String(x.ar).trim(), String(x.en).trim()]);
+      if (l.length < 4 || !l.some(x => x[0] === "b") || !l.some(x => x[0] === "a")) throw new Error("The conversation came back incomplete — try again.");
+      return { id: "ai" + Date.now(), lv: +lv || 1, ar: String(j.title_ar || topic), en: String(j.title_en || topic), a: String(j.a || "Partner").slice(0, 30), b: "You", l, ai: 1, topic };
+    } catch (e) {
+      last = e;
+      if (!/not found|404|unsupported|is not available|model/i.test(String(e && e.message))) break;
+    }
+  }
+  throw new Error(friendly(last));
+}
+
+window.AIPassage = { write, dialogue };
 window.dispatchEvent(new Event("aiready"));

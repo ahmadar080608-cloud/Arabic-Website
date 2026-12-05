@@ -51,7 +51,15 @@ function spPool(){
 function spNew(){
   spk.result=null; spk.heard=''; spk.alts=[]; spk.showAns=false; spRecClear();
   if(spk.mode==='ask'){ const q=SP_QUESTIONS[Math.floor(Math.random()*SP_QUESTIONS.length)]; spk.item={ar:q[0],en:q[1],model:q[2]}; return; }
-  const P=spPool(); spk.item=P.length?P[Math.floor(Math.random()*P.length)]:null;
+  spk.recent=spk.recent||[];
+  let it=null;
+  // “Sentences” never runs out: most of them are freshly built by the sentence generator, the rest come from the hand-written list
+  if(spk.src==='sentences'&&window.makeSentence&&Math.random()<.75){
+    const d=[1,1,2,2,3,3,4][Math.floor(Math.random()*7)];
+    for(let k=0;k<5&&!it;k++){ const r=makeSentence({d,ok:()=>true,avoid:new Set(spk.recent)}); if(r) it={ar:r.ar,en:r.en,gen:1}; }
+  }
+  if(!it){ const P=spPool().filter(x=>!spk.recent.includes(x.ar)), Q=P.length?P:spPool(); it=Q.length?Q[Math.floor(Math.random()*Q.length)]:null; }
+  spk.item=it; if(it){ spk.recent.push(it.ar); if(spk.recent.length>40) spk.recent.shift(); }
 }
 function spListen(){
   if(!SR){ toast('Your browser can’t hear speech — use “Record myself” instead (or open the site in Chrome or Safari).'); return; }
@@ -106,7 +114,7 @@ function renderSpeak(){
   const tabs=`<div class="rtabs">${M('say','Say it in Arabic')}${M('read','Read aloud')}${M('ask','Answer questions')}${M('dlg','Dialogues')}</div>`;
   if(spk.mode==='dlg') return renderDialogue(head,tabs);
   $('#app').innerHTML=head+tabs+`
-  ${spk.mode!=='ask'?`<section class="panel sp-set"><label class="small muted">Practise with</label><div>${Sx('phrases','Everyday phrases')}${Sx('sentences','Sentences')}${Sx('mine','Words I’ve studied')}${spk.mode==='read'?Sx('quran','Short āyāt'):''}</div></section>`:''}
+  ${spk.mode!=='ask'?`<section class="panel sp-set"><label class="small muted">Practise with</label><div>${Sx('phrases','Everyday phrases')}${Sx('sentences','Sentences (endless)')}${Sx('mine','Words I’ve studied')}${spk.mode==='read'?Sx('quran','Short āyāt'):''}</div></section>`:''}
   <section class="panel sp">
     <div class="qz-top"><span class="muted small">${{say:'Say this in Arabic',read:'Read this out loud',ask:'Answer this question'}[spk.mode]}</span><span class="muted small">${spk.score.good} / ${spk.score.n} spoken well</span></div>
     ${prompt}
@@ -216,10 +224,13 @@ const DIALOGUES=[
   ['b','النَّحْوُ صَعْبٌ قَلِيلًا، لَكِنَّهُ مُمْتِعٌ.','Grammar is a little hard, but it is enjoyable.'],
   ['a','وَفَّقَكَ اللهُ.','May Allah grant you success.']]}
 ];
-function dlgStart(id){ const D=DIALOGUES.find(d=>d.id===id); spk.dlg={id, i:0, me:spk.dlgMe||'b', res:{}, hide:!!S.dlgHide}; spk.heard=''; spk.result=null; dlgStep(); }
+const dlgAll=()=>DIALOGUES.concat(S.myDlg||[]);
+const dlgFind=id=>dlgAll().find(d=>d.id===id);
+const DLG_IDEAS=['buying a new phone','at the airport','Eid morning','a visit to the dentist','planning a trip to Makkah for ʿUmrah','at the library','renting a flat','a football match with friends','helping in the masjid kitchen','meeting a new student at the academy','at the barber','asking a shaykh about a book to read','shopping at the market','a phone call with a cousin','at the doctor’s','Ramadan iftar at home','getting lost in a new city','at the bank','a job interview','cooking with your mother'];
+function dlgStart(id){ spk.dlg={id, i:0, me:spk.dlgMe||'b', res:{}, hide:!!S.dlgHide}; spk.heard=''; spk.result=null; dlgStep(); }
 // advance: say the other person's lines aloud until it is your turn (or the end)
 function dlgStep(){
-  const g=spk.dlg, D=DIALOGUES.find(d=>d.id===g.id), L=D.l[g.i];
+  const g=spk.dlg, D=dlgFind(g.id), L=D.l[g.i];
   spk.heard=''; spk.result=null; spk.alts=[];
   if(!L){ spk.item=null; renderSpeak(); return; }
   spk.item={ar:L[1],en:L[2]};
@@ -229,12 +240,31 @@ function dlgStep(){
 function renderDialogue(head,tabs){
   const g=spk.dlg;
   if(!g){
-    $('#app').innerHTML=head+tabs+`<section class="panel"><div class="panel-h"><h2>Choose a conversation</h2><span class="muted small">the site plays the other person — you say your lines</span></div>
-      <div class="dl-grid">${DIALOGUES.map(d=>{ const b=(S.dlgBest||{})[d.id]; return `<button class="dl-card" data-dl="${d.id}"><span class="ar dl-t">${d.ar}</span><span>${esc(d.en)}</span><span class="small muted">${'●'.repeat(d.lv)}${'○'.repeat(3-d.lv)} · ${d.l.length} lines${b!=null?` · best ${b}%`:''}</span></button>`; }).join('')}</div></section>`;
+    const card=d=>{ const b=(S.dlgBest||{})[d.id]; return `<div class="dl-cw"><button class="dl-card" data-dl="${d.id}"><span class="ar dl-t">${esc(d.ar)}</span><span>${esc(d.en)}</span><span class="small muted">${'●'.repeat(d.lv)}${'○'.repeat(3-d.lv)} · ${d.l.length} lines${b!=null?` · best ${b}%`:''}${d.ai?' · AI':''}</span></button>${d.ai?`<button class="dl-del" data-del="${d.id}" title="Delete">×</button>`:''}</div>`; };
+    const mine=S.myDlg||[];
+    $('#app').innerHTML=head+tabs+`<section class="panel"><div class="panel-h"><h2>Make a new conversation</h2><span class="muted small">written for you by AI on any topic</span></div>
+      <div class="own-row"><input id="dlTopic" placeholder="e.g. at the airport, buying a phone, Eid morning" maxlength="120" value="${esc(spk.dlTopic||'')}">
+        <select id="dlLv"><option value="1">Beginner</option><option value="2" ${spk.dlLv==2?'selected':''}>Intermediate</option><option value="3" ${spk.dlLv==3?'selected':''}>Advanced</option></select>
+        <button class="cta" id="dlMake" ${spk.dlBusy?'disabled':''}>${spk.dlBusy?'Writing…':'Create'}</button><button class="ghost" id="dlRand" ${spk.dlBusy?'disabled':''}>🎲 Surprise me</button></div>
+      <p class="muted small" style="margin:8px 0 0">AI-written conversations are checked automatically for shape, not by a teacher — if a line looks odd, ask your teacher.</p></section>
+      ${mine.length?`<section class="panel"><div class="panel-h"><h2>Your conversations</h2><span class="muted small">${mine.length}</span></div><div class="dl-grid">${mine.slice().reverse().map(card).join('')}</div></section>`:''}
+      <section class="panel"><div class="panel-h"><h2>Choose a conversation</h2><span class="muted small">the site plays the other person — you say your lines</span></div>
+      <div class="dl-grid">${DIALOGUES.map(card).join('')}</div></section>`;
     document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>dlgStart(b.dataset.dl));
+    document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ if(!confirm('Delete this conversation?')) return; S.myDlg=(S.myDlg||[]).filter(d=>d.id!==b.dataset.del); save(); renderSpeak(); });
+    const make=async topic=>{
+      topic=(topic||'').trim(); if(!topic){ toast('Type a topic first, or tap Surprise me'); $('#dlTopic').focus(); return; }
+      if(!window.AIPassage||!AIPassage.dialogue){ toast('The AI is still loading — try again in a moment'); return; }
+      spk.dlTopic=topic; spk.dlLv=+$('#dlLv').value; spk.dlBusy=true; renderSpeak();
+      try{ const d=await AIPassage.dialogue(topic,spk.dlLv); S.myDlg=(S.myDlg||[]).concat(d).slice(-40); save(); spk.dlBusy=false; spk.dlTopic=''; dlgStart(d.id); }
+      catch(e){ spk.dlBusy=false; renderSpeak(); toast(String(e.message||e)); }
+    };
+    $('#dlMake').onclick=()=>make($('#dlTopic').value);
+    $('#dlTopic').onkeydown=e=>{ if(e.key==='Enter') make($('#dlTopic').value); };
+    $('#dlRand').onclick=()=>{ const t=DLG_IDEAS[Math.floor(Math.random()*DLG_IDEAS.length)]; $('#dlTopic').value=t; make(t); };
     spBindTabs(); return;
   }
-  const D=DIALOGUES.find(d=>d.id===g.id), cur=D.l[g.i], mine=cur&&cur[0]===g.me, R=spk.result;
+  const D=dlgFind(g.id), cur=D.l[g.i], mine=cur&&cur[0]===g.me, R=spk.result;
   const who=r=>r===g.me?'You':D.a;
   const bubble=(L,k)=>{ const me=L[0]===g.me, r=g.res[k];
     return `<div class="dl-row ${me?'me':'them'}"><div class="dl-who small muted">${esc(who(L[0]))}</div><div class="dl-b">
@@ -245,7 +275,7 @@ function renderDialogue(head,tabs){
   $('#app').innerHTML=head+tabs+`<section class="panel dl">
     <div class="bk-top"><button class="ghost" id="dlBack">← All conversations</button><span style="flex:1"></span>
       <button class="pill ${g.hide?'on':''}" id="dlHide">${g.hide?'✓ ':''}Hide my lines</button><button class="pill" id="dlSwap">Swap roles</button></div>
-    <div class="dl-title"><span class="ar">${D.ar}</span> · ${esc(D.en)}</div>
+    <div class="dl-title"><span class="ar">${esc(D.ar)}</span> · ${esc(D.en)}</div>
     <div class="dl-chat">${D.l.slice(0,g.i).map(bubble).join('')}
     ${cur?(mine?`<div class="dl-row me now"><div class="dl-who small muted">You — your turn</div><div class="dl-b">
         ${R?`<div class="ar dl-ar" dir="rtl">${R.T.map((w,i)=>`<span class="sp-${R.marks[i]}">${esc(w)}</span>`).join(' ')}</div>`:(g.hide&&!spk.showAns?`<div class="dl-hidden">Say: <b>${esc(cur[2])}</b></div>`:`<div class="ar dl-ar" dir="rtl">${tapAr(cur[1])}</div>`)}
