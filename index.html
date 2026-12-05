@@ -761,6 +761,7 @@ header nav .sm{display:none}
 .q-bas{text-align:center;font-size:28px;margin:4px 0 14px}
 @media (max-width:560px){.q-text p.ar{font-size:25px}}
 .plsay{border:0;background:none;cursor:pointer;font-size:18px;vertical-align:middle;opacity:.75;padding:0 4px}.plsay:hover{opacity:1}
+@media (max-width:899px){header nav{justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}header nav::-webkit-scrollbar{display:none}header nav button{flex:0 0 auto!important;padding:8px 11px!important;overflow:visible!important;text-overflow:clip!important}}
 </style>
 </head>
 <body>
@@ -893,7 +894,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&g
 const gBadge=g=>g==='m'?`<span class="badge m">Masculine <span class="ar">مُذَكَّر</span></span>`:g==='f'?`<span class="badge f">Feminine <span class="ar">مُؤَنَّث</span></span>`:'';
 let audio=null; function play(src,e){e&&e.stopPropagation(); if(audio)audio.pause(); audio=new Audio(src); audio.play().catch(()=>{});}
 
-function go(v){view=v; document.querySelectorAll('#nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='study'&&b.dataset.v==='home')||(v==='sentence'&&b.dataset.v==='sentences'))); render(); scrollTo(0,0);}
+function go(v){view=v; document.querySelectorAll('#nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='study'&&b.dataset.v==='home')||(v==='sentence'&&b.dataset.v==='sentences'))); render(); scrollTo(0,0); const ob=document.querySelector('#nav button.on'); if(ob&&ob.scrollIntoView) ob.scrollIntoView({inline:'center',block:'nearest'});}
 document.querySelectorAll('#nav button[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 
 const LESSONS=[...new Set(CARDS.map(c=>c.ln).filter(n=>n>=1&&n<100))].sort((a,b)=>a-b);
