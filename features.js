@@ -20,12 +20,12 @@ const TTS = (()=>{
   // two forms of the online voice; Google refuses requests that carry another site's address, so index.html sends none
   const SRC=[q=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+q,
              q=>'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ar&q='+q];
-  function online(parts, rate, my){
+  function online(parts, rate, my, done){
     let i=0, src=0;
     const fail=()=>{ if(my!==gen) return;
       if(src<SRC.length-1){ src++; i--; next(); return; }
       toast('Couldn’t play Arabic audio. Add an Arabic voice to this device: Settings → Read aloud shows how.'); };
-    const next=()=>{ if(my!==gen || i>=parts.length) return;
+    const next=()=>{ if(my!==gen) return; if(i>=parts.length){ done&&done(); return; }
       const a=new Audio(SRC[src](encodeURIComponent(parts[i++]))); audio=a;
       a.playbackRate = Math.max(0.6, Math.min(1, rate+0.1));
       a.onended=next; a.onerror=fail;
@@ -35,13 +35,13 @@ const TTS = (()=>{
   }
   return {
     ok,
-    say(text, rate){
+    say(text, rate, done){
       stop(); const my=gen; rate = rate || S.ttsRate || 0.85;
-      const parts = chunks(clean(text)); if(!parts.length) return;
+      const parts = chunks(clean(text)); if(!parts.length){ done&&done(); return; }
       pick();
       if(ok && voice && S.ttsMode!=='online'){
-        setTimeout(()=>{ if(my!==gen) return; parts.forEach(p=>{ const u=new SpeechSynthesisUtterance(p); u.voice=voice; u.lang=voice.lang; u.rate=rate; speechSynthesis.speak(u); }); }, 60);
-      } else online(parts, rate, my);
+        setTimeout(()=>{ if(my!==gen) return; parts.forEach((p,k)=>{ const u=new SpeechSynthesisUtterance(p); u.voice=voice; u.lang=voice.lang; u.rate=rate; if(k===parts.length-1&&done) u.onend=()=>{ if(my===gen) done(); }; speechSynthesis.speak(u); }); }, 60);
+      } else online(parts, rate, my, done);
     },
     stop,
     voiceName(){ pick(); return voice ? voice.name+' ('+voice.lang+')' : null; },

@@ -142,5 +142,60 @@ async function dialogue(topic, lv) {
   throw new Error(friendly(last));
 }
 
-window.AIPassage = { write, dialogue };
+// ---------- listening talks: one person speaking, with questions in Arabic and English ----------
+const TALK_LV = { 1: "Easy: 3 short parts of 1–2 simple sentences each, present tense, very common words",
+                  2: "Medium: 3 parts of 2–3 sentences each, past/present/future, everyday vocabulary",
+                  3: "Harder: 3–4 parts of 2–4 sentences each, connectors and richer vocabulary, like a short lecture or khutbah" };
+function talkPrompt(topic, lv) {
+  return `You write LISTENING exercises in Modern Standard Arabic (fuṣḥā) for a UK Muslim student. One person speaks (a monologue: announcement, talk, story, lecture, report, message…); the student listens and answers questions.
+
+TOPIC chosen by the student: """${String(topic).slice(0, 200)}"""
+LEVEL: ${TALK_LV[lv] || TALK_LV[2]}.
+
+Rules:
+- FULL tashkīl on every Arabic word including case endings. Fuṣḥā only. Natural spoken style for that kind of speaker.
+- Each part has a natural English translation.
+- Do NOT quote or invent ḥadīth or Qur'an text; facts about scholars or history must be well-established — if unsure, leave the detail out.
+- 6 questions testing details the listener must actually hear (numbers, times, places, reasons, who did what). Spread them over the parts.
+- Every question is given in BOTH Arabic (fully vowelled) and English. Multiple-choice: 1 correct answer + 3 plausible wrong answers, each in Arabic and English. Include 1 or 2 true/false statements.
+- "part" is the 0-based index of the part that contains the answer.
+- Suitable for a Muslim student. If the topic is inappropriate, return only {"error":"short reason"}.
+
+Return ONLY JSON:
+{"title_ar":"…","title_en":"…","speaker_ar":"…","speaker_en":"e.g. A teacher","context_en":"one sentence setting the scene, no answers",
+ "parts":[{"ar":"…","en":"…"}],
+ "questions":[{"kind":"mc","part":0,"q_ar":"…","q_en":"…","answer":{"ar":"…","en":"…"},"wrong":[{"ar":"…","en":"…"},{"ar":"…","en":"…"},{"ar":"…","en":"…"}]},
+              {"kind":"tf","part":1,"q_ar":"statement…","q_en":"statement…","answer":true}]}`;
+}
+async function talk(topic, lv) {
+  let last;
+  for (const name of MODELS) {
+    try {
+      const model = getGenerativeModel(ai, { model: name, generationConfig: { responseMimeType: "application/json", temperature: 1 } });
+      const res = await model.generateContent(talkPrompt(topic, lv));
+      const j = JSON.parse(res.response.text().trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, ""));
+      if (j.error) throw Object.assign(new Error(j.error), { code: "refused" });
+      const p = (j.parts || []).filter(x => x && x.ar && x.en).map(x => [String(x.ar).trim(), String(x.en).trim()]);
+      const n = p.length, q = [];
+      for (const x of j.questions || []) {
+        if (!x || !x.q_ar || !x.q_en) continue;
+        const pt = Math.max(0, Math.min(n - 1, +x.part || 0));
+        if (x.kind === "tf" && typeof x.answer === "boolean") q.push(["t", pt, String(x.q_ar), String(x.q_en), x.answer]);
+        else if (x.kind === "mc" && x.answer && x.answer.ar && x.answer.en && Array.isArray(x.wrong)) {
+          const w = x.wrong.filter(o => o && o.ar && o.en && o.ar !== x.answer.ar).slice(0, 3).map(o => [String(o.ar), String(o.en)]);
+          if (w.length >= 2) q.push(["m", pt, String(x.q_ar), String(x.q_en), [String(x.answer.ar), String(x.answer.en)], ...w]);
+        }
+      }
+      if (n < 2 || q.length < 4) throw new Error("The talk came back incomplete — try again.");
+      return { id: "ai" + Date.now(), lv: +lv || 2, who: [String(j.speaker_ar || "مُتَكَلِّمٌ"), String(j.speaker_en || "A speaker").slice(0, 40)],
+               ctx: String(j.context_en || topic).slice(0, 200), ti: [String(j.title_ar || topic), String(j.title_en || topic)], p, q, ai: 1, topic };
+    } catch (e) {
+      last = e;
+      if (!/not found|404|unsupported|is not available|model/i.test(String(e && e.message))) break;
+    }
+  }
+  throw new Error(friendly(last));
+}
+
+window.AIPassage = { write, dialogue, talk };
 window.dispatchEvent(new Event("aiready"));
