@@ -94,11 +94,11 @@ async function spRecord(){
 function spPlayModel(){ const it=spk.item; if(!it) return;
   if(it.aud){ new Audio(it.aud).play().catch(()=>TTS.say(it.ar)); } else TTS.say(spk.mode==='ask'&&spk.showAns?it.model:it.ar); }
 
-function spBindTabs(){ document.querySelectorAll('[data-spm]').forEach(b=>b.onclick=()=>{ TTS.stop&&TTS.stop(); spk.mode=b.dataset.spm; S.spMode=spk.mode; if(spk.mode!=='read'&&spk.src==='quran') spk.src='phrases'; S.spSrc=spk.src; save(); spk.item=null; spk.dlg=null; spk.result=null; spk.heard=''; renderSpeak(); }); }
+function spBindTabs(){ document.querySelectorAll('[data-spm]').forEach(b=>b.onclick=()=>{ TTS.stop&&TTS.stop(); if(typeof lsStop==='function') lsStop(); spk.mode=b.dataset.spm; S.spMode=spk.mode; if(spk.mode!=='read'&&spk.src==='quran') spk.src='phrases'; S.spSrc=spk.src; save(); spk.item=null; spk.dlg=null; spk.result=null; spk.heard=''; renderSpeak(); }); }
 function renderSpeak(){
-  if(!spk.item&&spk.mode!=='dlg') spNew();
+  if(!spk.item&&spk.mode!=='dlg'&&spk.mode!=='listen') spNew();
   const it=spk.item, R=spk.result;
-  const head=`<div class="pagehead grain g2"><i class="bgl">كلام</i><span class="otag">Speaking</span><div class="ph-ar">تَكَلَّمْ بِالْعَرَبِيَّةِ</div><div class="ph-en">Say it out loud — the site listens and checks every word</div></div>`;
+  const head=`<div class="pagehead grain g2"><i class="bgl">كلام</i><span class="otag">Speaking &amp; Listening</span><div class="ph-ar">${spk.mode==='listen'?'اسْتَمِعْ وَافْهَمْ':'تَكَلَّمْ بِالْعَرَبِيَّةِ'}</div><div class="ph-en">${spk.mode==='listen'?'Hear Arabic first, then show you understood it':'Say it out loud — the site listens and checks every word'}</div></div>`;
   const M=(k,l)=>`<button class="${spk.mode===k?'on':''}" data-spm="${k}">${l}</button>`;
   const Sx=(k,l)=>`<button class="pill ${spk.src===k?'on':''}" data-sps="${k}">${l}</button>`;
   const hide=spk.mode==='say'&&!R&&!spk.showAns;   // in “Say it in Arabic” the Arabic stays hidden until you’ve tried
@@ -111,8 +111,9 @@ function renderSpeak(){
     <div class="sp-score ${R.pct>=80?'ok':R.pct>=50?'mid':'no'}">${R.pct}%</div>
     <p class="small muted" style="text-align:center">${R.pct>=90?'Excellent — mā shāʾ Allāh!':R.pct>=80?'Very good. Listen once more and repeat it.':R.pct>=50?'Getting there — listen to the red words and try again.':'Listen to it first, then say it slowly, word by word.'}
      <br><span class="sp-ok">green</span> = said · <span class="sp-near">orange</span> = nearly · <span class="sp-miss">red</span> = missed</p>`:'';
-  const tabs=`<div class="rtabs">${M('say','Say it in Arabic')}${M('read','Read aloud')}${M('ask','Answer questions')}${M('dlg','Dialogues')}</div>`;
+  const tabs=`<div class="rtabs">${M('say','Say it in Arabic')}${M('read','Read aloud')}${M('ask','Answer questions')}${M('dlg','Dialogues')}${M('listen','👂 Listening')}</div>`;
   if(spk.mode==='dlg') return renderDialogue(head,tabs);
+  if(spk.mode==='listen') return renderListen(head,tabs);
   $('#app').innerHTML=head+tabs+`
   ${spk.mode!=='ask'?`<section class="panel sp-set"><label class="small muted">Practise with</label><div>${Sx('phrases','Everyday phrases')}${Sx('sentences','Sentences (endless)')}${Sx('mine','Words I’ve studied')}${spk.mode==='read'?Sx('quran','Short āyāt'):''}</div></section>`:''}
   <section class="panel sp">
@@ -302,4 +303,84 @@ function renderDialogue(head,tabs){
   if($('#spAgain')) $('#spAgain').onclick=()=>{ spk.result=null; spk.heard=''; renderSpeak(); };
   if($('#dlNext')) $('#dlNext').onclick=()=>{ if(spk.result) g.res[g.i]=spk.result; g.i++; spk.showAns=false; dlgStep(); };
   const n=document.querySelector('.dl-row.now'); if(n) n.scrollIntoView({block:'nearest'});
+}
+
+// ---------- Listening: hear it first, then show you understood ----------
+// Three tasks: pick the Arabic you heard, pick its meaning, or fill the missing word. Phrases and sentences are read by
+// the Arabic voice (or a real recording where the card has one); Qurʾān āyāt use the recitation from the Qurʾān tab.
+let ls={src:S.lsSrc||'phrases', task:S.lsTask||'hear', q:null, pick:null, plays:0, score:S.lsScore||{n:0,ok:0}, au:null};
+const lsShortAyat=()=>{ const out=[]; (window.QURAN||[]).forEach(q=>q.a.forEach((t,i)=>{ const n=t.split(/\s+/).length; if(n>=3&&n<=10) out.push({ar:t,en:`${q.en} ${q.n}:${i+1}`,ref:[q.n,i+1]}); })); return out; };
+function lsPool(){
+  if(ls.src==='quran') return lsShortAyat();
+  if(ls.src==='sentences'){ const out=(window.SENTENCES||[]).map(x=>({ar:x.ar,en:x.en}));
+    if(window.makeSentence) for(let k=0;k<30;k++){ const r=makeSentence({d:1+Math.floor(Math.random()*3),ok:()=>true}); if(r) out.push({ar:r.ar,en:r.en}); }
+    return out; }
+  return CARDS.filter(c=>c.cat==='Common Phrases'&&c.ar).map(c=>({ar:c.ar.split(/\s*\/\s*/)[0],en:c.en,aud:c.aud}));
+}
+const LS_STOP=new Set(['الي','علي','الذي','الذين','التي','هذا','هذه','ذلك','تلك','انما','لكن','حتي','ثم','كان','كانوا','قال','قالوا','عن','من','في','ما','لا','ان','هو','هم','لهم','منهم','عليهم','اليه','فيها','منها','وما','ولا','فلا','انه','انهم','انا','لقد','ولقد','قد','كل','بل']);
+const lsShuffle=a=>{ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function lsNew(){
+  lsStop(); ls.pick=null; ls.plays=0;
+  let P=lsPool(); if(ls.task==='mean'&&ls.src==='quran') ls.task='hear';
+  if(P.length<4){ ls.q=null; return; }
+  ls.recent=ls.recent||[]; const fresh=P.filter(x=>!ls.recent.includes(x.ar)); const it=(fresh.length?fresh:P)[Math.floor(Math.random()*(fresh.length||P.length))];
+  ls.recent.push(it.ar); if(ls.recent.length>30) ls.recent.shift();
+  const n=it.ar.split(/\s+/).length;
+  // distractors of a similar length, from the same sūrah where possible
+  const near=P.filter(x=>x.ar!==it.ar&&spNorm(x.ar)!==spNorm(it.ar)).sort((a,b)=>{
+    const sa=(it.ref&&a.ref&&a.ref[0]===it.ref[0]?-3:0)+Math.abs(a.ar.split(/\s+/).length-n), sb=(it.ref&&b.ref&&b.ref[0]===it.ref[0]?-3:0)+Math.abs(b.ar.split(/\s+/).length-n); return sa-sb+(Math.random()-.5)*2; });
+  if(ls.task==='gap'){
+    const ws=it.ar.split(/\s+/), cand=ws.map((w,i)=>i).filter(i=>spNorm(ws[i]).length>=3&&!LS_STOP.has(spNorm(ws[i])));
+    const gi=cand.length?cand[Math.floor(Math.random()*cand.length)]:0, ans=ws[gi];
+    const others=[...new Set(near.flatMap(x=>x.ar.split(/\s+/)).filter(w=>spNorm(w).length>=3&&!LS_STOP.has(spNorm(w))&&spNorm(w)!==spNorm(ans)).map(w=>w.replace(/[.،؟!:؛«»]/g,'')))];
+    ls.q={it,gi,ans:ans.replace(/[.،؟!:؛«»]/g,''),opts:lsShuffle([ans.replace(/[.،؟!:؛«»]/g,''),...lsShuffle(others).slice(0,3)])};
+  } else if(ls.task==='mean'){
+    const wrong=[...new Set(near.map(x=>x.en).filter(e=>e!==it.en))].slice(0,3);
+    ls.q={it,ans:it.en,opts:lsShuffle([it.en,...wrong])};
+  } else ls.q={it,ans:it.ar,opts:lsShuffle([it.ar,...near.slice(0,3).map(x=>x.ar)])};
+}
+function lsStop(){ if(ls.au){ ls.au.pause(); ls.au=null; } TTS.stop&&TTS.stop(); }
+async function lsPlay(slow){
+  const it=ls.q&&ls.q.it; if(!it) return; lsStop(); ls.plays++;
+  if(it.ref){ const [s,a]=it.ref, T=await qTimes(s); if(!T[a]){ toast('Couldn’t load the recitation — check your internet connection'); return; }
+    const au=new Audio(QREC+String(s).padStart(3,'0')+'.mp3'); ls.au=au; au.playbackRate=slow?.75:1;
+    const st=()=>{ try{ au.currentTime=T[a][0]; }catch(e){} au.play().catch(()=>{}); };
+    au.ontimeupdate=()=>{ if(au.currentTime>=T[a][1]) au.pause(); };
+    if(au.readyState>=1) st(); else au.addEventListener('loadedmetadata',st,{once:true}); return; }
+  if(it.aud&&!slow){ const au=new Audio(it.aud); ls.au=au; au.play().catch(()=>TTS.say(it.ar)); return; }
+  TTS.say(it.ar, slow?.65:undefined);
+}
+function renderListen(head,tabs){
+  if(!ls.q) lsNew();
+  const q=ls.q, done=ls.pick!==null, ok=done&&ls.pick===q.ans;
+  const T=(k,l)=>`<button class="pill ${ls.task===k?'on':''}" data-lt="${k}">${l}</button>`, Sx=(k,l)=>`<button class="pill ${ls.src===k?'on':''}" data-ls="${k}">${l}</button>`;
+  let body='';
+  if(!q) body='<p class="muted">Not enough to practise here — choose another set.</p>';
+  else {
+    const it=q.it;
+    const shown=q.gi!=null?it.ar.split(/\s+/).map((w,i)=>i===q.gi?(done?`<mark class="ir-w">${esc(w)}</mark>`:'<span class="ls-gap">＿＿＿</span>'):esc(w)).join(' '):'';
+    body=`<div class="qz-top"><span class="muted small">${{hear:'Listen — which one did you hear?',mean:'Listen — what does it mean?',gap:'Listen — which word fills the gap?'}[ls.task]}</span><span class="muted small">${ls.score.ok} / ${ls.score.n} right</span></div>
+      <div class="ls-play"><button class="sp-mic" id="lsPlay" title="Play">▶</button><button class="ghost" id="lsSlow">🐢 Slower</button></div>
+      <p class="muted small" style="text-align:center;margin:4px 0 10px">${ls.plays?`Played ${ls.plays}×`:'Tap ▶ to listen — as many times as you need'}</p>
+      ${q.gi!=null?`<p class="ls-text ar" dir="rtl">${shown}</p>`:''}
+      <div class="qz-opts ${ls.task!=='mean'?'ls-ar':''}">${q.opts.map(o=>`<button class="rc-o ${ls.task!=='mean'?'ar':''} ${done?(o===q.ans?'right':o===ls.pick?'wrong':''):''}" data-lo="${esc(o)}" ${done?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+      ${done?`<div class="vq-fb ${ok?'ok':'no'}"><b>${ok?'Correct!':'Not quite.'}</b><div class="ar ls-ans" dir="rtl">${tapAr(it.ar)}</div><div class="small">${esc(it.en)}</div></div>`:''}
+      <div class="sp-btns">${done?`<button class="ghost" id="lsAgain">🔁 Hear it again</button>`:''}<span style="flex:1"></span><button class="${done?'cta':'ghost'}" id="lsNext">${done?'Next ›':'Skip ›'}</button></div>`;
+  }
+  $('#app').innerHTML=head+tabs+`<section class="panel sp-set"><label class="small muted">Task</label><div>${T('hear','What did you hear?')}${ls.src!=='quran'?T('mean','What does it mean?'):''}${T('gap','Fill the gap')}</div>
+    <label class="small muted" style="margin-top:10px;display:block">Listen to</label><div>${Sx('phrases','Everyday phrases')}${Sx('sentences','Sentences (endless)')}${Sx('quran','Qurʾān recitation')}</div></section>
+    <section class="panel sp ls">${body}</section>
+    <section class="panel"><div class="panel-h"><h2>Tips</h2></div><ul class="ir-key small">
+      <li>Listen at least twice before you choose — once for the general idea, once for the details.</li>
+      <li>Use 🐢 Slower when the words run together; then listen once more at normal speed.</li>
+      <li>The Qurʾān recitation is Shaykh Manṣūr al-Sālimī — the same as the Qurʾān tab.</li></ul></section>`;
+  spBindTabs();
+  document.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{ ls.task=b.dataset.lt; S.lsTask=ls.task; save(); lsNew(); renderSpeak(); });
+  document.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{ ls.src=b.dataset.ls; S.lsSrc=ls.src; save(); lsNew(); renderSpeak(); });
+  if(!q) return;
+  $('#lsPlay').onclick=()=>{ lsPlay(false); const p=document.querySelector('.ls-play+p'); if(p) p.textContent=`Played ${ls.plays}×`; };
+  $('#lsSlow').onclick=()=>{ lsPlay(true); const p=document.querySelector('.ls-play+p'); if(p) p.textContent=`Played ${ls.plays}×`; };
+  document.querySelectorAll('[data-lo]').forEach(b=>b.onclick=()=>{ ls.pick=b.dataset.lo; const r=ls.pick===q.ans; ls.score.n++; if(r) ls.score.ok++; S.lsScore=ls.score; save(); logReview(r); renderSpeak(); });
+  if($('#lsAgain')) $('#lsAgain').onclick=()=>lsPlay(false);
+  $('#lsNext').onclick=()=>{ lsNew(); renderSpeak(); setTimeout(()=>lsPlay(false),150); };
 }
