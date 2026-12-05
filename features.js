@@ -193,7 +193,7 @@ function renderJawami(){
 }
 
 // ---------- Qurʾān: al-Fātiḥah and Juzʾ ʿAmma ----------
-let qr={n:null, en:!!S.qEn, playing:null};
+let qr={n:null, en:!!S.qEn, tf:!!S.qTf, playing:null};
 const AR_N=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const qTr={};  // Saheeh International, loaded from api.alquran.cloud when a sūrah is opened
 function qLoadTr(n){
@@ -243,9 +243,11 @@ function renderQuran(){
   if(S.qPos!==q.n||!S.qRead.includes(q.n)){ S.qPos=q.n; if(!S.qRead.includes(q.n)) S.qRead.push(q.n); save(); }
   if(qr.en) qLoadTr(q.n);
   const tr=Array.isArray(qTr[q.n])?qTr[q.n]:null, taf=S.books['tafsir-saadi']&&S.books['tafsir-saadi'].chapters.find(c=>c.id==='ts-'+q.n);
-  const ayat=q.a.map((t,k)=>`<div class="qa" data-a="${k+1}"><p class="ar" dir="rtl">${tapAr(t)} <button class="qn" data-p="${k+1}" title="Play this āyah">${AR_N(k+1)}</button></p>${qr.en&&tr?`<p class="q-en">${k+1}. ${esc(tr[k]||'')}</p>`:''}</div>`).join('');
+  const TG=qr.tf&&taf?qTafGroups(taf):null;
+  if(TG) curGloss=qMergedGloss();
+  const ayat=q.a.map((t,k)=>`<div class="qa" data-a="${k+1}"><p class="ar" dir="rtl">${tapAr(t)} <button class="qn" data-p="${k+1}" title="Play this āyah">${AR_N(k+1)}</button></p>${qr.en&&tr?`<p class="q-en">${k+1}. ${esc(tr[k]||'')}</p>`:''}</div>${TG&&TG[k+1]?`<div class="q-taf"><div class="q-taf-h">تَفْسِيرُ السَّعْدِيِّ <span>· āyāt ${TG[k+1].a}–${k+1}</span></div>${TG[k+1].ps.map(x=>`<p class="ar" dir="rtl">${tapAr(x)}</p>`).join('')}</div>`:''}`).join('');
   $('#app').innerHTML=head+`<section class="panel bk-read"><div class="bk-top"><button class="ghost" id="qBack">← All sūrahs</button><span style="flex:1"></span>
-      <button class="pill" id="qPlay">▶ Play the sūrah</button><button class="pill ${qr.en?'on':''}" id="qE">${qr.en?'✓ ':''}English</button>${taf?'<button class="pill" id="qTaf">Tafsīr al-Saʿdī</button>':''}</div>
+      <button class="pill" id="qPlay">▶ Play the sūrah</button><button class="pill ${qr.en?'on':''}" id="qE">${qr.en?'✓ ':''}English</button>${taf?`<button class="pill ${qr.tf?'on':''}" id="qTf">${qr.tf?'✓ ':''}Saʿdī under each āyah</button><button class="pill" id="qTaf">Tafsīr al-Saʿdī</button>`:''}<button class="pill" id="qQz">🎯 Test this sūrah’s words</button></div>
     <div class="bk-h ar">سُورَةُ ${esc(q.ar)}</div><div class="muted small" style="text-align:center;margin:-6px 0 10px">${q.n}. ${esc(q.en)} · ${q.a.length} āyāt</div>
     ${q.n!==1?`<div class="q-bas ar">${tapAr('بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ')}</div>`:''}
     <div class="q-text">${ayat}</div>
@@ -255,6 +257,8 @@ function renderQuran(){
   $('#qBack').onclick=()=>{ qStop(); qr.n=null; renderQuran(); };
   $('#qPlay').onclick=()=>{ if(qr.playing&&qr.playing.all){ qStop(); renderQuranBtn(); } else qPlay(q.n,1,true); };
   $('#qE').onclick=()=>{ qr.en=!qr.en; S.qEn=qr.en; save(); const y=scrollY; renderQuran(); scrollTo(0,y); };
+  if(taf) $('#qTf').onclick=()=>{ qr.tf=!qr.tf; S.qTf=qr.tf; save(); const y=scrollY; renderQuran(); scrollTo(0,y); };
+  $('#qQz').onclick=()=>{ qStop(); qzStart(q); };
   if(taf) $('#qTaf').onclick=()=>{ qStop(); rc.tab='b'; bk.h=false; bk.book='tafsir-saadi'; bk.ch='ts-'+q.n; bk.q=q.n; renderReading(); scrollTo(0,0); };
   document.querySelectorAll('.qn').forEach(b=>b.onclick=e=>{ e.stopPropagation(); qPlay(q.n,+b.dataset.p,false); });
   if(prev) $('#qP').onclick=()=>{ qStop(); qr.n=prev.n; renderQuran(); scrollTo(0,0); };
@@ -331,3 +335,80 @@ function phFromSelection(){
 }
 document.addEventListener('mouseup',e=>{ if(e.target.closest('#wpop')) return; setTimeout(phFromSelection,10); });
 document.addEventListener('selectionchange',()=>{ if(!('ontouchstart' in window)) return; clearTimeout(phSelT); phSelT=setTimeout(phFromSelection,700); });
+
+
+// ---------- al-Saʿdī under each āyah ----------
+// The tafsīr chapter is a list of blocks; a group starts with a block like "(١–١١) ﴿…﴾" and its
+// commentary is every paragraph after it up to the next group. Returns {lastAyah: {a: firstAyah, ps: [paragraphs]}}.
+const qFromAr=d=>+String(d).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+function qTafGroups(ch){
+  if(ch.__g) return ch.__g;
+  const out={}; let cur=null;
+  for(const b of ch.blocks){
+    const t=b.p; if(t==null) continue;
+    const m=t.match(/^\(([٠-٩]+)(?:\s*[–-]\s*([٠-٩]+))?\)\s*﴿/);
+    if(m){ const a=qFromAr(m[1]), z=m[2]?qFromAr(m[2]):a; cur={a,ps:[]}; out[z]=cur; continue; }
+    if(cur) cur.ps.push(t);
+  }
+  Object.defineProperty(ch,'__g',{value:out,enumerable:false});
+  return out;
+}
+let qMG=null;
+function qMergedGloss(){
+  const b=S.books['tafsir-saadi'], g=(b&&b.gloss)||{};
+  if(qMG&&qMG.src===g) return qMG.g;
+  qMG={src:g,g:Object.assign({},g,window.QURAN_GLOSS||{})}; return qMG.g;
+}
+
+// ---------- test the words of a sūrah ----------
+// Ten words from the sūrah's own glossary: pick the meaning from four. Words you miss can go straight into your flashcards.
+let qz=null;
+const QZ_SKIP=/particle|pronoun|letter|demonstrative|oath/i;
+function qzStart(q){
+  const G=window.QURAN_GLOSS||{}, seen=new Set(), pool=[];
+  q.a.forEach((t,k)=>t.split(/\s+/).forEach(w0=>{
+    const w=w0.replace(/[،.:!؟?؛«»"()﴿﴾–—…\[\]]/g,''); if(!w) return;
+    const n=/^[وف]َ/.test(w)?2:/^[وف]/.test(w)?1:0;
+    const key=G[w]?w:(n&&G[w.slice(n)]?w.slice(n):null); if(!key) return;
+    const g=G[key], plain=stripT(key); if(seen.has(plain)||QZ_SKIP.test(g[2]||'')||plain.length<3) return;
+    seen.add(plain); pool.push({ar:key,en:g[0],root:g[1],form:g[2],ay:k+1,ctx:t});
+  }));
+  if(pool.length<4){ toast('Not enough words in this sūrah’s glossary yet'); return; }
+  const qs=shuffle(pool.slice()).slice(0,10).map(x=>{
+    const wrong=shuffle(pool.filter(y=>y.en!==x.en).map(y=>y.en).filter((v,i,a)=>a.indexOf(v)===i)).slice(0,3);
+    return {...x,opts:shuffle([x.en,...wrong])};
+  });
+  qz={n:q.n,name:q.en,qs,i:0,pick:null,right:0,missed:[]};
+  qzRender();
+}
+function qzRender(){
+  const z=qz, x=z.qs[z.i], done=z.i>=z.qs.length;
+  const head=`<div class="pagehead grain g1"><i class="bgl">اختبار</i><span class="otag">Word test</span><div class="ph-ar">كَلِمَاتُ السُّورَةِ</div><div class="ph-en">${esc(z.name)} — choose the meaning of each word</div></div>`;
+  if(done){
+    const pct=Math.round(100*z.right/z.qs.length);
+    $('#app').innerHTML=head+`<section class="panel qz"><div class="qz-score">${z.right} / ${z.qs.length}</div>
+      <p class="muted" style="text-align:center">${pct===100?'Full marks, mā shāʾ Allāh!':pct>=70?'Well done — review the ones you missed.':'Keep going — these words come back again and again in the Qurʾān.'}</p>
+      ${z.missed.length?`<h3>Words to review</h3><ul class="qz-miss">${z.missed.map(m=>`<li><b class="ar">${esc(m.ar)}</b> <span>${esc(m.en)}</span> <span class="muted small">${esc(m.root||'')} · ${esc(m.form||'')} · āyah ${m.ay}</span></li>`).join('')}</ul>
+      <button class="cta" id="qzAdd">＋ Add these ${z.missed.length} to my flashcards</button>`:''}
+      <div class="rpt-b"><button class="ghost" id="qzBack">‹ Back to the sūrah</button><span style="flex:1"></span><button class="cta" id="qzAgain">New test</button></div></section>`;
+    $('#qzBack').onclick=()=>{ qz=null; renderQuran(); scrollTo(0,0); };
+    $('#qzAgain').onclick=()=>{ const q=(window.QURAN||[]).find(s=>s.n===z.n); qzStart(q); scrollTo(0,0); };
+    if($('#qzAdd')) $('#qzAdd').onclick=()=>{
+      const now=Date.now(); let k=0, dup=0;
+      z.missed.forEach(m=>{ if(inDeck(m.ar)){ dup++; return; }
+        const c={en:m.en, ar:m.ar, pl:'', g:'', cat:/verb/i.test(m.form||'')?'Verbs':'My Words', ctx:m.ctx, at:0, mine:1, lesson:'Added from reading', ln:100, tr:'', id:String(now+k++)};
+        S.mine[c.id]={...c,t:now}; });
+      save(); loadMine(); $('#qzAdd').disabled=true;
+      toast(k?`Added ${k} card${k>1?'s':''} to your flashcards${dup?` (${dup} already there)`:''}`:'They’re already in your flashcards');
+    };
+    return;
+  }
+  const ctx=x.ctx.split(/(\s+)/).map(w=>w.replace(/[﴿﴾]/g,'')===x.ar||stripT(w).endsWith(stripT(x.ar))&&stripT(w).length-stripT(x.ar).length<=2?`<mark>${esc(w)}</mark>`:esc(w)).join('');
+  $('#app').innerHTML=head+`<section class="panel qz"><div class="qz-top"><span class="muted small">Word ${z.i+1} of ${z.qs.length}</span><span class="muted small">${z.right} right</span></div>
+    <div class="qz-w ar">${esc(x.ar)}</div><p class="qz-ctx ar" dir="rtl">${ctx} <span class="muted">(${AR_N(x.ay)})</span></p>
+    <div class="qz-opts">${x.opts.map(o=>`<button class="rc-o ${z.pick?(o===x.en?'right':o===z.pick?'wrong':''):''}" data-o="${esc(o)}" ${z.pick?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+    ${z.pick?`<p class="muted small qz-info">Root ${esc(x.root||'—')} · ${esc(x.form||'')}</p><div class="rpt-b"><span style="flex:1"></span><button class="cta" id="qzNext">${z.i+1<z.qs.length?'Next word ›':'See my score'}</button></div>`:`<div class="rpt-b"><button class="ghost" id="qzQuit">‹ Stop</button></div>`}</section>`;
+  document.querySelectorAll('.qz-opts .rc-o').forEach(b=>b.onclick=()=>{ z.pick=b.dataset.o; const ok=z.pick===x.en; if(ok) z.right++; else z.missed.push(x); logReview(ok); qzRender(); });
+  if($('#qzNext')) $('#qzNext').onclick=()=>{ z.i++; z.pick=null; qzRender(); };
+  if($('#qzQuit')) $('#qzQuit').onclick=()=>{ qz=null; renderQuran(); };
+}
