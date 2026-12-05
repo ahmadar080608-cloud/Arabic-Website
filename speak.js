@@ -34,7 +34,7 @@ function spCompare(target,heard){
   const marks=T.map(w=>{ const n=spNorm(w), bare=n.replace(/^(وال|فال|بال|ال|و|ف)/,'');
     let best=null;
     H.forEach((h,i)=>{ if(used.has(i)) return; const hb=h.replace(/^(وال|فال|بال|ال|و|ف)/,'');
-      const d=h===n?0:(hb===bare&&bare.length>1)?0.5:spLev(h,n)<=(n.length>=5?1:0)?1:9;
+      const d=h===n?0:(hb===bare&&bare.length>1)?0.5:spLev(h,n)<=(n.length>=6?2:n.length>=4?1:0)?1:9;
       if(d<9&&(!best||d<best.d)) best={i,d}; });
     if(best){ used.add(best.i); return best.d===0?'ok':'near'; } return 'miss'; });
   const pts=marks.reduce((a,m)=>a+(m==='ok'?1:m==='near'?.6:0),0);
