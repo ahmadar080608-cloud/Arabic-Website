@@ -347,7 +347,9 @@ function qTafGroups(ch){
   for(const b of ch.blocks){
     const t=b.p; if(t==null) continue;
     const m=t.match(/^\(([٠-٩]+)(?:\s*[–-]\s*([٠-٩]+))?\)\s*﴿/);
-    if(m){ const a=qFromAr(m[1]), z=m[2]?qFromAr(m[2]):a; cur={a,ps:[]}; out[z]=cur; continue; }
+    if(m){ const a=qFromAr(m[1]), z=m[2]?qFromAr(m[2]):a; cur={a,ps:[]}; out[z]=cur;
+      const e=t.indexOf('﴾'), rest=e>0?t.slice(e+1).trim():''; if(rest) cur.ps.push(rest);   // commentary written straight after the āyāt
+      continue; }
     if(cur) cur.ps.push(t);
   }
   Object.defineProperty(ch,'__g',{value:out,enumerable:false});
