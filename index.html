@@ -720,6 +720,15 @@ header nav .sm{display:none}
 .qz-ctx{font-size:19px;line-height:1.9;text-align:center;margin:0 0 14px}.qz-ctx mark{background:var(--accent-soft,rgba(224,96,63,.2));color:inherit;border-radius:4px;padding:0 2px}
 .qz-opts{display:grid;gap:8px}.qz-opts .rc-o{text-align:left}.qz-info{text-align:center}
 .qz-score{font-size:46px;font-weight:700;text-align:center;margin:10px 0}.qz-miss{list-style:none;padding:0}.qz-miss li{padding:6px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}.qz-miss .ar{font-size:20px;margin-inline-end:8px}
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.dl-card{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;padding:14px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;color:inherit}.dl-card:hover{border-color:var(--accent)}.dl-t{font-size:24px}
+.dl-title{text-align:center;margin:8px 0 12px;font-weight:600}.dl-title .ar{font-size:22px}
+.dl-chat{display:flex;flex-direction:column;gap:10px}
+.dl-row{display:flex;flex-direction:column;max-width:85%}.dl-row.them{align-self:flex-end;align-items:flex-end}.dl-row.me{align-self:flex-start;align-items:flex-start}
+.dl-b{position:relative;padding:10px 14px 8px;border-radius:16px;background:var(--card2,rgba(127,127,127,.1))}.dl-row.me .dl-b{background:var(--accent-soft,rgba(224,96,63,.14))}
+.dl-row.now .dl-b{outline:2px solid var(--accent,#e0603f)}
+.dl-ar{font-size:22px;line-height:1.8}.dl-say{position:absolute;top:4px;left:-34px;border:0;background:none;cursor:pointer;font-size:16px}.dl-row.me .dl-say{left:auto;right:-34px}
+.dl-hidden{padding:4px 0}.dl-end{margin-top:14px}
 .sp-en{text-align:center}.sp-en.big{font-size:22px;font-weight:600;margin:10px 0}
 .sp-p{font-size:30px;line-height:1.8;text-align:center;margin:8px 0}.sp-hide{font-size:16px;color:var(--muted);letter-spacing:.1em}
 .sp-tip{text-align:center}.sp-model{font-size:20px}
@@ -1983,7 +1992,7 @@ go('home');
 </script>
 <script src="features.js?v=202612051217"></script>
 <script src="roots.js?v=202612051105"></script>
-<script src="speak.js?v=20261205121859"></script>
+<script src="speak.js?v=20261205170451"></script>
 <script type="module" src="account.js?v=202611292351"></script>
 <script type="module" src="ai.js?v=202612031400"></script>
 </body>

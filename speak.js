@@ -86,8 +86,9 @@ async function spRecord(){
 function spPlayModel(){ const it=spk.item; if(!it) return;
   if(it.aud){ new Audio(it.aud).play().catch(()=>TTS.say(it.ar)); } else TTS.say(spk.mode==='ask'&&spk.showAns?it.model:it.ar); }
 
+function spBindTabs(){ document.querySelectorAll('[data-spm]').forEach(b=>b.onclick=()=>{ TTS.stop&&TTS.stop(); spk.mode=b.dataset.spm; S.spMode=spk.mode; if(spk.mode!=='read'&&spk.src==='quran') spk.src='phrases'; S.spSrc=spk.src; save(); spk.item=null; spk.dlg=null; spk.result=null; spk.heard=''; renderSpeak(); }); }
 function renderSpeak(){
-  if(!spk.item) spNew();
+  if(!spk.item&&spk.mode!=='dlg') spNew();
   const it=spk.item, R=spk.result;
   const head=`<div class="pagehead grain g2"><i class="bgl">كلام</i><span class="otag">Speaking</span><div class="ph-ar">تَكَلَّمْ بِالْعَرَبِيَّةِ</div><div class="ph-en">Say it out loud — the site listens and checks every word</div></div>`;
   const M=(k,l)=>`<button class="${spk.mode===k?'on':''}" data-spm="${k}">${l}</button>`;
@@ -102,7 +103,9 @@ function renderSpeak(){
     <div class="sp-score ${R.pct>=80?'ok':R.pct>=50?'mid':'no'}">${R.pct}%</div>
     <p class="small muted" style="text-align:center">${R.pct>=90?'Excellent — mā shāʾ Allāh!':R.pct>=80?'Very good. Listen once more and repeat it.':R.pct>=50?'Getting there — listen to the red words and try again.':'Listen to it first, then say it slowly, word by word.'}
      <br><span class="sp-ok">green</span> = said · <span class="sp-near">orange</span> = nearly · <span class="sp-miss">red</span> = missed</p>`:'';
-  $('#app').innerHTML=head+`<div class="rtabs">${M('say','Say it in Arabic')}${M('read','Read aloud')}${M('ask','Answer questions')}</div>
+  const tabs=`<div class="rtabs">${M('say','Say it in Arabic')}${M('read','Read aloud')}${M('ask','Answer questions')}${M('dlg','Dialogues')}</div>`;
+  if(spk.mode==='dlg') return renderDialogue(head,tabs);
+  $('#app').innerHTML=head+tabs+`
   ${spk.mode!=='ask'?`<section class="panel sp-set"><label class="small muted">Practise with</label><div>${Sx('phrases','Everyday phrases')}${Sx('sentences','Sentences')}${Sx('mine','Words I’ve studied')}${spk.mode==='read'?Sx('quran','Short āyāt'):''}</div></section>`:''}
   <section class="panel sp">
     <div class="qz-top"><span class="muted small">${{say:'Say this in Arabic',read:'Read this out loud',ask:'Answer this question'}[spk.mode]}</span><span class="muted small">${spk.score.good} / ${spk.score.n} spoken well</span></div>
@@ -125,7 +128,7 @@ function renderSpeak(){
     <li>Pronounce the last vowel of each word — the app ignores vowels when it checks, but your teacher won’t!</li>
     <li>Use <b>Record myself</b> to hear your own ḥ / ʿ / q / ḍ against the model audio.</li>
     <li>Speech recognition works best in Chrome (Android, computer) and Safari (iPhone). Allow the microphone when asked.</li></ul></section>`;
-  document.querySelectorAll('[data-spm]').forEach(b=>b.onclick=()=>{ spk.mode=b.dataset.spm; S.spMode=spk.mode; if(spk.mode!=='read'&&spk.src==='quran') spk.src='phrases'; S.spSrc=spk.src; save(); spk.item=null; renderSpeak(); });
+  spBindTabs();
   document.querySelectorAll('[data-sps]').forEach(b=>b.onclick=()=>{ spk.src=b.dataset.sps; S.spSrc=spk.src; save(); spk.item=null; renderSpeak(); });
   $('#spMic').onclick=spListen;
   $('#spNext').onclick=()=>{ spNew(); renderSpeak(); };
@@ -134,4 +137,139 @@ function renderSpeak(){
   if($('#spReveal')) $('#spReveal').onclick=()=>{ spk.showAns=true; renderSpeak(); };
   if($('#spModel')) $('#spModel').onclick=()=>{ spk.showAns=true; renderSpeak(); };
   if($('#spAgain')) $('#spAgain').onclick=()=>{ spk.result=null; spk.heard=''; renderSpeak(); };
+}
+
+// ---------- Dialogues: act out a conversation — the site says the other person's lines, you say yours ----------
+const DIALOGUES=[
+ {id:'meet',lv:1,ar:'التَّعَارُفُ',en:'Getting to know someone',a:'Yūsuf',b:'You',l:[
+  ['a','السَّلَامُ عَلَيْكُمْ.','Peace be upon you.'],
+  ['b','وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ.','And upon you be peace and the mercy of Allah.'],
+  ['a','مَا اسْمُكَ؟','What is your name?'],
+  ['b','اسْمِي أَحْمَدُ. وَمَا اسْمُكَ أَنْتَ؟','My name is Aḥmad. And what is your name?'],
+  ['a','اسْمِي يُوسُفُ. مِنْ أَيْنَ أَنْتَ؟','My name is Yūsuf. Where are you from?'],
+  ['b','أَنَا مِنْ لَنْدَنَ. وَأَنْتَ؟','I am from London. And you?'],
+  ['a','أَنَا مِنْ مِصْرَ. تَشَرَّفْتُ بِمَعْرِفَتِكَ.','I am from Egypt. I am honoured to know you.'],
+  ['b','وَأَنَا أَيْضًا، بَارَكَ اللهُ فِيكَ.','Me too, may Allah bless you.']]},
+ {id:'masjid',lv:1,ar:'فِي الْمَسْجِدِ',en:'At the masjid',a:'Brother',b:'You',l:[
+  ['b','مَتَى صَلَاةُ الْعِشَاءِ الْيَوْمَ؟','When is the ʿIshāʾ prayer today?'],
+  ['a','صَلَاةُ الْعِشَاءِ فِي السَّاعَةِ السَّابِعَةِ.','The ʿIshāʾ prayer is at seven o’clock.'],
+  ['b','هَلْ هُنَاكَ دَرْسٌ بَعْدَ الصَّلَاةِ؟','Is there a lesson after the prayer?'],
+  ['a','نَعَمْ، هُنَاكَ دَرْسٌ فِي التَّفْسِيرِ.','Yes, there is a lesson in tafsīr.'],
+  ['b','مَنِ الشَّيْخُ الَّذِي يُدَرِّسُ؟','Who is the shaykh who teaches?'],
+  ['a','الشَّيْخُ عَبْدُ اللهِ، وَهُوَ يَشْرَحُ تَفْسِيرَ السَّعْدِيِّ.','Shaykh ʿAbdullāh — he explains Tafsīr al-Saʿdī.'],
+  ['b','مَا شَاءَ اللهُ! سَأَحْضُرُ مَعَكَ إِنْ شَاءَ اللهُ.','Mā shāʾ Allāh! I will attend with you, in shāʾ Allāh.'],
+  ['a','جَزَاكَ اللهُ خَيْرًا.','May Allah reward you with good.']]},
+ {id:'class',lv:2,ar:'فِي الْفَصْلِ',en:'In Arabic class',a:'Teacher',b:'You',l:[
+  ['a','هَلْ حَفِظْتَ الْكَلِمَاتِ الْجَدِيدَةَ؟','Have you memorised the new words?'],
+  ['b','نَعَمْ يَا أُسْتَاذُ، حَفِظْتُهَا أَمْسِ.','Yes, teacher, I memorised them yesterday.'],
+  ['a','مَا مَعْنَى كَلِمَةِ «مَكْتَبَةٌ»؟','What does the word “maktabah” mean?'],
+  ['b','مَعْنَاهَا مَكَانُ الْكُتُبِ.','It means the place of books.'],
+  ['a','أَحْسَنْتَ! وَمَا جَمْعُ «كِتَابٌ»؟','Well done! And what is the plural of “kitāb”?'],
+  ['b','جَمْعُهُ «كُتُبٌ».','Its plural is “kutub”.'],
+  ['a','مُمْتَازٌ. لَا تَنْسَ الْوَاجِبَ لِلْغَدِ.','Excellent. Don’t forget the homework for tomorrow.'],
+  ['b','إِنْ شَاءَ اللهُ، لَنْ أَنْسَاهُ.','In shāʾ Allāh, I won’t forget it.']]},
+ {id:'books',lv:2,ar:'فِي الْمَكْتَبَةِ',en:'At the bookshop',a:'Bookseller',b:'You',l:[
+  ['a','أَهْلًا وَسَهْلًا، كَيْفَ أُسَاعِدُكَ؟','Welcome, how can I help you?'],
+  ['b','أُرِيدُ كِتَابًا فِي النَّحْوِ لِلْمُبْتَدِئِينَ.','I want a book on grammar for beginners.'],
+  ['a','عِنْدَنَا «الْآجُرُّومِيَّةُ» وَشَرْحُهَا.','We have al-Ājurrūmiyyah and its commentary.'],
+  ['b','كَمْ ثَمَنُ هَذَا الْكِتَابِ؟','How much is this book?'],
+  ['a','ثَمَنُهُ عَشَرَةُ جُنَيْهَاتٍ.','It costs ten pounds.'],
+  ['b','هَلْ عِنْدَكُمْ تَفْسِيرُ السَّعْدِيِّ أَيْضًا؟','Do you also have Tafsīr al-Saʿdī?'],
+  ['a','نَعَمْ، هُوَ عَلَى الرَّفِّ هُنَاكَ.','Yes, it is on the shelf over there.'],
+  ['b','سَآخُذُ الْكِتَابَيْنِ، شُكْرًا جَزِيلًا.','I will take both books, thank you very much.'],
+  ['a','عَفْوًا، فِي أَمَانِ اللهِ.','You’re welcome — go in Allah’s protection.']]},
+ {id:'food',lv:2,ar:'فِي الْمَطْعَمِ',en:'At the restaurant',a:'Waiter',b:'You',l:[
+  ['a','مَاذَا تُرِيدُ أَنْ تَأْكُلَ؟','What would you like to eat?'],
+  ['b','أُرِيدُ دَجَاجًا مَعَ الْأَرُزِّ، مِنْ فَضْلِكَ.','I would like chicken with rice, please.'],
+  ['a','وَمَاذَا تَشْرَبُ؟','And what will you drink?'],
+  ['b','كُوبًا مِنَ الشَّايِ بِدُونِ سُكَّرٍ.','A cup of tea without sugar.'],
+  ['a','هَلْ تُرِيدُ شَيْئًا آخَرَ؟','Do you want anything else?'],
+  ['b','لَا، شُكْرًا. كَمِ الْحِسَابُ؟','No, thank you. How much is the bill?'],
+  ['a','الْحِسَابُ خَمْسَةَ عَشَرَ جُنَيْهًا.','The bill is fifteen pounds.'],
+  ['b','تَفَضَّلْ. الطَّعَامُ لَذِيذٌ جِدًّا!','Here you are. The food is very tasty!']]},
+ {id:'way',lv:2,ar:'السُّؤَالُ عَنِ الطَّرِيقِ',en:'Asking the way',a:'Passer-by',b:'You',l:[
+  ['b','عَفْوًا، أَيْنَ الْمَسْجِدُ الْكَبِيرُ؟','Excuse me, where is the big masjid?'],
+  ['a','اذْهَبْ مُسْتَقِيمًا، ثُمَّ خُذِ الشَّارِعَ الثَّانِيَ عَلَى الْيَمِينِ.','Go straight on, then take the second street on the right.'],
+  ['b','هَلْ هُوَ بَعِيدٌ مِنْ هُنَا؟','Is it far from here?'],
+  ['a','لَا، هُوَ قَرِيبٌ، عَلَى بُعْدِ خَمْسِ دَقَائِقَ مَشْيًا.','No, it is near — five minutes’ walk away.'],
+  ['b','وَهَلْ بِجَانِبِهِ مَكْتَبَةٌ؟','And is there a bookshop next to it?'],
+  ['a','نَعَمْ، الْمَكْتَبَةُ أَمَامَ الْمَسْجِدِ.','Yes, the bookshop is in front of the masjid.'],
+  ['b','جَزَاكَ اللهُ خَيْرًا.','May Allah reward you with good.'],
+  ['a','وَإِيَّاكَ.','And you.']]},
+ {id:'sick',lv:3,ar:'عِيَادَةُ الْمَرِيضِ',en:'Visiting a sick friend',a:'Friend',b:'You',l:[
+  ['b','السَّلَامُ عَلَيْكُمْ، كَيْفَ حَالُكَ الْيَوْمَ؟','Peace be upon you, how are you today?'],
+  ['a','وَعَلَيْكُمُ السَّلَامُ، الْحَمْدُ لِلهِ، أَنَا أَحْسَنُ مِنْ أَمْسِ.','And upon you be peace. Praise be to Allah, I am better than yesterday.'],
+  ['b','لَا بَأْسَ، طَهُورٌ إِنْ شَاءَ اللهُ.','No harm — it is a purification, in shāʾ Allāh. (the Prophet’s ﷺ words to the sick)'],
+  ['a','جَزَاكَ اللهُ خَيْرًا عَلَى زِيَارَتِكَ.','May Allah reward you for your visit.'],
+  ['b','هَلْ ذَهَبْتَ إِلَى الطَّبِيبِ؟','Did you go to the doctor?'],
+  ['a','نَعَمْ، أَعْطَانِي دَوَاءً، وَقَالَ: اسْتَرِحْ ثَلَاثَةَ أَيَّامٍ.','Yes, he gave me medicine and said: rest for three days.'],
+  ['b','أَسْأَلُ اللهَ الْعَظِيمَ، رَبَّ الْعَرْشِ الْعَظِيمِ، أَنْ يَشْفِيَكَ.','I ask Allah the Mighty, Lord of the Mighty Throne, to cure you. (a duʿāʾ from the Sunnah)'],
+  ['a','آمِينَ، وَإِيَّاكَ.','Āmīn, and you.']]},
+ {id:'study',lv:3,ar:'عَنْ دِرَاسَةِ الْعَرَبِيَّةِ',en:'Talking about studying Arabic',a:'Friend',b:'You',l:[
+  ['a','لِمَاذَا تَدْرُسُ اللُّغَةَ الْعَرَبِيَّةَ؟','Why do you study Arabic?'],
+  ['b','أَدْرُسُهَا لِأَفْهَمَ الْقُرْآنَ وَالسُّنَّةَ وَكُتُبَ الْعُلَمَاءِ.','I study it to understand the Qurʾān, the Sunnah and the books of the scholars.'],
+  ['a','أَيْنَ تَدْرُسُ؟','Where do you study?'],
+  ['b','أَدْرُسُ فِي أَكَادِيمِيَّةٍ عَلَى الْإِنْتَرْنِتِ.','I study at an academy online.'],
+  ['a','وَكَمْ سَاعَةً تَدْرُسُ كُلَّ يَوْمٍ؟','And how many hours do you study every day?'],
+  ['b','أَدْرُسُ سَاعَةً وَاحِدَةً، وَأُرَاجِعُ الْكَلِمَاتِ بَعْدَ الْفَجْرِ.','I study for one hour, and I revise the words after Fajr.'],
+  ['a','مَا شَاءَ اللهُ! أَيُّ شَيْءٍ أَصْعَبُ عَلَيْكَ فِي الْعَرَبِيَّةِ؟','Mā shāʾ Allāh! What is hardest for you in Arabic?'],
+  ['b','النَّحْوُ صَعْبٌ قَلِيلًا، لَكِنَّهُ مُمْتِعٌ.','Grammar is a little hard, but it is enjoyable.'],
+  ['a','وَفَّقَكَ اللهُ.','May Allah grant you success.']]}
+];
+function dlgStart(id){ const D=DIALOGUES.find(d=>d.id===id); spk.dlg={id, i:0, me:spk.dlgMe||'b', res:{}, hide:!!S.dlgHide}; spk.heard=''; spk.result=null; dlgStep(); }
+// advance: say the other person's lines aloud until it is your turn (or the end)
+function dlgStep(){
+  const g=spk.dlg, D=DIALOGUES.find(d=>d.id===g.id), L=D.l[g.i];
+  spk.heard=''; spk.result=null; spk.alts=[];
+  if(!L){ spk.item=null; renderSpeak(); return; }
+  spk.item={ar:L[1],en:L[2]};
+  renderSpeak();
+  if(L[0]!==g.me) TTS.say(L[1]);
+}
+function renderDialogue(head,tabs){
+  const g=spk.dlg;
+  if(!g){
+    $('#app').innerHTML=head+tabs+`<section class="panel"><div class="panel-h"><h2>Choose a conversation</h2><span class="muted small">the site plays the other person — you say your lines</span></div>
+      <div class="dl-grid">${DIALOGUES.map(d=>{ const b=(S.dlgBest||{})[d.id]; return `<button class="dl-card" data-dl="${d.id}"><span class="ar dl-t">${d.ar}</span><span>${esc(d.en)}</span><span class="small muted">${'●'.repeat(d.lv)}${'○'.repeat(3-d.lv)} · ${d.l.length} lines${b!=null?` · best ${b}%`:''}</span></button>`; }).join('')}</div></section>`;
+    document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>dlgStart(b.dataset.dl));
+    spBindTabs(); return;
+  }
+  const D=DIALOGUES.find(d=>d.id===g.id), cur=D.l[g.i], mine=cur&&cur[0]===g.me, R=spk.result;
+  const who=r=>r===g.me?'You':D.a;
+  const bubble=(L,k)=>{ const me=L[0]===g.me, r=g.res[k];
+    return `<div class="dl-row ${me?'me':'them'}"><div class="dl-who small muted">${esc(who(L[0]))}</div><div class="dl-b">
+      ${r?`<div class="ar dl-ar" dir="rtl">${r.T.map((w,i)=>`<span class="sp-${r.marks[i]}">${esc(w)}</span>`).join(' ')}</div>`:`<div class="ar dl-ar" dir="rtl">${tapAr(L[1])}</div>`}
+      <div class="small muted">${esc(L[2])}${r?` · <b>${r.pct}%</b>`:''}</div><button class="dl-say" data-say="${k}" title="Listen">🔊</button></div></div>`; };
+  const done=!cur, scores=Object.values(g.res).map(r=>r.pct), avg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):0;
+  if(done){ S.dlgBest=S.dlgBest||{}; if(scores.length&&(S.dlgBest[D.id]==null||avg>S.dlgBest[D.id])){ S.dlgBest[D.id]=avg; save(); } }
+  $('#app').innerHTML=head+tabs+`<section class="panel dl">
+    <div class="bk-top"><button class="ghost" id="dlBack">← All conversations</button><span style="flex:1"></span>
+      <button class="pill ${g.hide?'on':''}" id="dlHide">${g.hide?'✓ ':''}Hide my lines</button><button class="pill" id="dlSwap">Swap roles</button></div>
+    <div class="dl-title"><span class="ar">${D.ar}</span> · ${esc(D.en)}</div>
+    <div class="dl-chat">${D.l.slice(0,g.i).map(bubble).join('')}
+    ${cur?(mine?`<div class="dl-row me now"><div class="dl-who small muted">You — your turn</div><div class="dl-b">
+        ${R?`<div class="ar dl-ar" dir="rtl">${R.T.map((w,i)=>`<span class="sp-${R.marks[i]}">${esc(w)}</span>`).join(' ')}</div>`:(g.hide&&!spk.showAns?`<div class="dl-hidden">Say: <b>${esc(cur[2])}</b></div>`:`<div class="ar dl-ar" dir="rtl">${tapAr(cur[1])}</div>`)}
+        ${!(g.hide&&!spk.showAns&&!R)?`<div class="small muted">${esc(cur[2])}</div>`:''}</div></div>`
+      :`<div class="dl-row them now"><div class="dl-who small muted">${esc(who(cur[0]))}</div><div class="dl-b"><div class="ar dl-ar" dir="rtl">${tapAr(cur[1])}</div><div class="small muted">${esc(cur[2])}</div><button class="dl-say" data-say="${g.i}" title="Listen again">🔊</button></div></div>`):''}
+    </div>
+    ${done?`<div class="dl-end"><div class="sp-score ${avg>=80?'ok':avg>=50?'mid':'no'}">${scores.length?avg+'%':'✓'}</div><p class="muted" style="text-align:center">${scores.length?'Conversation finished — your average for your lines.':'Conversation finished.'} ${avg>=80?'Try it again with “Hide my lines”, or swap roles.':'Listen to the lines you missed, then try again.'}</p>
+      <div class="rpt-b" style="justify-content:center"><button class="ghost" id="dlAgain">Again</button><button class="cta" id="dlBack2">Another conversation</button></div></div>`
+    :mine?`<div class="sp-mic-row"><button class="sp-mic ${spk.listening?'on':''}" id="spMic" title="Tap and speak">${spk.listening?'■':'🎤'}</button></div>
+      <p class="sp-heard" id="spHeard" dir="rtl">${esc(spk.heard)||`<span class="muted small" dir="ltr">${SR?(spk.listening?'Listening… speak now':'Tap the microphone and say your line'):'This browser can’t recognise speech — say your line out loud, then tap Continue.'}</span>`}</p>
+      <div class="sp-btns"><button class="ghost" id="dlHear">🔊 Hear my line</button>${g.hide&&!spk.showAns&&!R?`<button class="ghost" id="dlShow">Show the Arabic</button>`:''}${R&&R.pct<80?`<button class="ghost" id="spAgain">Try again</button>`:''}<span style="flex:1"></span><button class="${R?'cta':'ghost'}" id="dlNext">${R?'Continue ›':'Skip ›'}</button></div>`
+    :`<div class="sp-btns"><span class="muted small">Listen, then continue.</span><span style="flex:1"></span><button class="cta" id="dlNext">Continue ›</button></div>`}
+  </section>`;
+  spBindTabs();
+  const back=()=>{ TTS.stop&&TTS.stop(); spk.dlg=null; spk.item=null; renderSpeak(); };
+  $('#dlBack').onclick=back; if($('#dlBack2')) $('#dlBack2').onclick=back;
+  if($('#dlAgain')) $('#dlAgain').onclick=()=>dlgStart(D.id);
+  $('#dlHide').onclick=()=>{ g.hide=!g.hide; S.dlgHide=g.hide; save(); renderSpeak(); };
+  $('#dlSwap').onclick=()=>{ spk.dlgMe=g.me==='a'?'b':'a'; dlgStart(D.id); };
+  document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>TTS.say(D.l[+b.dataset.say][1]));
+  if($('#spMic')) $('#spMic').onclick=spListen;
+  if($('#dlHear')) $('#dlHear').onclick=()=>TTS.say(cur[1]);
+  if($('#dlShow')) $('#dlShow').onclick=()=>{ spk.showAns=true; renderSpeak(); };
+  if($('#spAgain')) $('#spAgain').onclick=()=>{ spk.result=null; spk.heard=''; renderSpeak(); };
+  if($('#dlNext')) $('#dlNext').onclick=()=>{ if(spk.result) g.res[g.i]=spk.result; g.i++; spk.showAns=false; dlgStep(); };
+  const n=document.querySelector('.dl-row.now'); if(n) n.scrollIntoView({block:'nearest'});
 }
