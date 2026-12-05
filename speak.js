@@ -98,7 +98,7 @@ function spBindTabs(){ document.querySelectorAll('[data-spm]').forEach(b=>b.oncl
 function renderSpeak(){
   if(!spk.item&&spk.mode!=='dlg'&&spk.mode!=='listen') spNew();
   const it=spk.item, R=spk.result;
-  const head=`<div class="pagehead grain g2"><i class="bgl">كلام</i><span class="otag">Speaking &amp; Listening</span><div class="ph-ar">${spk.mode==='listen'?'اسْتَمِعْ وَافْهَمْ':'تَكَلَّمْ بِالْعَرَبِيَّةِ'}</div><div class="ph-en">${spk.mode==='listen'?'Hear Arabic first, then show you understood it':'Say it out loud — the site listens and checks every word'}</div></div>`;
+  const head=`<div class="pagehead grain g2"><i class="bgl">كلام</i><span class="otag">Speaking &amp; Listening</span><div class="ph-ar">${spk.mode==='listen'?'اسْتَمِعْ وَافْهَمْ':'تَكَلَّمْ بِالْعَرَبِيَّةِ'}</div><div class="ph-en">${spk.mode==='listen'?'Someone speaks — you answer questions about it':'Say it out loud — the site listens and checks every word'}</div></div>`;
   const M=(k,l)=>`<button class="${spk.mode===k?'on':''}" data-spm="${k}">${l}</button>`;
   const Sx=(k,l)=>`<button class="pill ${spk.src===k?'on':''}" data-sps="${k}">${l}</button>`;
   const hide=spk.mode==='say'&&!R&&!spk.showAns;   // in “Say it in Arabic” the Arabic stays hidden until you’ve tried
