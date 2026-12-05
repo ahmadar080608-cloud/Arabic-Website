@@ -245,10 +245,9 @@ function renderQuran(){
   const tr=Array.isArray(qTr[q.n])?qTr[q.n]:null, taf=S.books['tafsir-saadi']&&S.books['tafsir-saadi'].chapters.find(c=>c.id==='ts-'+q.n);
   const TG=qr.tf&&taf?qTafGroups(taf):null;
   if(TG) curGloss=qMergedGloss();
-  const ayat=q.a.map((t,k)=>`<div class="qa" data-a="${k+1}"><p class="ar" dir="rtl">${qr.mem?qMemAr(t,k):tapAr(t)} <button class="qn" data-p="${k+1}" title="Play this āyah">${AR_N(k+1)}</button></p>${qr.en&&tr?`<p class="q-en">${k+1}. ${esc(tr[k]||'')}</p>`:''}</div>${TG&&TG[k+1]?`<div class="q-taf"><div class="q-taf-h">تَفْسِيرُ السَّعْدِيِّ <span>· āyāt ${TG[k+1].a}–${k+1}</span></div>${TG[k+1].ps.map(x=>`<p class="ar" dir="rtl">${tapAr(x)}</p>`).join('')}</div>`:''}`).join('');
+  const ayat=q.a.map((t,k)=>`<div class="qa" data-a="${k+1}"><p class="ar" dir="rtl">${tapAr(t)} <button class="qn" data-p="${k+1}" title="Play this āyah">${AR_N(k+1)}</button></p>${qr.en&&tr?`<p class="q-en">${k+1}. ${esc(tr[k]||'')}</p>`:''}</div>${TG&&TG[k+1]?`<div class="q-taf"><div class="q-taf-h">تَفْسِيرُ السَّعْدِيِّ <span>· āyāt ${TG[k+1].a}–${k+1}</span></div>${TG[k+1].ps.map(x=>`<p class="ar" dir="rtl">${tapAr(x)}</p>`).join('')}</div>`:''}`).join('');
   $('#app').innerHTML=head+`<section class="panel bk-read"><div class="bk-top"><button class="ghost" id="qBack">← All sūrahs</button><span style="flex:1"></span>
-      <button class="pill" id="qPlay">▶ Play the sūrah</button><button class="pill ${qr.en?'on':''}" id="qE">${qr.en?'✓ ':''}English</button>${taf?`<button class="pill ${qr.tf?'on':''}" id="qTf">${qr.tf?'✓ ':''}Saʿdī under each āyah</button><button class="pill" id="qTaf">Tafsīr al-Saʿdī</button>`:''}<button class="pill" id="qQz">🎯 Test this sūrah’s words</button><button class="pill ${qr.mem?'on':''}" id="qMem">🧠 ${['Memorise','Hide some words','Hide all words'][qr.mem||0]}</button></div>
-    ${qr.mem?`<p class="muted small q-memh">Memorising: words are hidden — recite from memory, then tap a word to check it. Tap 🧠 again for ${qr.mem===1?'all words hidden':'the normal text'}.</p>`:''}
+      <button class="pill" id="qPlay">▶ Play the sūrah</button><button class="pill ${qr.en?'on':''}" id="qE">${qr.en?'✓ ':''}English</button>${taf?`<button class="pill ${qr.tf?'on':''}" id="qTf">${qr.tf?'✓ ':''}Saʿdī under each āyah</button><button class="pill" id="qTaf">Tafsīr al-Saʿdī</button>`:''}<button class="pill" id="qQz">🎯 Test this sūrah’s words</button></div>
     <div class="bk-h ar">سُورَةُ ${esc(q.ar)}</div><div class="muted small" style="text-align:center;margin:-6px 0 10px">${q.n}. ${esc(q.en)} · ${q.a.length} āyāt</div>
     ${q.n!==1?`<div class="q-bas ar">${tapAr('بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ')}</div>`:''}
     <div class="q-text">${ayat}</div>
@@ -259,8 +258,6 @@ function renderQuran(){
   $('#qPlay').onclick=()=>{ if(qr.playing&&qr.playing.all){ qStop(); renderQuranBtn(); } else qPlay(q.n,1,true); };
   $('#qE').onclick=()=>{ qr.en=!qr.en; S.qEn=qr.en; save(); const y=scrollY; renderQuran(); scrollTo(0,y); };
   if(taf) $('#qTf').onclick=()=>{ qr.tf=!qr.tf; S.qTf=qr.tf; save(); const y=scrollY; renderQuran(); scrollTo(0,y); };
-  $('#qMem').onclick=()=>{ qr.mem=((qr.mem||0)+1)%3; const y=scrollY; renderQuran(); scrollTo(0,y); };
-  document.querySelectorAll('.mw').forEach(m=>m.onclick=e=>{ e.stopPropagation(); m.outerHTML=`<span class="tw mw-r">${esc(m.dataset.w)}</span>`; });
   $('#qQz').onclick=()=>{ qStop(); qzStart(q); };
   if(taf) $('#qTaf').onclick=()=>{ qStop(); rc.tab='b'; bk.h=false; bk.book='tafsir-saadi'; bk.ch='ts-'+q.n; bk.q=q.n; renderReading(); scrollTo(0,0); };
   document.querySelectorAll('.qn').forEach(b=>b.onclick=e=>{ e.stopPropagation(); qPlay(q.n,+b.dataset.p,false); });
@@ -418,14 +415,3 @@ function qzRender(){
   if($('#qzQuit')) $('#qzQuit').onclick=()=>{ qz=null; renderQuran(); };
 }
 
-// ---------- memorise (ḥifẓ) mode: hide words, show only the first letter; tap a word to reveal it ----------
-function qMemAr(t,k){
-  let i=0;
-  return t.split(/(\s+)/).map(w=>{
-    if(!/[ء-ي]/.test(w)) return esc(w);
-    const n=i++, hide=qr.mem===2?n>0:(n+k)%2===1;
-    if(!hide) return `<span class="tw">${esc(w)}</span>`;
-    const first=(w.match(/[ء-ي][ً-ْٰ]*/)||[''])[0];
-    return `<span class="mw" data-w="${esc(w)}" title="Tap to reveal">${esc(first)}<span class="mw-d">ـــ</span></span>`;
-  }).join('');
-}

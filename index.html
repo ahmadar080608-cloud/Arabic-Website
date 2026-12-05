@@ -720,8 +720,17 @@ header nav .sm{display:none}
 .qz-ctx{font-size:19px;line-height:1.9;text-align:center;margin:0 0 14px}.qz-ctx mark{background:var(--accent-soft,rgba(224,96,63,.2));color:inherit;border-radius:4px;padding:0 2px}
 .qz-opts{display:grid;gap:8px}.qz-opts .rc-o{text-align:left}.qz-info{text-align:center}
 .qz-score{font-size:46px;font-weight:700;text-align:center;margin:10px 0}.qz-miss{list-style:none;padding:0}.qz-miss li{padding:6px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}.qz-miss .ar{font-size:20px;margin-inline-end:8px}
-.mw{display:inline-block;min-width:2.2em;padding:0 4px;border-bottom:2px dotted var(--accent,#e0603f);color:var(--accent,#e0603f);cursor:pointer;border-radius:4px}.mw:hover{background:var(--accent-soft,rgba(224,96,63,.12))}.mw-d{opacity:.5}.mw-r{background:rgba(46,125,50,.12);border-radius:4px}
-.q-memh{text-align:center;margin:8px 0 0}
+.sp-en{text-align:center}.sp-en.big{font-size:22px;font-weight:600;margin:10px 0}
+.sp-p{font-size:30px;line-height:1.8;text-align:center;margin:8px 0}.sp-hide{font-size:16px;color:var(--muted);letter-spacing:.1em}
+.sp-tip{text-align:center}.sp-model{font-size:20px}
+.sp-mic-row{display:flex;justify-content:center;margin:14px 0 6px}
+.sp-mic{width:78px;height:78px;border-radius:50%;border:0;background:var(--accent,#e0603f);color:#fff;font-size:30px;box-shadow:0 6px 18px rgba(0,0,0,.15);cursor:pointer}
+.sp-mic.on{background:#c62828;animation:spPulse 1.2s infinite}@keyframes spPulse{0%{box-shadow:0 0 0 0 rgba(198,40,40,.5)}100%{box-shadow:0 0 0 18px rgba(198,40,40,0)}}
+.sp-heard{text-align:center;font-size:22px;min-height:1.6em;margin:6px 0}
+.sp-res{font-size:28px;line-height:1.9;text-align:center;margin:6px 0}.sp-ok{color:#2e7d32}.sp-near{color:#e08a00}.sp-miss{color:#c62828;text-decoration:underline dotted}
+.sp-score{font-size:38px;font-weight:700;text-align:center}.sp-score.ok{color:#2e7d32}.sp-score.mid{color:#e08a00}.sp-score.no{color:#c62828}
+.sp-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.sp-audio{height:36px;max-width:100%}
+.sp-set>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .rt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .rt-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;text-align:center}
 .rt-card:hover{border-color:var(--accent)}.rt-card .rt-l{font-size:24px}.rt-card .rt-c{font-size:12px;font-weight:600;color:var(--accent)}
@@ -749,6 +758,7 @@ header nav .sm{display:none}
     <button data-v="sentences"><span class="lg">Sentence builder</span><span class="sm">Sentences</span></button>
     <button data-v="reading"><span class="lg">Comprehension</span><span class="sm">Reading</span></button>
     <button data-v="verbs"><span class="lg">Verb patterns</span><span class="sm">Verbs</span></button>
+    <button data-v="speak"><span class="lg">Speaking</span><span class="sm">Speak</span></button>
     <button data-v="roots"><span class="lg">Roots &amp; Iʿrāb</span><span class="sm">Roots</span></button>
     <button data-v="browse"><span class="lg">Browse words</span><span class="sm">Words</span></button>
     <button data-v="progress"><span class="lg">Progress</span><span class="sm">Progress</span></button>
@@ -874,7 +884,7 @@ function go(v){view=v; document.querySelectorAll('#nav button[data-v]').forEach(
 document.querySelectorAll('#nav button[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
 
 const LESSONS=[...new Set(CARDS.map(c=>c.ln).filter(n=>n>=1&&n<100))].sort((a,b)=>a-b);
-function render(){ ({home:renderHome,browse:renderBrowse,study:renderStudy,progress:renderProgress,sentences:renderSentences,sentence:renderSentence,reading:renderReading,verbs:()=>renderVerbs(),roots:()=>renderRoots(),admin:renderAdmin})[view](); }
+function render(){ ({home:renderHome,browse:renderBrowse,study:renderStudy,progress:renderProgress,sentences:renderSentences,sentence:renderSentence,reading:renderReading,verbs:()=>renderVerbs(),roots:()=>renderRoots(),speak:()=>renderSpeak(),admin:renderAdmin})[view](); }
 // a short summary saved with each account, so the admin page can show it
 window.getSummary=()=>{ const r=Object.values(S.r||{}), d=S.days||{};
   return {cards:r.length, known:r.filter(x=>(x.ivl||0)>=3).length, reviews:Object.values(d).reduce((a,x)=>a+(x.n||0),0), daysActive:Object.values(d).filter(x=>x.n>0).length,
@@ -1971,8 +1981,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 
 go('home');
 </script>
-<script src="features.js?v=20261205110556"></script>
+<script src="features.js?v=202612051217"></script>
 <script src="roots.js?v=202612051105"></script>
+<script src="speak.js?v=202612051217"></script>
 <script type="module" src="account.js?v=202611292351"></script>
 <script type="module" src="ai.js?v=202612031400"></script>
 </body>
