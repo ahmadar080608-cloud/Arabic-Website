@@ -801,7 +801,8 @@ html,body{overflow-x:hidden}
 <script src="dict.js?v=202611292351"></script>
 <script src="lookup.js?v=202611292351"></script>
 <script src="arbain.js?v=202611292351"></script>
-<script src="quran.js?v=202612052117"></script>
+<script src="umdah.js?v=202612062200"></script>
+<script src="quran.js?v=202612062200"></script>
 <script>
 const CARDS = window.CARDS;
 const ORDER = ["People & Family","School & Classroom","Home & Furniture","Kitchen & Table","Food & Drink","Body","Clothes & Accessories","Numbers, Ordinals & Clock","Time & Days","Weather & Seasons","Nature & the Outdoors","Animals & Insects","Transport & Cars","Play & Sport","Post & Mail","Travel & Immigration","Office & Business","Verbs","Verbal Nouns (Maṣdar)","Ism Fāʿil (Doers)","Adjectives","Colours","Pronouns & Pointing Words","Question Words","Prepositions & Particles","Common Phrases","My Words"];
@@ -1712,7 +1713,7 @@ function newBookForm(){
 function renderBooks(){
   const app=$('#app'), T=t=>bk.tash?t:stripT(t);
   const head=bk.h?hadithHead():`<div class="pagehead grain g1"><i class="bgl">كتب</i><span class="otag">My books</span><div class="ph-ar">مَكْتَبَتِي</div><div class="ph-en">Read your books — tap any word for its meaning and root</div></div>${readTabs('b')}`;
-  const books=Object.values(S.books).filter(b=>!['jawami-akhbar','tafsir-saadi'].includes(b.id));  // these two open from the Ḥadīth and Qurʾān tabs
+  const books=Object.values(S.books).filter(b=>!['jawami-akhbar','tafsir-saadi','umdat-ahkam'].includes(b.id));  // these open from the Ḥadīth and Qurʾān tabs
   if(bk.book&&!S.books[bk.book]) bk.book=null;
   if(!bk.book){
     curGloss=null;
@@ -1793,7 +1794,7 @@ function readTabs(on){ const T=(k,l,js)=>`<button class="${on===k?'on':''}" oncl
 function renderReading(){
   if(rc.tab==='q') return renderQuran();
   if(rc.tab==='b') return renderBooks();
-  if(rc.tab==='h') return hd.src==='j'?renderJawami():renderHadith();
+  if(rc.tab==='h') return hd.src==='j'?renderJawami():hd.src==='u'?renderUmdah():renderHadith();
   curGloss=null;
   if(!rc.data) rcNew();
   if(!rc.data) return renderOwnEmpty();
@@ -2006,7 +2007,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 
 go('home');
 </script>
-<script src="features.js?v=1796514527"></script>
+<script src="features.js?v=202612062200"></script>
 <script src="roots.js?v=202612051105"></script>
 <script src="speak.js?v=1796514527"></script>
 <script src="listening.js?v=1796514527"></script>

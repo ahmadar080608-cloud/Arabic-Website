@@ -193,12 +193,21 @@ function renderHadith(){
 
 
 // ---------- Ḥadīth tab: al-Arbaʿīn al-Nawawiyyah and Jawāmiʿ al-Akhbār ----------
+const HD_SRC={n:['الْأَرْبَعُونَ النَّوَوِيَّةُ','Imam al-Nawawī’s Forty Ḥadīth','The Forty (al-Nawawī)'],
+  u:['عُمْدَةُ الْأَحْكَامِ','ʿAbd al-Ghanī al-Maqdisī’s ḥadīth of rulings, all from al-Bukhārī and Muslim','ʿUmdat al-Aḥkām'],
+  j:['جَوَامِعُ الْأَخْبَارِ','Al-Saʿdī’s Jawāmiʿ al-Akhbār, with his commentary','Jawāmiʿ al-Akhbār (al-Saʿdī)']};
 function hadithHead(){
-  const j=hd.src==='j';
-  return `<div class="pagehead grain g2"><i class="bgl">حديث</i><span class="otag">Ḥadīth</span><div class="ph-ar">${j?'جَوَامِعُ الْأَخْبَارِ':'الْأَرْبَعُونَ النَّوَوِيَّةُ'}</div><div class="ph-en">${j?'Al-Saʿdī’s Jawāmiʿ al-Akhbār, with his commentary':'Imam al-Nawawī’s Forty Ḥadīth'}</div></div>${readTabs('h')}
-  <div class="hsw"><button class="pill ${j?'':'on'}" data-hs="n">The Forty (al-Nawawī)</button><button class="pill ${j?'on':''}" data-hs="j">Jawāmiʿ al-Akhbār (al-Saʿdī)</button></div>`;
+  const c=HD_SRC[hd.src]||HD_SRC.n;
+  return `<div class="pagehead grain g2"><i class="bgl">حديث</i><span class="otag">Ḥadīth</span><div class="ph-ar">${c[0]}</div><div class="ph-en">${c[1]}</div></div>${readTabs('h')}
+  <div class="hsw">${Object.entries(HD_SRC).map(([k,v])=>`<button class="pill ${hd.src===k?'on':''}" data-hs="${k}">${v[2]}</button>`).join('')}</div>`;
 }
-function hadithSwitch(){ document.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{ TTS.stop(); hd.src=b.dataset.hs; if(hd.src==='j'){ bk.ch=null; } else { bk.h=false; } renderReading(); scrollTo(0,0); }); }
+function hadithSwitch(){ document.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{ TTS.stop(); hd.src=b.dataset.hs; if(hd.src!=='n'){ bk.ch=null; } else { bk.h=false; } renderReading(); scrollTo(0,0); }); }
+function renderUmdah(){
+  const id='umdat-ahkam';
+  if(window.UMDAH_BOOK) S.books[id]=window.UMDAH_BOOK;
+  if(!S.books[id]){ $('#app').innerHTML=hadithHead()+`<section class="panel"><p class="muted">Couldn’t load ʿUmdat al-Aḥkām — refresh the page.</p></section>`; hadithSwitch(); return; }
+  bk.h=true; bk.book=id; return renderBooks();
+}
 function renderJawami(){
   const id='jawami-akhbar';
   if(S.books[id]){ bk.h=true; bk.book=id; return renderBooks(); }
@@ -208,7 +217,7 @@ function renderJawami(){
   $('#jwU').onclick=async()=>{ await unlockLibrary(); if(S.books[id]) renderReading(); };
 }
 
-// ---------- Qurʾān: al-Fātiḥah and Juzʾ ʿAmma ----------
+// ---------- Qurʾān: all 114 sūrahs ----------
 let qr={n:null, en:!!S.qEn, tf:!!S.qTf, playing:null};
 const AR_N=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const qTr={};  // Saheeh International, loaded from api.alquran.cloud when a sūrah is opened
@@ -265,10 +274,10 @@ function renderQuran(){
   $('#app').innerHTML=head+`<section class="panel bk-read"><div class="bk-top"><button class="ghost" id="qBack">← All sūrahs</button><span style="flex:1"></span>
       <button class="pill" id="qPlay">▶ Play the sūrah</button><button class="pill ${qr.en?'on':''}" id="qE">${qr.en?'✓ ':''}English</button>${taf?`<button class="pill ${qr.tf?'on':''}" id="qTf">${qr.tf?'✓ ':''}Saʿdī under each āyah</button><button class="pill" id="qTaf">Tafsīr al-Saʿdī</button>`:''}<button class="pill" id="qQz">🎯 Test this sūrah’s words</button></div>
     <div class="bk-h ar">سُورَةُ ${esc(q.ar)}</div><div class="muted small" style="text-align:center;margin:-6px 0 10px">${q.n}. ${esc(q.en)} · ${q.a.length} āyāt</div>
-    ${q.n!==1?`<div class="q-bas ar">${tapAr('بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ')}</div>`:''}
+    ${q.n!==1&&q.n!==9?`<div class="q-bas ar">${tapAr('بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ')}</div>`:''}
     <div class="q-text">${ayat}</div>
     ${qr.en&&qTr[q.n]==='loading'?'<p class="muted small">Loading the translation…</p>':''}${qr.en&&qTr[q.n]==='err'?'<p class="muted small">Couldn’t load the translation — check your internet connection.</p>':''}
-    <p class="muted small">Tap any word for its meaning, root and form. To translate several words together, tap the first word → <b>Translate a phrase</b> → tap the last word. Tap an āyah number to hear it. Recitation: Shaykh Manṣūr al-Sālimī. ${qr.en?'Translation: Saheeh International.':''}</p>
+    <p class="muted small">Tap any word for its meaning, root and form. To translate several words together, tap the first word → <b>Translate a phrase</b> → tap the last word. Tap an āyah number to hear it. Recitation: Shaykh Manṣūr al-Sālimī. ${qr.en?'Translation: Saheeh International.':''}${q.src==='tanzil'?' Text: Tanzil Quran Text (Simple), tanzil.net, CC BY 3.0.':''}</p>
     <div class="rpt-b">${prev?`<button class="ghost" id="qP">‹ ${esc(prev.en)}</button>`:''}<span style="flex:1"></span>${next?`<button class="cta" id="qN">Next: ${esc(next.en)} ›</button>`:''}</div></section>`;
   $('#qBack').onclick=()=>{ qStop(); qr.n=null; renderQuran(); };
   $('#qPlay').onclick=()=>{ if(qr.playing&&qr.playing.all){ qStop(); renderQuranBtn(); } else qPlay(q.n,1,true); };
