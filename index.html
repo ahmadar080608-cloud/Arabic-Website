@@ -774,6 +774,7 @@ html,body{overflow-x:hidden}
 @media (max-width:560px){.lt-q .rc-opts{grid-template-columns:1fr}.lt-q .rc-opts.tf{grid-template-columns:repeat(3,1fr)}}
 #sndStop{position:fixed;right:16px;bottom:84px;z-index:50;border:0;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;background:#b3412e;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}#sndStop.on{opacity:1;transform:none;pointer-events:auto}@media (min-width:900px){#sndStop{bottom:24px}}
 .hero-soon{display:block;font-size:13px;font-weight:500;opacity:.75;margin-top:4px}
+.af-dicts{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:rgba(127,127,127,.08);font-size:13px;line-height:1.5}.af-lex{margin-bottom:6px}.af-muk summary{cursor:pointer}.af-muk .ar{font-size:17px;line-height:1.9}.af-muk>div{margin-top:6px}.af-cred{font-size:10.5px;opacity:.6;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -1592,6 +1593,60 @@ function wkTitle(R,form){                                  // the unvowelled “
     default: return /[وي]/.test(b)?a+'ا'+c:/[وي]/.test(c)?a+b+(c==='و'?'ا':'ى'):a+b+c;
   }
 }
+// ---- classical dictionaries, fetched one letter at a time when you add a card ----
+// Lane's Lexicon (Arabic–English, 1863–93; text from the Perseus Digital Library) gives each verb form's maṣdar,
+// the present-tense vowel of form I and the meaning; Mukhtār al-Ṣiḥāḥ (al-Rāzī, d. 666 AH; text from OpenITI) gives the Arabic entry.
+const DICT={};
+const dkey=r=>[...(r||'').replace(/[ً-ْٰ\s]/g,'').replace(/[أإآؤئء]/g,'ء').replace(/ى/g,'ي').replace(/ة/g,'ه')].join(' ');
+function dictFile(name,ch){ const k=name+'/'+ch.codePointAt(0).toString(16).padStart(4,'0');
+  if(!(k in DICT)) DICT[k]=fetch('dict/'+k+'.json?v=1').then(r=>r.ok?r.json():{}).catch(()=>({})); return DICT[k]; }
+async function dictRoot(r){
+  const k=dkey(r), L=k.split(' '); if(L.length<2) return null;
+  const alts=[k], W=x=>x==='و'||x==='ي', sw=x=>x==='و'?'ي':'و';
+  if(W(L[L.length-1])) alts.push([...L.slice(0,-1),sw(L[L.length-1])].join(' '));
+  if(L.length===3&&W(L[1])) alts.push([L[0],sw(L[1]),L[2]].join(' '));
+  const [la,mu]=await Promise.all([dictFile('lane',L[0]),dictFile('mukhtar',L[0])]);
+  let lane=null,muk=null;
+  for(const a of alts){ if(!lane&&la[a]) lane=la[a]; if(!muk&&mu[a]) muk=mu[a]; }
+  return (lane||muk)?{lane,muk,root:k}:null;
+}
+// which verb form (1–10) a past-tense verb is, from its letters and its root
+function formOf(past,r){
+  const R=dkey(r).split(' '); if(R.length!==3) return 0;
+  const sk=unmark(past).replace(/[أإآ]/g,'ا').replace(/ى$/,'ي');
+  const E=x=>x==='ء'?'[ءاؤئ]':x, W=x=>x==='و'||x==='ي';
+  const a=E(R[0]), b=E(R[1]), c=W(R[2])?'[يىاو]':E(R[2]), B=W(R[1])?`(?:${R[1]}|ا)`:b;
+  const T=R[0]==='و'||R[0]==='ت'?null:(/[صضطظ]/.test(R[0])?'ط':/[دذز]/.test(R[0])?'د':'ت');
+  const A8=T?'ا'+a+T:'ات';
+  const tests=[[10,`است${a}${B}${c}?`],[8,`${A8}${B}${c}?`],[7,`ان${a}${B}${c}?`],[6,`ت${a}ا${b}${c}`],[5,`ت${a}${b}${c}?`],[3,`${a}ا${b}${c}`],[4,`ا${a}${B}${c}?`],[1,`${a}${B}${c}?`]];
+  for(const [f,re] of tests) if(new RegExp('^'+re+'$').test(sk)){
+    if(f===1&&sk.length===3&&new RegExp(R[1]+'[\\u064B-\\u0650\\u0652]*\\u0651').test(past)&&R[1]!==R[2]) return 2;
+    return f; }
+  return 0;
+}
+const ROMAN=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
+async function dictFill(g,e){
+  const r=(e&&e.r)||g._root||''; if(!r) return null;
+  const d=await dictRoot(r); g._dict=d; if(!d) return null;
+  const t=s=>(s||'').trim(), stale=k=>!t(g[k])||(g._d&&g._d[k]), mark=k=>{ (g._l=g._l||{})[k]=1; if(g._d) delete g._d[k]; if(g._w) delete g._w[k]; };
+  if(g.kind==='v'&&d.lane&&t(g.past)){
+    const f=formOf(g.past,r), L=f&&d.lane[f];
+    g._lf=f; g._len=(L&&L.en)||'';
+    if(L){
+      if(L.msd&&stale('msd')){ g.msd=L.msd; mark('msd'); }
+      if(f===1&&L.pv){ const c=conjugate(g.past,r,WV[L.pv]); for(const k of ['pres','cmd']) if(c[k]&&stale(k)){ g[k]=c[k]; mark(k); } }
+      if(!t(g.en)&&g._len) g.enHint='Lane: '+g._len.slice(0,70);
+    }
+  }
+  return d;
+}
+function dictPanel(g){
+  const d=g._dict; if(!d) return '';
+  const lane=g.kind==='v'&&d.lane&&g._len?`<div class="af-lex"><b>Lane’s Lexicon</b>${g._lf?` · form ${ROMAN[g._lf]}`:''}: ${esc(g._len)}</div>`:'';
+  const m=d.muk||'';
+  const muk=m?`<details class="af-muk"><summary><b>مُخْتَارُ الصِّحَاحِ</b> <span class="ar" dir="rtl">${esc(m.slice(0,90))}${m.length>90?'…':''}</span></summary><div class="ar" dir="rtl">${esc(m)}</div></details>`:'';
+  return lane||muk?`<div class="af-dicts">${lane}${muk}<p class="af-cred">Lane’s Lexicon text provided by Perseus Digital Library, with funding from The U.S. Department of Education and The Max Planck Society. Mukhtār al-Ṣiḥāḥ from the OpenITI corpus.</p></div>`:'';
+}
 async function wikiFill(g,e,n){
   const got=new Set(), t=s=>(s||'').trim(), mark=k=>{ got.add(k); (g._w=g._w||{})[k]=1; if(g._d) delete g._d[k]; };
   const stale=k=>!t(g[k])||(g._d&&g._d[k]);
@@ -1672,7 +1727,7 @@ function aaLink(g,e){
 }
 function addForm(r,el){
   const g=guessAdd(r,el);
-  const fld=(k,label,ar,ph)=>`<label class="af-f"><span>${label}${g._w&&g._w[k]?' <em class="af-wk">from Wiktionary</em>':g._d&&g._d[k]?' <em class="af-rule">worked out by rule — check</em>':''}</span><input data-f="${k}" ${ar?'class="ar" dir="rtl"':''} value="${esc(g[k])}" placeholder="${esc(ph||'')}"></label>`;
+  const fld=(k,label,ar,ph)=>`<label class="af-f"><span>${label}${g._l&&g._l[k]?' <em class="af-wk">from Lane’s Lexicon</em>':g._w&&g._w[k]?' <em class="af-wk">from Wiktionary</em>':g._d&&g._d[k]?' <em class="af-rule">worked out by rule — check</em>':''}</span><input data-f="${k}" ${ar?'class="ar" dir="rtl"':''} value="${esc(g[k])}" placeholder="${esc(ph||'')}"></label>`;
   const draw=()=>{
     pop.innerHTML=`<button class="wp-x" aria-label="Close">×</button><div class="af">
       <div class="wp-rl">Add to my flashcards</div>
@@ -1681,7 +1736,8 @@ function addForm(r,el){
         <label class="af-f"><span>Gender</span><select data-f="gen"><option value="">—</option><option value="m" ${g.gen==='m'?'selected':''}>Masculine</option><option value="f" ${g.gen==='f'?'selected':''}>Feminine</option></select></label>`
       :`${fld('en','Meaning',0,g.enHint?'to …  ('+g.enHint+')':'to …')}${fld('past','He did (past)',1,'e.g. فَعَلَ')}${fld('pres','He does (present)',1)}${fld('cmd','Do! (command)',1)}${fld('msd','Maṣdar',1)}
         <div class="af-sub">Ism fāʿil — saved as its own card in <b>Ism Fāʿil (Doers)</b></div>${fld('fa','The doer',1,'leave empty to skip')}${fld('faEn','Meaning',0)}`}
-      <p class="af-note">${g._wk==='busy'?'Looking the word up in Wiktionary…':g._wk==='none'?'Wiktionary had nothing more for this word — fill in what’s missing.':'Filled in from the site’s glossaries and Wiktionary. Check the vowels before saving.'}</p>
+      ${dictPanel(g)}
+      <p class="af-note">${g._wk==='busy'?'Looking the word up in Wiktionary and the classical dictionaries…':g._wk==='none'?'Wiktionary had nothing more for this word — fill in what’s missing.':'Filled in from the site’s glossaries, Wiktionary and Lane’s Lexicon. Check the vowels before saving.'}</p>
       <div class="af-dict"><a href="${aaLink(g,ent)}" target="_blank" rel="noopener">Look it up in Hans Wehr &amp; Lane’s Lexicon ↗</a> <span>(opens the root’s page in Arabic Almanac)</span></div>
       <div class="af-ctx"><span class="ctx-l">Where you read it</span><div class="ar" dir="rtl">${ctxHtml(g)}</div></div>
       <div class="af-btns"><button class="af-c">Cancel</button><button class="af-s">Save card</button></div></div>`;
@@ -1695,6 +1751,7 @@ function addForm(r,el){
   const ent=((r&&r.entries)||[])[0]||{}, look=async()=>{
     g._wk='busy'; draw();
     const got=await wikiFill(g,ent,ent.n||'');
+    try{ await dictFill(g,ent); if(g._l&&Object.keys(g._l).length) got.add('lane'); }catch(_){}
     if(!pop.querySelector('.af')) return;                  // the form was closed meanwhile
     const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.f;
     g._wk=got.size?'done':'none'; draw();
