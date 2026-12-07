@@ -10,11 +10,11 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 ʿUmdat al-Aḥkām is NOT locked: it is written to ../umdah.js (Ḥadīth tab).
 
 ## Where each book stands (next = where to continue)
-- al-Fawāʾid (fw): fw-1 to fw-4 (Sūrat Qāf, to “﴿لَا تَخْتَصِمُوا لَدَيَّ﴾”). Next: “وقد أخبر سبحانه عن اختصام الكفار والشياطين بين يديه”.
-- Ṣayd al-Khāṭir (sk): introduction + fuṣūl 1–18. Next: faṣl 19 (حقائق الحياة بين العلم والجهل: تأملت أحوال الصوفية والزهاد).
-- ʿUmdat al-Aḥkām (um): ḥadīth 1–50 — Kitāb al-Ṭahārah complete. Next: Kitāb al-Ṣalāh, Bāb al-Mawāqīt (ḥadīth 51). Numbering follows the Ṣughrā numbers in brackets in the Shamela file.
-- al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-4 (to the duʿāʾ of Ibn Masʿūd for worry and grief). Next: “وقال ابن مسعود ما كرب نبي…” then the story of Abū Muʿalliq (check its chain).
-- ʿUddat al-Ṣābirīn (us): us-0 to us-4 (to the end of Bāb 2). Next: Bāb 3 “في بيان أسماء الصبر بالإضافة إلى متعلقه”.
+- al-Fawāʾid (fw): fw-1 to fw-5 (Sūrat Qāf, to “طلبوا المهرب من الموت فلم يجدوه”). Next: “ثم أخبر…” (Fawaid JK000060 line ~280).
+- Ṣayd al-Khāṭir (sk): introduction + fuṣūl 1–19 (faṣl 19 split: done up to ʿAlī “اعرف الحق تعرف أهله”). Next: rest of faṣl 19 from “ولعمري إنه قد وقر في النفوس تعظيم أقوام” (Abū Yazīd, Farqad…).
+- ʿUmdat al-Aḥkām (um): ḥadīth 1–70 (Ṭahārah; Ṣalāh: Mawāqīt, Faḍl al-Jamāʿah). Next: Bāb al-Adhān, ḥadīth 71. SOURCE: use the Ṣughrā file Sham19Y0017103 (clean numbering), not Sham19Y0011194 (Kubrā).
+- al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-5 (to “وليس شيء من الأسباب أنفع من الدعاء”). Next: “ولما كان الصحابة… وكان عمر يستنصر به”.
+- ʿUddat al-Ṣābirīn (us): us-0 to us-5 (to the end of Bāb 4). Next: Bāb 5 “في انقسامه باعتبار محله”.
 - Qurʾān: all 114 sūrahs; sūrahs 2–35 from Tanzil (verbatim). About 4,600 word forms in 2–35 still use the site dictionary instead of their own glossary line (list: run addq_all.py → qmiss.txt).
 
 
