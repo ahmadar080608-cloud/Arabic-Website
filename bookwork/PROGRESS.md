@@ -10,9 +10,12 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 ʿUmdat al-Aḥkām is NOT locked: it is written to ../umdah.js (Ḥadīth tab).
 
 ## Where each book stands (next = where to continue)
-- al-Fawāʾid (fw): fw-1, fw-2, fw-3 (Sūrat Qāf, to “…عَنِ اللهِ وَأَسْمَائِهِ وَصِفَاتِهِ”). Next: “ثم أخبر سبحانه عن إحاطة علمه به حتى علم وساوس نفسه”.
-- Ṣayd al-Khāṭir (sk): introduction + fuṣūl 1–14. Next: faṣl 15 (حيل الشيطان ومكره).
-- ʿUmdat al-Aḥkām (um): ḥadīth 1–35 (Bāb al-Madhy and Bāb al-Janābah begun). Next: ḥadīth 36.
-- al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-3 (to the faṣl on hastiness: “قَدْ دَعَوْتُ رَبِّي فَلَمْ يَسْتَجِبْ لِي”). Next: the faṣl after al-istiʿjāl (Abū Dharr / the conditions of an answered duʿāʾ).
-- ʿUddat al-Ṣābirīn (us): us-0 to us-3 (to the end of Bāb 1, the meaning of ṣabr in the language). Next: Bāb 2 “في حقيقة الصبر وكلام الناس فيه”.
+- al-Fawāʾid (fw): fw-1 to fw-4 (Sūrat Qāf, to “﴿لَا تَخْتَصِمُوا لَدَيَّ﴾”). Next: “وقد أخبر سبحانه عن اختصام الكفار والشياطين بين يديه”.
+- Ṣayd al-Khāṭir (sk): introduction + fuṣūl 1–18. Next: faṣl 19 (حقائق الحياة بين العلم والجهل: تأملت أحوال الصوفية والزهاد).
+- ʿUmdat al-Aḥkām (um): ḥadīth 1–50 — Kitāb al-Ṭahārah complete. Next: Kitāb al-Ṣalāh, Bāb al-Mawāqīt (ḥadīth 51). Numbering follows the Ṣughrā numbers in brackets in the Shamela file.
+- al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-4 (to the duʿāʾ of Ibn Masʿūd for worry and grief). Next: “وقال ابن مسعود ما كرب نبي…” then the story of Abū Muʿalliq (check its chain).
+- ʿUddat al-Ṣābirīn (us): us-0 to us-4 (to the end of Bāb 2). Next: Bāb 3 “في بيان أسماء الصبر بالإضافة إلى متعلقه”.
 - Qurʾān: all 114 sūrahs; sūrahs 2–35 from Tanzil (verbatim). About 4,600 word forms in 2–35 still use the site dictionary instead of their own glossary line (list: run addq_all.py → qmiss.txt).
+
+
+Build note: build.py now prefers an exact match after stripping وَ/فَ over a tashkīl-stripped guess (stops وَلَمْ being read as وَلِمَ). Before publishing, run `PYTHONPATH=. python3 fz.py <chapter files>` style check for fuzzy matches and add exact lines (gl/i.txt) where the guess has a different meaning.

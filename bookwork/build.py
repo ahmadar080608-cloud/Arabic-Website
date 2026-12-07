@@ -14,11 +14,18 @@ for bid,(d,title,author) in BOOKS.items():
     for f in sorted(glob.glob(d+'/c*.py')):
         ns={};exec(open(f).read(),ns); chs+= ns['CHS'] if 'CHS' in ns else [ns['CH']]
     gloss={}
-    def look(w):
+    def exact(w):
         for src in (own,P):
             if w in src: return src[w]
+    def fuzzy(w):
         k=OS.get(st(w)) or PS.get(st(w))
         if k: return (own.get(k) or P.get(k))
+    def look(w):
+        g=exact(w)
+        if g: return g
+        m=re.match(r'^([وف]َ)(.+)$',w)
+        if m and exact(m.group(2)): return None
+        return fuzzy(w)
     for c in chs:
         for t in text_of(c):
             for w in words(t):
