@@ -1,0 +1,75 @@
+أَطْعِمْ|feed|ط ع م|verb (form IV) · command
+أُرَى|I thought|ر أ ي|verb · present passive · I
+النِّقَابَ|the face veil|ن ق ب|noun
+الْقَمْلُ|lice|ق م ل|noun
+وَالْقَمْلُ|and the lice|ق م ل|وَ + noun
+الْمُحْرِمُ|the one in iḥrām|ح ر م|participle (form IV)
+الْمُحْرِمِ|the one in iḥrām|ح ر م|participle (form IV)
+مُحْرِمٌ|in iḥrām|ح ر م|participle (form IV)
+مَحْرَمٌ|a maḥram (unmarriageable relative)|ح ر م|noun
+مَحْرَمٍ|a maḥram|ح ر م|noun
+تَقَارُبِ|closeness of|ق ر ب|verbal noun (form VI)
+تَلْبَسُ|wears|ل ب س|verb · present · feminine
+حَجَّةِ|the pilgrimage of|ح ج ج|noun
+بِحَجَّةٍ|with a ḥajj|ح ج ج|بِ + noun
+حُمِلْتُ|I was carried|ح م ل|verb · past passive · I
+طَيِّبُ|pleasant|ط ي ب|adjective
+طَبْعِ|the nature of|ط ب ع|noun
+طُلِبَ|was requested|ط ل ب|verb · past passive
+عَرَّفَهَا|announces it|ع ر ف|verb (form II) · past + ـهَا
+فَرَقًا|a faraq (measure)|ف ر ق|noun
+فَرَقٌ|a faraq (measure)|ف ر ق|noun
+فَسَمِعَتْهُ|and heard it|س م ع|فَ + verb · past · feminine + ـهُ
+فَقَبَّلَهُ|and kissed it|ق ب ل|فَ + verb (form II) · past + ـهُ
+قَتْلُهُ|killing it|ق ت ل|verbal noun + ـهُ
+نَجْدٍ|Najd|ن ج د|proper noun
+وَقَّتَ|fixed (as mīqāt)|و ق ت|verb (form II) · past
+يُحْرَمُ|iḥrām is entered|ح ر م|verb (form IV) · present passive
+يُحْرِمُ|enters iḥrām|ح ر م|verb (form IV) · present
+يُحْرِمْ|enter iḥrām|ح ر م|verb (form IV) · jussive
+يُسَخِّنُ|heats|س خ ن|verb (form II) · present
+يُقْتَلْنَ|they (f.) are killed|ق ت ل|verb · present passive · feminine plural
+يُقْطَعُ|is cut|ق ط ع|verb · present passive
+يُهْدِيَ|offer a sacrifice|ه د ي|verb (form IV) · subjunctive
+يُهْدِ|offer a sacrifice|ه د ي|verb (form IV) · jussive
+أَتَانًا|a she-donkey|أ ت ن|noun
+أَحِلُّ|I leave iḥrām|ح ل ل|verb · present · I
+أَهَلَّ|entered iḥrām|ه ل ل|verb (form IV) · past
+فَأَهَلَّ|and entered iḥrām|ه ل ل|فَ + verb (form IV) · past
+أُخِّرَ|was put later|أ خ ر|verb (form II) · past passive
+قُدِّمَ|was put earlier|ق د م|verb (form II) · past passive
+الْعَنَقَ|an easy pace|ع ن ق|noun
+الْمَقَامِ|the Station (of Ibrāhīm)|ق و م|noun of place
+بُدْنٌ|sacrificial camels|ب د ن|noun · plural
+بُدْنِهِ|his sacrificial camels|ب د ن|noun · plural + ـهِ
+تَمَتَّعَ|did tamattuʿ|م ت ع|verb (form V) · past
+فَتَمَتَّعَ|and did tamattuʿ|م ت ع|فَ + verb (form V) · past
+حَجَّ|did ḥajj|ح ج ج|verb · past
+حَرُمَ|became forbidden|ح ر م|verb · past
+حَلُّوا|left iḥrām|ح ل ل|verb · past · plural
+حُرُمٌ|in iḥrām|ح ر م|noun · plural
+حُمُرَ|donkeys of|ح م ر|noun · plural
+خُفِّفَ|was lightened|خ ف ف|verb (form II) · past passive
+رِجْلَ|the leg of|ر ج ل|noun
+سُنَّةَ|the Sunnah of|س ن ن|noun
+شِقٌّ|half|ش ق ق|noun
+شِقَّ|half of|ش ق ق|noun
+عَجُزٌ|hindquarters|ع ج ز|noun
+عَجُزَ|the hindquarters of|ع ج ز|noun
+عَقَرَ|brought down|ع ق ر|verb · past
+فَعَقَرَ|and brought down|ع ق ر|فَ + verb · past
+فَحَمَلَ|and charged|ح م ل|فَ + verb · past
+فَسَلَّمْتُ|and I greeted|س ل م|فَ + verb (form II) · past · I
+فَنَحَرْتُ|and I slaughtered|ن ح ر|فَ + verb · past · I
+فَنَسَكَتِ|and she performed|ن س ك|فَ + verb · past · feminine
+فَأَكَلَهَا|and he ate it|أ ك ل|فَ + verb · past + ـهَا
+قَلَّدْتُ|I garlanded|ق ل د|verb (form II) · past · I
+وَقَلَّدْتُ|and I garlanded|ق ل د|وَ + verb (form II) · past · I
+لِيُعْلَمَ|so it is known|ع ل م|لِ + verb · subjunctive passive
+وَذَكَرُ|and the private part of|ذ ك ر|وَ + noun
+يُحَرِّمُهُ|forbids it|ح ر م|verb (form II) · present + ـهُ
+يُسَبِّحْ|pray voluntary prayers|س ب ح|verb (form II) · jussive
+يُنْحَرُ|is slaughtered|ن ح ر|verb · present passive
+تَنْزِلْ|was revealed|ن ز ل|verb · jussive · feminine
+يَنْزِلْ|was revealed|ن ز ل|verb · jussive
+وَضِيقٌ|and difficulty|ض ي ق|وَ + noun
