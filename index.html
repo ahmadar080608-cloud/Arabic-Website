@@ -1596,10 +1596,10 @@ function wkTitle(R,form){                                  // the unvowelled “
 // ---- classical dictionaries, fetched one letter at a time when you add a card ----
 // Lane's Lexicon (Arabic–English, 1863–93; text from the Perseus Digital Library) gives each verb form's maṣdar,
 // the present-tense vowel of form I and the meaning; Mukhtār al-Ṣiḥāḥ (al-Rāzī, d. 666 AH; text from OpenITI) gives the Arabic entry.
-const DICT={};
+const LEXI={};
 const dkey=r=>[...(r||'').replace(/[ً-ْٰ\s]/g,'').replace(/[أإآؤئء]/g,'ء').replace(/ى/g,'ي').replace(/ة/g,'ه')].join(' ');
 function dictFile(name,ch){ const k=name+'/'+ch.codePointAt(0).toString(16).padStart(4,'0');
-  if(!(k in DICT)) DICT[k]=fetch('dict/'+k+'.json?v=1').then(r=>r.ok?r.json():{}).catch(()=>({})); return DICT[k]; }
+  if(!(k in LEXI)) LEXI[k]=fetch('dict/'+k+'.json?v=1').then(r=>r.ok?r.json():{}).catch(()=>({})); return LEXI[k]; }
 async function dictRoot(r){
   const k=dkey(r), L=k.split(' '); if(L.length<2) return null;
   const alts=[k], W=x=>x==='و'||x==='ي', sw=x=>x==='و'?'ي':'و';
