@@ -773,6 +773,7 @@ html,body{overflow-x:hidden}
 .lt-tp{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.lt-tp .ar{font-size:22px;line-height:1.9}
 @media (max-width:560px){.lt-q .rc-opts{grid-template-columns:1fr}.lt-q .rc-opts.tf{grid-template-columns:repeat(3,1fr)}}
 #sndStop{position:fixed;right:16px;bottom:84px;z-index:50;border:0;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;background:#b3412e;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:.2s}#sndStop.on{opacity:1;transform:none;pointer-events:auto}@media (min-width:900px){#sndStop{bottom:24px}}
+.hero-soon{display:block;font-size:13px;font-weight:500;opacity:.75;margin-top:4px}
 </style>
 </head>
 <body>
@@ -936,7 +937,7 @@ function renderAdmin(){
 // ---- home ----
 let animateHero=true;
 function renderHome(){
-  const total=CARDS.length, kn=CARDS.filter(known).length, due=CARDS.filter(isDue).length, wk=CARDS.filter(weak).length;
+  const total=CARDS.length, kn=CARDS.filter(known).length, due=CARDS.filter(isDue).length, wk=0, soon=CARDS.filter(c=>weak(c)&&!isDue(c)).length;
   const today=(S.days[dayKey()]||{n:0}).n, st=streak();
   const pool=poolFor([...selected]);
   const hr=new Date().getHours();
@@ -948,7 +949,7 @@ function renderHome(){
     <div class="hero-ref${animateHero?' rise':''}">This is a clear Arabic tongue</div></div>
     <div class="hero-row">
       <div>
-        <p class="lead">${due+wk?`${due+wk} card${due+wk===1?' is':'s are'} waiting for review.`:(today?`You reviewed ${today} card${today===1?'':'s'} today.`:'Nothing is due. Pick a topic to learn new words.')}</p>
+        <p class="lead">${due+wk?`${due+wk} card${due+wk===1?' is':'s are'} waiting for review.`:(today?`You reviewed ${today} card${today===1?'':'s'} today.`:'Nothing is due. Pick a topic to learn new words.')}${soon?` <span class="hero-soon">${soon} card${soon===1?'':'s'} you found hard will come back in a few minutes.</span>`:''}</p>
         <p class="hero-meta">${st} day streak<span class="sep"></span>${kn} words known<span class="sep"></span>${total} cards</p>
       </div>
       <div class="hero-btns"><button class="cta" id="quick">${due+wk?`Review ${due+wk} card${due+wk===1?'':'s'}`:'Learn 10 new words'}</button><button class="cta-ghost" id="pick">Choose topics</button></div>
@@ -1016,7 +1017,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;
 function quickReview(){
   ORDER.forEach(c=>selected.add(c)); opts.mode='flip';
   const all=poolFor([...selected]);
-  let q=shuffle(all.filter(c=>isDue(c)||weak(c))).sort((a,b)=>priority(a)-priority(b));
+  let q=shuffle(all.filter(isDue)).sort((a,b)=>priority(a)-priority(b));
   if(!q.length) q=all.filter(c=>!st(c)).slice(0,10);
   if(!q.length){ toast('Nothing to review — every card is up to date!'); return; }
   startSession(q, true);
@@ -1095,7 +1096,7 @@ function rate(q){
   if(q===0) gap=2+(Math.random()*2|0);        // 2–3 cards later
   else if(q===1) gap=5+(Math.random()*3|0);   // 5–7 cards later
   else if(q===2 && t===1) gap=12+(Math.random()*5|0); // once more, much later
-  if(gap!==null && t<6) sess.queue.splice(Math.min(sess.queue.length, sess.i+1+gap),0,c);
+  if(gap!==null && t<10) sess.queue.splice(Math.min(sess.queue.length, sess.i+1+gap),0,c);
   sess.i++; sess.flipped=false; renderStudy();
 }
 function skip(){
