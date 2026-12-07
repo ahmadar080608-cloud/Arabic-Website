@@ -1624,7 +1624,7 @@ function formOf(past,r){
     return f; }
   return 0;
 }
-const ROMAN=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
+const LANE_ROMAN=['','I','II','III','IV','V','VI','VII','VIII','IX','X'];
 async function dictFill(g,e){
   const r=(e&&e.r)||g._root||''; if(!r) return null;
   const d=await dictRoot(r); g._dict=d; if(!d) return null;
@@ -1642,7 +1642,7 @@ async function dictFill(g,e){
 }
 function dictPanel(g){
   const d=g._dict; if(!d) return '';
-  const lane=g.kind==='v'&&d.lane&&g._len?`<div class="af-lex"><b>Lane’s Lexicon</b>${g._lf?` · form ${ROMAN[g._lf]}`:''}: ${esc(g._len)}</div>`:'';
+  const lane=g.kind==='v'&&d.lane&&g._len?`<div class="af-lex"><b>Lane’s Lexicon</b>${g._lf?` · form ${LANE_ROMAN[g._lf]}`:''}: ${esc(g._len)}</div>`:'';
   const m=d.muk||'';
   const muk=m?`<details class="af-muk"><summary><b>مُخْتَارُ الصِّحَاحِ</b> <span class="ar" dir="rtl">${esc(m.slice(0,90))}${m.length>90?'…':''}</span></summary><div class="ar" dir="rtl">${esc(m)}</div></details>`:'';
   return lane||muk?`<div class="af-dicts">${lane}${muk}<p class="af-cred">Lane’s Lexicon text provided by Perseus Digital Library, with funding from The U.S. Department of Education and The Max Planck Society. Mukhtār al-Ṣiḥāḥ from the OpenITI corpus.</p></div>`:'';
