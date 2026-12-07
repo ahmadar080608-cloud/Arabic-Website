@@ -862,18 +862,44 @@ const RATINGS=[
   {label:"Knew it", short:"Knew it", hint:"in a few days", when:"Right with normal effort"},
   {label:"Too easy", short:"Too easy", hint:"in a week+", when:"Instant — bored seeing it soon"}];
 // state per card: ease (how easy), ivl (days until next review), due (timestamp), last (last rating), reps
-const st=c=>S.r[c.id];
+const st=c=>{ const r=S.r[c.id]; return r&&!r.del?r:undefined; };   // a record marked del was undone
 const known=c=>{const r=st(c); return !!r && r.ivl>=4;};
 const isDue=c=>{const r=st(c); return !!r && r.due<=now();};
 const weak=c=>{const r=st(c); return !!r && r.last<=1;};
-// when would this card come back if rated q? (same maths as schedule, without saving)
-function nextIn(c,q){
-  const r=S.r[c.id]||{ease:2.5,ivl:0};
-  if(q===0) return 60e3; if(q===1) return 5*60e3;
-  if(q===2) return (r.ivl?Math.max(1,Math.round(r.ivl*1.2)):1)*DAY;
-  if(q===3) return (r.ivl?Math.round(r.ivl*r.ease):3)*DAY;
-  return (r.ivl?Math.round(r.ivl*Math.min(3.2,r.ease+0.15)*1.3):7)*DAY;
+// a card due in n days becomes due at 4 a.m. that day, so "tomorrow" means tomorrow morning, not this time tomorrow
+function dueAt(n){ const d=new Date(); if(d.getHours()<4) d.setDate(d.getDate()-1); d.setHours(4,0,0,0); d.setDate(d.getDate()+n); return d.getTime(); }
+// The scheduler (works out the next review without saving):
+//  • ease (how easy the card is) changes at most once a day, so seeing a card several times in one session doesn't wreck it
+//  • a second pass of a card in the same day keeps the interval it already earned
+//  • reviewing a card early only counts the days that have actually passed
+//  • after a lapse the card relearns in short steps instead of jumping straight back to days
+function calcSched(prev,q){
+  const r={ease:2.5,ivl:0,due:0,last:null,reps:0,lapses:0,...(prev&&!prev.del?prev:{})}; delete r.del;
+  const t=now(), tk=dayKey(), first=r.eday!==tk;
+  if(q<=1){
+    if(first){ r.ease=Math.max(1.3,r.ease-(q===0?0.2:0.15)); r.lapses++; }
+    r.ivl=0; r.due=t+(q===0?60e3:5*60e3);
+  } else if(!first && r.ivl>0){
+    // already passed today: keep what it earned
+  } else {
+    if(first&&q===2) r.ease=Math.max(1.3,r.ease-0.1);
+    if(first&&q===4) r.ease=Math.min(3.2,r.ease+0.15);
+    let n;
+    if(r.ivl===0) n=(r.lapses>0&&r.reps>0)?{2:1,3:2,4:4}[q]:{2:1,3:3,4:7}[q];
+    else {
+      const early=r.due>t, elapsed=r.seen?(t-r.seen)/DAY:r.ivl;
+      const base=early?Math.max(1,Math.min(r.ivl,Math.round(elapsed))):r.ivl;
+      if(q===2) n=Math.max(1,Math.round(base*1.2));
+      else if(q===3) n=Math.max(base+1,Math.round(base*r.ease));
+      else n=Math.max(base+2,Math.round(base*r.ease*1.3));
+      if(early&&q>=3) n=Math.max(r.ivl,n);              // an early "knew it" never shortens the interval
+    }
+    r.ivl=Math.min(n,365); r.due=dueAt(r.ivl);
+  }
+  r.eday=tk; r.last=q; r.reps++; r.seen=t; return r;
 }
+// when would this card come back if rated q? (same maths as schedule)
+function nextIn(c,q){ const r=calcSched(S.r[c.id],q); return r.ivl>0?r.ivl*DAY:Math.max(60e3,r.due-now()); }
 function fmtIn(ms){ const m=Math.round(ms/60e3); if(m<60) return m+' min'; const d=Math.round(ms/DAY); if(d<30) return d+(d===1?' day':' days'); const mo=Math.round(d/30); if(mo<12) return mo+(mo===1?' month':' months'); return Math.round(d/365)+' yr'; }
 const R_ICON=[
   '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -882,15 +908,7 @@ const R_ICON=[
   '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   '<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>'];
 const SKIP_ICON='<svg viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg>';
-function schedule(c,q){
-  const r=S.r[c.id]||{ease:2.5,ivl:0,due:0,last:null,reps:0,lapses:0};
-  if(q<=1){ r.ease=Math.max(1.3,r.ease-(q===0?0.25:0.15)); r.ivl=0; r.lapses++; r.due=now()+(q===0?60e3:5*60e3); }
-  else if(q===2){ r.ease=Math.max(1.3,r.ease-0.1); r.ivl=r.ivl?Math.max(1,Math.round(r.ivl*1.2)):1; }
-  else if(q===3){ r.ivl=r.ivl?Math.round(r.ivl*r.ease):3; }
-  else { r.ease=Math.min(3.2,r.ease+0.15); r.ivl=r.ivl?Math.round(r.ivl*r.ease*1.3):7; }
-  if(q>=2) r.due=now()+r.ivl*DAY;
-  r.last=q; r.reps++; r.seen=now(); S.r[c.id]=r; save();
-}
+function schedule(c,q){ S.r[c.id]=calcSched(S.r[c.id],q); save(); }
 // priority: lower = shown earlier
 function priority(c){
   const r=st(c);
@@ -1079,7 +1097,7 @@ function renderStudy(){
 function snap(c,extra){ const k=dayKey(); sess.hist.push({i:sess.i, id:c.id, r:S.r[c.id]?{...S.r[c.id]}:null, day:S.days[k]?{...S.days[k]}:null, dk:k, qlen:sess.queue.length, queue:sess.queue.slice(sess.i+1), tries:sess.tries[c.id], ...extra}); if(sess.hist.length>50) sess.hist.shift(); }
 function prevCard(){
   const h=sess.hist.pop(); if(!h) return;
-  if(h.r) S.r[h.id]=h.r; else delete S.r[h.id];
+  if(h.r) S.r[h.id]={...h.r, seen:now()}; else S.r[h.id]={del:1, seen:now()};
   if(h.day) S.days[h.dk]=h.day; else delete S.days[h.dk];
   sess.queue=sess.queue.slice(0,h.i+1).concat(h.queue);
   if(h.q!=null) sess.counts[h.q]--; if(h.sk) sess.skipped--; if(h.g!=null){ h.g?sess.good--:sess.again--; }
