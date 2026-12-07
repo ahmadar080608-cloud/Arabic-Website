@@ -12,7 +12,7 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 ## Where each book stands (next = where to continue)
 - al-Fawāʾid (fw): fw-1 to fw-5 (Sūrat Qāf, to “طلبوا المهرب من الموت فلم يجدوه”). Next: “ثم أخبر…” (Fawaid JK000060 line ~280).
 - Ṣayd al-Khāṭir (sk): introduction + fuṣūl 1–19 (faṣl 19 split: done up to ʿAlī “اعرف الحق تعرف أهله”). Next: rest of faṣl 19 from “ولعمري إنه قد وقر في النفوس تعظيم أقوام” (Abū Yazīd, Farqad…).
-- ʿUmdat al-Aḥkām (um): ḥadīth 1–303 (through Farāʾiḍ). Next: Kitāb al-Nikāḥ, ḥadīth 304. SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
+- ʿUmdat al-Aḥkām (um): ḥadīth 1–339 (through Riḍāʿ). Next: Kitāb al-Qiṣāṣ, ḥadīth 340. SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
 - al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-5 (to “وليس شيء من الأسباب أنفع من الدعاء”). Next: “ولما كان الصحابة… وكان عمر يستنصر به”.
 - ʿUddat al-Ṣābirīn (us): us-0 to us-5 (to the end of Bāb 4). Next: Bāb 5 “في انقسامه باعتبار محله”.
 - Qurʾān: all 114 sūrahs; sūrahs 2–35 from Tanzil (verbatim). About 4,600 word forms in 2–35 still use the site dictionary instead of their own glossary line (list: run addq_all.py → qmiss.txt).
