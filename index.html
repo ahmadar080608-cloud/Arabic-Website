@@ -1456,7 +1456,47 @@ function heMeaning(e){                                    // “returns” → �
   return 'to '+v+m[2];
 }
 // work out the present, command, maṣdar and doer from the past tense by the standard patterns
-function conjugate(past,r,pvF){
+function conjugate(past,r,pvF){ if(/\u0651/.test(past)){ const d=conjDerived(past,r); if(d.pres) return d; } const o=conjugate0(past,r,pvF); if(!o.pres||!o.msd){ const d=conjDerived(past,r); for(const k in d) if(!o[k]&&d[k]) o[k]=d[k]; } return o; }
+// Forms II–X for roots with a weak or doubled letter, which the rules above don't cover:
+// defective (last letter و/ي: اِجْتَبَى، أَعْطَى، نَادَى، سَمَّى، تَمَنَّى، اِسْتَغْنَى), hollow (middle و/ي: أَقَامَ، اِخْتَارَ، اِسْتَقَامَ، اِنْقَادَ),
+// doubled (أَحَبَّ، اِنْشَقَّ، اِحْتَلَّ، اِسْتَمَرَّ) and و-first form VIII (اِتَّقَى).
+function conjDerived(past,r){
+  const sk=unmark(past).replace(/^[آ]/,'أا'), R=(r||'').split(' ').filter(Boolean);
+  if(R.length!==3||/[ءأإؤئآ]/.test(R.join(''))) return {};
+  const [a,b,c]=R, W=x=>/[وي]/.test(x), def=W(c), dbl=b===c, hol=W(b)&&!def&&!dbl;
+  const T=a==='و'||a==='ت'?'':(/[صضطظ]/.test(a)?'ط':/[دذز]/.test(a)?'د':'ت');  // form VIII infix
+  const A8=T?a+'ْ'+T:'تّ';                                              // اِجْتَ… / اِتَّ…
+  const k8=T?'ا'+a+T:'ات';
+  const out=(p,m,ms,f)=>({pres:p,cmd:m,msd:ms,fa:f});
+  const cands=[];
+  if(def){
+    cands.push(['II',a+b+'ى',out(`يُ${a}َ${b}ِّي`,`${a}َ${b}ِّ`,`تَ${a}ْ${b}ِيَةٌ`,`مُ${a}َ${b}ٍّ`)]);
+    cands.push(['III',a+'ا'+b+'ى',out(`يُ${a}َا${b}ِي`,`${a}َا${b}ِ`,`مُ${a}َا${b}َاةٌ`,`مُ${a}َا${b}ٍ`)]);
+    cands.push(['IV','أ'+a+b+'ى',out(`يُ${a}ْ${b}ِي`,`أَ${a}ْ${b}ِ`,`إِ${a}ْ${b}َاءٌ`,`مُ${a}ْ${b}ٍ`)]);
+    cands.push(['V','ت'+a+b+'ى',out(`يَتَ${a}َ${b}َّى`,`تَ${a}َ${b}َّ`,`تَ${a}َ${b}ٍّ`,`مُتَ${a}َ${b}ٍّ`)]);
+    cands.push(['VI','ت'+a+'ا'+b+'ى',out(`يَتَ${a}َا${b}َى`,`تَ${a}َا${b}َ`,`تَ${a}َا${b}ٍ`,`مُتَ${a}َا${b}ٍ`)]);
+    cands.push(['VII','ان'+a+b+'ى',out(`يَنْ${a}َ${b}ِي`,`اِنْ${a}َ${b}ِ`,`اِنْ${a}ِ${b}َاءٌ`,`مُنْ${a}َ${b}ٍ`)]);
+    cands.push(['VIII',k8+b+'ى',out(`يَ${A8}َ${b}ِي`,`اِ${A8}َ${b}ِ`,`اِ${A8}ِ${b}َاءٌ`,`مُ${A8}َ${b}ٍ`)]);
+    cands.push(['X','است'+a+b+'ى',out(`يَسْتَ${a}ْ${b}ِي`,`اِسْتَ${a}ْ${b}ِ`,`اِسْتِ${a}ْ${b}َاءٌ`,`مُسْتَ${a}ْ${b}ٍ`)]);
+  } else if(hol){
+    cands.push(['IV','أ'+a+'ا'+c,out(`يُ${a}ِي${c}ُ`,`أَ${a}ِ${c}ْ`,`إِ${a}َا${c}َةٌ`,`مُ${a}ِي${c}ٌ`)]);
+    cands.push(['VII','ان'+a+'ا'+c,out(`يَنْ${a}َا${c}ُ`,`اِنْ${a}َ${c}ْ`,`اِنْ${a}ِيَا${c}ٌ`,`مُنْ${a}َا${c}ٌ`)]);
+    cands.push(['VIII',k8+'ا'+c,out(`يَ${A8}َا${c}ُ`,`اِ${A8}َ${c}ْ`,`اِ${A8}ِيَا${c}ٌ`,`مُ${A8}َا${c}ٌ`)]);
+    cands.push(['X','است'+a+'ا'+c,out(`يَسْتَ${a}ِي${c}ُ`,`اِسْتَ${a}ِ${c}ْ`,`اِسْتِ${a}َا${c}َةٌ`,`مُسْتَ${a}ِي${c}ٌ`)]);
+  } else if(dbl){
+    cands.push(['IV','أ'+a+b,out(`يُ${a}ِ${b}ُّ`,`أَ${a}ِ${b}َّ`,`إِ${a}ْ${b}َا${b}ٌ`,`مُ${a}ِ${b}ٌّ`)]);
+    cands.push(['VII','ان'+a+b,out(`يَنْ${a}َ${b}ُّ`,`اِنْ${a}َ${b}َّ`,`اِنْ${a}ِ${b}َا${b}ٌ`,`مُنْ${a}َ${b}ٌّ`)]);
+    cands.push(['VIII',k8+b,out(`يَ${A8}َ${b}ُّ`,`اِ${A8}َ${b}َّ`,`اِ${A8}ِ${b}َا${b}ٌ`,`مُ${A8}َ${b}ٌّ`)]);
+    cands.push(['X','است'+a+b,out(`يَسْتَ${a}ِ${b}ُّ`,`اِسْتَ${a}ِ${b}َّ`,`اِسْتِ${a}ْ${b}َا${b}ٌ`,`مُسْتَ${a}ِ${b}ٌّ`)]);
+  } else if(a==='و'){
+    cands.push(['VIII','ات'+b+c,out(`يَتَّ${b}ِ${c}ُ`,`اِتَّ${b}ِ${c}ْ`,`اِتِّ${b}َا${c}ٌ`,`مُتَّ${b}ِ${c}ٌ`)]);
+    cands.push(['IV','أو'+b+c,out(`يُو${b}ِ${c}ُ`,`أَوْ${b}ِ${c}ْ`,`إِي${b}َا${c}ٌ`,`مُو${b}ِ${c}ٌ`)]);
+  }
+  const norm=x=>x.replace(/^[إأ]/,'ا');
+  const hit=cands.find(([,s])=>norm(s)===norm(sk));
+  return hit?hit[2]:{};
+}
+function conjugate0(past,r,pvF){
   const H='[ً-ْ]*', sk=unmark(past), out={};
   let R=(r||'').split(' ').filter(Boolean); if(!R.length&&sk.length===3) R=[...sk];
   R=R.map((x,i)=>i&&/[ءأإؤئ]/.test(x)?'أ':x);
