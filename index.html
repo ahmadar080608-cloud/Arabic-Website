@@ -951,7 +951,7 @@ function renderHome(){
         <p class="lead">${due+wk?`${due+wk} card${due+wk===1?' is':'s are'} waiting for review.`:(today?`You reviewed ${today} card${today===1?'':'s'} today.`:'Nothing is due. Pick a topic to learn new words.')}</p>
         <p class="hero-meta">${st} day streak<span class="sep"></span>${kn} words known<span class="sep"></span>${total} cards</p>
       </div>
-      <div class="hero-btns"><button class="cta" id="quick">Start review</button><button class="cta-ghost" id="pick">Choose topics</button></div>
+      <div class="hero-btns"><button class="cta" id="quick">${due+wk?`Review ${due+wk} card${due+wk===1?'':'s'}`:'Learn 10 new words'}</button><button class="cta-ghost" id="pick">Choose topics</button></div>
     </div>
   </section>
 
@@ -993,7 +993,7 @@ function renderHome(){
   animateHero=false;
   $('#start').onclick=()=>startSession();
   $('#pick').onclick=()=>$('#topics').scrollIntoView({behavior:'smooth'});
-  $('#quick').onclick=()=>{ ORDER.forEach(c=>selected.add(c)); opts.mode='flip'; opts.order=(due+wk)?'due':'smart'; startSession(); if(opts.order==='due')opts.order='smart'; };
+  $('#quick').onclick=quickReview;
 }
 
 function pill(k,v,label){return `<button class="pill ${opts[k]===v?'on':''}" data-k="${k}" data-v="${v}">${label}</button>`}
@@ -1012,10 +1012,20 @@ function poolFor(list){
 // ---- study session ----
 let sess=null;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
-function startSession(){
-  let pool=shuffle(poolFor([...selected]));
-  if(opts.order!=='random') pool.sort((a,b)=>priority(a)-priority(b));
-  sess={queue:pool, i:0, flipped:false, again:0, good:0, total:pool.length, answered:null, counts:[0,0,0,0,0], skipped:0, tries:{}, hist:[]};
+// "Start review": only the cards that are due or weak; if none, 10 new words in course order
+function quickReview(){
+  ORDER.forEach(c=>selected.add(c)); opts.mode='flip';
+  const all=poolFor([...selected]);
+  let q=shuffle(all.filter(c=>isDue(c)||weak(c))).sort((a,b)=>priority(a)-priority(b));
+  if(!q.length) q=all.filter(c=>!st(c)).slice(0,10);
+  if(!q.length){ toast('Nothing to review — every card is up to date!'); return; }
+  startSession(q, true);
+}
+function startSession(preset, quick){
+  if(!Array.isArray(preset)) preset=null;
+  let pool=preset?[...preset]:shuffle(poolFor([...selected]));
+  if(!preset&&opts.order!=='random') pool.sort((a,b)=>priority(a)-priority(b));
+  sess={queue:pool, quick:!!quick, i:0, flipped:false, again:0, good:0, total:pool.length, answered:null, counts:[0,0,0,0,0], skipped:0, tries:{}, hist:[]};
   go('study');
 }
 function renderStudy(){
@@ -1023,7 +1033,7 @@ function renderStudy(){
   if(sess.i>=sess.queue.length){
     $('#app').innerHTML=`<div class="study"><div class="done"><b>🎉</b><h1>Session complete</h1>
       ${opts.mode==='gender'?`<p class="sub">${sess.good} right · ${sess.again} wrong</p>`:`<div class="sumgrid">${SHOWN.map(i=>`<div><b>${sess.counts[i]}</b>${RATINGS[i].short}</div>`).join('')}</div><p class="sub">${sess.skipped?`${sess.skipped} skipped · `:''}${CARDS.filter(isDue).length} cards due for review overall</p>`}
-      <button class="go" onclick="startSession()">Go again</button> <button class="ghost" onclick="go('home')">Back to categories</button></div></div>`;
+      <button class="go" onclick="sess&&sess.quick?quickReview():startSession()">Go again</button> <button class="ghost" onclick="go('home')">Back to categories</button></div></div>`;
     return;
   }
   const c=sess.queue[sess.i], isG=opts.mode==='gender';
