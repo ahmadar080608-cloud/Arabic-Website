@@ -1,0 +1,128 @@
+ضَرْبَانِ|two kinds|ض ر ب|noun · dual
+مُزَاوَلَةِ|undertaking|ز و ل|verbal noun (form III)
+الْمُوَالَاةُ|alliance|و ل ي|verbal noun (form III)
+الْإِدْرَاكِ|discernment|د ر ك|verbal noun (form IV)
+بِإِدْرَاكِ|to perceive|د ر ك|بِ + verbal noun (form IV)
+تَلَمَّحَ|he glimpsed|ل م ح|verb (form V) · past
+فَتَلَمَّحَ|and he glimpsed|ل م ح|فَ + verb (form V) · past
+لَأْمَةَ|the armour of|ل أ م|noun
+الدِّرْعَ|the coat of mail|د ر ع|noun
+حَوْمَةِ|the thick of|ح و م|noun
+مَغْلُولًا|shackled|غ ل ل|passive participle
+مَهْزُومًا|defeated|ه ز م|passive participle
+الشَّقِيُّ|the wretched|ش ق و|adjective
+شِقْوَتُهُمْ|their wretchedness|ش ق و|noun + ـهُمْ
+شَقَاؤُهُمْ|their misery|ش ق و|noun + ـهُمْ
+أَفْلَسُوا|they became bankrupt|ف ل س|verb (form IV) · past · plural
+دَرَكِ|being overtaken by|د ر ك|noun
+وَدَرَكِ|and being overtaken by|د ر ك|وَ + noun
+لُحُوقِ|being reached by|ل ح ق|verbal noun
+شَمَاتَةِ|the gloating of|ش م ت|verbal noun
+وَشَمَاتَةِ|and the gloating of|ش م ت|وَ + verbal noun
+بِالْمُصِيبَةِ|at the misfortune|ص و ب|بِ + noun
+التَّأْجِيلُ|putting off|أ ج ل|verbal noun (form II)
+يَبْغِيهَا|seeks it|ب غ ي|verb · present + ـهَا
+وَيَبْغِيهَا|and seeks it|ب غ ي|وَ + verb · present + ـهَا
+مُعْوَجَّةً|crooked|ع و ج|participle (form IX) · feminine
+الْمَاجِنُ|the shameless|م ج ن|active participle
+بِالْمُجُونِ|in shamelessness|م ج ن|بِ + verbal noun
+الْمُغْتَرِّينَ|the deluded|غ ر ر|participle (form VIII) · plural
+الْمَخْدُوعِينَ|the deceived|خ د ع|passive participle · plural
+الْمَكَائِدِ|schemes|ك ي د|noun · plural
+انْقِسَامِهِ|its division|ق س م|verbal noun (form VII) + ـهِ
+أَقْسَامِهِ|its kinds|ق س م|noun · plural + ـهِ
+نَفْسَانِيٌّ|of the soul|ن ف س|nisbah
+اخْتِيَارِيٌّ|by choice|خ ي ر|nisbah
+وَاضْطِرَارِيٌّ|and by compulsion|ض ر ر|وَ + nisbah
+الْبَدَنِيُّ|of the body|ب د ن|nisbah
+الِاضْطِرَارِيُّ|by compulsion|ض ر ر|nisbah
+الِاضْطِرَارِيَّيْنِ|compulsory|ض ر ر|nisbah · dual
+الِاخْتِيَارِيَّيْنِ|chosen|خ ي ر|nisbah · dual
+كَتَعَاطِي|like undertaking|ع ط و|كَ + verbal noun (form VI)
+كَالصَّبْرِ|like patience|ص ب ر|كَ + verbal noun
+كَصَبْرِ|like the patience of|ص ب ر|كَ + verbal noun
+وَالْجِرَاحَاتِ|and wounds|ج ر ح|وَ + noun · plural
+مُخْتَصَّةٌ|specific|خ ص ص|participle (form VIII) · feminine
+لِلْبَهَائِمِ|with the animals|ب ه م|لِ + noun · plural
+بِالْبَهَائِمِ|with the animals|ب ه م|بِ + noun · plural
+بِالنَّوْعَيْنِ|by the two kinds|ن و ع|بِ + noun · dual
+يُشَارِكُ|shares|ش ر ك|verb (form III) · present
+تُشَارِكُنَا|share with us|ش ر ك|verb (form III) · present · feminine + ـنَا
+كُلِّفْنَا|we were charged|ك ل ف|verb (form II) · past passive · we
+تَكْلِيفِهِ|being charged with it|ك ل ف|verbal noun (form II) + ـهِ
+كَالْحُبِّ|like love|ح ب ب|كَ + noun
+مُسْتَوُونَ|equal|س و ي|participle (form VIII) · plural
+كَغُسْلِ|like the bath for|غ س ل|كَ + noun
+مُسَاوَاتُهُمْ|their being equal|س و ي|verbal noun (form III) + ـهُمْ
+يُبْتَلَوْا|they were tried|ب ل و|verb (form VIII) · jussive passive · plural
+بِهَوًى|with desire|ه و ي|بِ + noun
+يُحَارِبُ|that fights|ح ر ب|verb (form III) · present
+كَالنَّفَسِ|like breathing|ن ف س|كَ + noun
+ثَبَاتُهُمْ|their constancy|ث ب ت|verbal noun + ـهُمْ
+مُنَازَعَةِ|struggle with|ن ز ع|verbal noun (form III)
+الْتَحَقَ|he joins|ل ح ق|verb (form VIII) · past
+مُحْتَاجٌ|in need|ح و ج|participle (form VIII)
+مُحْتَاجًا|in need|ح و ج|participle (form VIII)
+تَمْيِيزِهِ|his reaching discernment|م ي ز|verbal noun (form II) + ـهِ
+اللَّعِبِ|play|ل ع ب|noun
+ضَعْفِهَا|its weakness|ض ع ف|noun + ـهَا
+اسْتَعَانَ|it sought help|ع و ن|verb (form X) · past
+بِجَيْشِ|from the army of|ج ي ش|بِ + noun
+جَيْشَ|the army of|ج ي ش|noun
+لِجَيْشِ|the army of|ج ي ش|لِ + noun
+يَسْتَقِلَّانِ|are enough on their own|ق ل ل|verb (form X) · present · dual
+بِمُقَاوَمَةِ|to resist|ق و م|بِ + verbal noun (form III)
+وَمُقَاوَمَتِهِ|and its resisting|ق و م|وَ + verbal noun (form III) + ـهِ
+إِشْرَاقَ|the dawning of|ش ر ق|verbal noun (form IV)
+التَّدْرِيجِ|degrees|د ر ج|verbal noun (form II)
+خَيْطُ|the thread of|خ ي ط|noun
+يَتَزَايَدُ|increases|ز ي د|verb (form VI) · present
+قَاصِرَةٌ|limited|ق ص ر|active participle · feminine
+وَمَضَارِّهَا|and its harms|ض ر ر|وَ + noun · plural + ـهَا
+تَعَلُّقُهَا|its relating|ع ل ق|verbal noun (form V) + ـهَا
+وَمَفَاسِدِهَا|and its harms|ف س د|وَ + noun · plural + ـهَا
+ضَوْئِهَا|its light|ض و أ|noun + ـهَا
+الْأَسْلِحَةِ|weapons|س ل ح|noun · plural
+نَصَرَهُ|helps him|ن ص ر|verb · past + ـهُ
+خَذَلَهُ|forsakes|خ ذ ل|verb · past + ـهُ
+وَالْمَخْذُولُ|and the forsaken|خ ذ ل|وَ + passive participle
+الْمَنْزِلَتَيْنِ|the two abodes|ن ز ل|noun · dual
+لِدَاعِي|to the caller of|د ع و|لِ + active participle
+وَالْوَاصِلُونَ|and those who reach|و ص ل|وَ + active participle · plural
+الرُّتْبَةِ|rank|ر ت ب|noun
+جَاهَدُوا|strove|ج ه د|verb (form III) · past · plural
+جِهَادِهِ|striving for Him|ج ه د|verbal noun (form III) + ـهِ
+مُنَازِعُهُ|its opponent|ن ز ع|active participle (form III) + ـهُ
+فَيَسْتَسْلِمَ|so … surrenders|س ل م|فَ + verb (form X) · subjunctive
+فَيَقُودُونَهُ|and they lead him|ق و د|فَ + verb · present · plural + ـهُ
+حَالَتَانِ|two states|ح و ل|noun · dual
+جُنْدِهِمْ|their army|ج ن د|noun + ـهِمْ
+الْفَاجِرِ|the wicked|ف ج ر|active participle
+الْمُتَسَلِّطِ|domineering|س ل ط|participle (form V)
+وَالْمُبْتَدِعِ|and the innovator|ب د ع|وَ + participle (form VIII)
+الْمَتْبُوعِ|who is followed|ت ب ع|passive participle
+فَارْتَقَى|then rose|ر ق ي|فَ + verb (form VIII) · past
+وَاشْتَرَوُا|and bought|ش ر ي|وَ + verb (form VIII) · past · plural
+الْمُحَارِبُ|the one who wages war|ح ر ب|active participle (form III)
+وَتَحْرِيفًا|and distortion|ح ر ف|وَ + verbal noun (form II)
+لِيَصُدَّ|to turn away|ص د د|لِ + verb · subjunctive
+الْوَجْهَيْنِ|two faces|و ج ه|noun · dual
+الْمُتَلَاعِبُ|the frivolous|ل ع ب|participle (form VI)
+أَنْفَاسَهُ|his breaths|ن ف س|noun · plural + ـهُ
+وَاشَوْقَاهُ|oh how I long!|ش و ق|interjection of longing
+وَصِيَامِي|and my fasting|ص و م|وَ + verbal noun + ـي
+بِعَمَلِي|by my deeds|ع م ل|بِ + noun + ـي
+اسْتِهَانَةٌ|belittling|ه و ن|verbal noun (form X)
+الْخَطَايَا|sins|خ ط أ|noun · plural
+الْقُدُومُ|the arrival|ق د م|verbal noun
+غَرِيقٌ|drowning|غ ر ق|adjective
+أَتُوبُ|I will repent|ت و ب|verb · present · I
+بِسَاحَتِي|upon me|س و ح|بِ + noun + ـي
+وَقُبِلَتْ|and was accepted|ق ب ل|وَ + verb · past passive · feminine
+شَهَوَاتِهِمْ|their desires|ش ه و|noun · plural + ـهِمْ
+كَالْأَسِيرِ|like the captive|أ س ر|كَ + noun
+أَسِيرًا|a captive|أ س ر|noun
+يَسْتَعْمِلُهُ|employs him|ع م ل|verb (form X) · present + ـهُ
+الْخَنَازِيرِ|pigs|خ ن ز ر|noun · plural
+بِقَهْرِهِ|by overpowering|ق ه ر|بِ + verbal noun + ـهِ
+وَسَلَّمَهُ|and handed him over|س ل م|وَ + verb (form II) · past + ـهُ
