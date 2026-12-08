@@ -13,7 +13,7 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 - al-Fawāʾid (fw): fw-1 to fw-13 (… addressing of the Qurʾān; emptying the heart; al-Takāthur). Next: JK000060 line 647 “تنبيه — من لم ينتفع بعينه…”.
 - Ṣayd al-Khāṭir (sk): introduction + fuṣūl 1–19 + the rest of faṣl 19 (sk-20, sk-21). Next: “فصل حياة البرزخ” (SaydKhatir JK010547 line 558).
 - ʿUmdat al-Aḥkām (um): COMPLETE — all 423 ḥadīth (um-1 to um-70). SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
-- al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-5 (to “وليس شيء من الأسباب أنفع من الدعاء”). Next: “ولما كان الصحابة… وكان عمر يستنصر به”.
+- al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-6 (to “فالتاريخ تفصيل لجزئيات…”). Next: “فصل الأمر الثاني أن يحذر مغالطة نفسه” (DaWaDawa JK000062 line 324).
 - ʿUddat al-Ṣābirīn (us): us-0 to us-5 (to the end of Bāb 4). Next: Bāb 5 “في انقسامه باعتبار محله”.
 - Qurʾān: all 114 sūrahs; sūrahs 2–35 from Tanzil (verbatim). About 4,600 word forms in 2–35 still use the site dictionary instead of their own glossary line (list: run addq_all.py → qmiss.txt).
 
