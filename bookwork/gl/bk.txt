@@ -1,0 +1,20 @@
+الْخَمْسَ|five|خ م س|number
+الْغُرُورَ|false confidence|غ ر ر|noun
+الْغُرُورُ|delusion|غ ر ر|noun
+الْكَيِّسُ|the wise|ك ي س|adjective
+تَعَلُّقِ|the reach of|ع ل ق|verbal noun (form V)
+تُكَفِّرُ|they expiate|ك ف ر|verb (form II) · present · feminine
+يُكَفِّرُ|expiates|ك ف ر|verb (form II) · present
+جَعْلَ|making|ج ع ل|verbal noun
+حَسَّنَّا|we thought well|ح س ن|verb (form II) · past · we
+سِرَّهُ|his secret|س ر ر|noun + ـهُ
+مُصِرٌّ|persisting|ص ر ر|active participle (form IV)
+وَالظَّلَمَةُ|and wrongdoers|ظ ل م|وَ + noun · plural
+وَجَهْلُهُ|and his ignorance|ج ه ل|وَ + noun + ـهُ
+عَمِلَهَا|he did|ع م ل|verb · past + ـهَا
+عَجْزٌ|helplessness|ع ج ز|noun
+وَيَقْبَلَ|and accept|ق ب ل|وَ + verb · subjunctive
+يُخْلِفَ|break|خ ل ف|verb (form IV) · subjunctive
+شَكَّ|doubted|ش ك ك|verb · past
+تَيَقُّنُهُ|his certainty|ي ق ن|verbal noun (form V) + ـهُ
+وَنَفْيُ|and negating|ن ف ي|وَ + verbal noun

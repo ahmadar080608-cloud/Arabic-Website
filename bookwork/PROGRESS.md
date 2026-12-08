@@ -13,7 +13,7 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 - al-Fawāʾid (fw): fw-1 to fw-17 (… sins are wounds; buy back your soul). Next: JK000060 line 824 “فائدة من فقد أنسه بالله بين الناس”.
 - Ṣayd al-Khāṭir (sk): introduction + fuṣūl to sk-25 (… Ṭarīq al-Falāḥ, Asbāb al-Ḥirṣ, Ḥaqīqat al-ʿAmal). Next: “فصل بين العلم والعمل” (SaydKhatir JK010547 line 734).
 - ʿUmdat al-Aḥkām (um): COMPLETE — all 423 ḥadīth (um-1 to um-70). SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
-- al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-7 (to “لم يفرق بين الشرك وغيره”). Next: “وكاغترار بعض الجهال بقوله ﴿يا أيها الإنسان ما غرك﴾” (DaWaDawa JK000062 line 375).
+- al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-8 (to the ḥadīth “الكيس من دان نفسه”). Next: “وبالجملة فحسن الظن إنما يكون مع انعقاد أسباب النجاة” (DaWaDawa JK000062 line 446).
 - ʿUddat al-Ṣābirīn (us): us-0 to us-7 (to the end of Bāb 6). Next: Bāb 7 “في ذكر أقسامه باعتبار متعلقه” (CuddatSabirin JK000057 line 468).
 - Qurʾān: all 114 sūrahs; sūrahs 2–35 from Tanzil (verbatim). About 4,600 word forms in 2–35 still use the site dictionary instead of their own glossary line (list: run addq_all.py → qmiss.txt).
 
