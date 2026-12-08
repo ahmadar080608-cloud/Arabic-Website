@@ -10,7 +10,7 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 ʿUmdat al-Aḥkām is NOT locked: it is written to ../umdah.js (Ḥadīth tab).
 
 ## Where each book stands (next = where to continue)
-- al-Fawāʾid (fw): fw-1 to fw-14 (… short sayings; “ṭūbā for the one fair to his Lord”). Next: JK000060 line 707 “فائدة الغيرة غيرتان”.
+- al-Fawāʾid (fw): fw-1 to fw-15 (… ghayrah; sayings to “كفى بك فخرا أنه لك رب”). Next: “فصل إياك والمعاصي فإنها أذلت عز اسجدوا” (JK000060 ~line 732).
 - Ṣayd al-Khāṭir (sk): introduction + fuṣūl 1–19 + the rest of faṣl 19 (sk-20, sk-21). Next: “فصل حياة البرزخ” (SaydKhatir JK010547 line 558).
 - ʿUmdat al-Aḥkām (um): COMPLETE — all 423 ḥadīth (um-1 to um-70). SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
 - al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-6 (to “فالتاريخ تفصيل لجزئيات…”). Next: “فصل الأمر الثاني أن يحذر مغالطة نفسه” (DaWaDawa JK000062 line 324).
