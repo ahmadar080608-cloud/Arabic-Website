@@ -1,0 +1,20 @@
+فَيَصِلُونَ|so they join|و ص ل|فَ + verb · present · plural
+يَصِلُونَ|join|و ص ل|verb · present · plural
+طَرَفٍ|a side|ط ر ف|noun
+وَطَرَفٍ|and a side|ط ر ف|وَ + noun
+صُنْعَ|doing|ص ن ع|verbal noun
+طَلَبٌ|demand|ط ل ب|verbal noun
+نَهْيٌ|prohibition|ن ه ي|verbal noun
+وَنَهْيٍ|and a prohibition|ن ه ي|وَ + verbal noun
+فَكَمُلَ|and became complete|ك م ل|فَ + verb · past
+فَفَرْضُهُ|so his duty|ف ر ض|فَ + noun + ـهُ
+تُسْقِطُ|cancels|س ق ط|verb (form IV) · present · feminine
+يُسْقِطُ|cancel|س ق ط|verb (form IV) · present
+مُتَعَلَّقَ|the object of|ع ل ق|passive participle (form V)
+وَمُتَعَلَّقُ|and the object of|ع ل ق|وَ + passive participle (form V)
+فَوَصَفَهُمْ|so He described them|و ص ف|فَ + verb · past + ـهُمْ
+وَصَفَهُمْ|He described them|و ص ف|verb · past + ـهُمْ
+عَهِدَهُ|He entrusted|ع ه د|verb · past + ـهُ
+وَيُقَدِّرُهُ|and ordains|ق د ر|وَ + verb (form II) · present + ـهُ
+كَوْنِيٌّ|of creation|ك و ن|nisbah
+دِينِيٌّ|religious|د ي ن|nisbah
