@@ -10,7 +10,7 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 ʿUmdat al-Aḥkām is NOT locked: it is written to ../umdah.js (Ḥadīth tab).
 
 ## Where each book stands (next = where to continue)
-- al-Fawāʾid (fw): fw-1 to fw-17 (… sins are wounds; buy back your soul). Next: JK000060 line 824 “فائدة من فقد أنسه بالله بين الناس”.
+- al-Fawāʾid (fw): fw-1 to fw-18 (… intimacy with Allah; Dhū al-Bijādayn). Next: JK000060 line 861 “فصل الدنيا كامرأة بغي”.
 - Ṣayd al-Khāṭir (sk): introduction + fuṣūl to sk-25 (… Ṭarīq al-Falāḥ, Asbāb al-Ḥirṣ, Ḥaqīqat al-ʿAmal). Next: “فصل بين العلم والعمل” (SaydKhatir JK010547 line 734).
 - ʿUmdat al-Aḥkām (um): COMPLETE — all 423 ḥadīth (um-1 to um-70). SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
 - al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-8 (to the ḥadīth “الكيس من دان نفسه”). Next: “وبالجملة فحسن الظن إنما يكون مع انعقاد أسباب النجاة” (DaWaDawa JK000062 line 446).
