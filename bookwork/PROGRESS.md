@@ -10,7 +10,7 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 ʿUmdat al-Aḥkām is NOT locked: it is written to ../umdah.js (Ḥadīth tab).
 
 ## Where each book stands (next = where to continue)
-- al-Fawāʾid (fw): fw-1 to fw-16 (… Ādam and Salmān). Next: JK000060 line 761 “الذنوب جراحات ورب جرح وقع في مقتل”.
+- al-Fawāʾid (fw): fw-1 to fw-17 (… sins are wounds; buy back your soul). Next: JK000060 line 824 “فائدة من فقد أنسه بالله بين الناس”.
 - Ṣayd al-Khāṭir (sk): introduction + fuṣūl to sk-23 (… Ḥayāt al-Barzakh, Ḥayrat ʿĀlim). Next: “فصل طريق الفلاح” (SaydKhatir JK010547 line 662).
 - ʿUmdat al-Aḥkām (um): COMPLETE — all 423 ḥadīth (um-1 to um-70). SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
 - al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-7 (to “لم يفرق بين الشرك وغيره”). Next: “وكاغترار بعض الجهال بقوله ﴿يا أيها الإنسان ما غرك﴾” (DaWaDawa JK000062 line 375).
