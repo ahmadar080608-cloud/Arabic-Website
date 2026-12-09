@@ -784,6 +784,8 @@ html,body{overflow-x:hidden}
 .dq-muk{font-size:21px;line-height:2}.dq-parts{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0}.dq-parts .ar{font-size:20px}
 .dq-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.dq-links a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit}.dq-links a span{display:block;font-size:12.5px;opacity:.7;margin-top:3px}
 .dq-enlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.dq-en{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:none;color:inherit;cursor:pointer;text-align:left}.dq-en .ar{font-size:22px}.dq-en i{font-size:11.5px;opacity:.6}
+.wp-alm{display:block;text-align:center;margin-top:8px;font-size:13px;font-weight:600;color:var(--accent,#b9822b)}
+.dq-alm{display:inline-block;margin-top:10px;padding:9px 14px;border-radius:999px;background:var(--accent,#b9822b);color:#fff!important;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -1402,7 +1404,7 @@ function showWord(el){
       :`<div class="wp-e"><div class="wp-m">Not in the dictionary yet</div><div class="wp-n">Let me know this word and I’ll add it.</div></div>`}
     ${rootHtml}
     ${card?`<div class="wp-deck"><span>In your deck · ${esc(card.cat)}${card.ln>=1&&card.ln<100?` · Lesson ${card.ln}`:''}</span>${card.aud?`<button class="wp-play" data-aud="${card.aud}">▶ Listen</button>`:''}</div>`
-      :(()=>{ const g=guessAdd(r,el), have=inDeck(g.kind==='v'?g.past:g.ar); return have?`<div class="wp-deck"><span>✓ In your flashcards · ${esc(have.cat)}</span></div>`:`<button class="wp-add">＋ Add to my flashcards</button>`; })()}`;
+      :(()=>{ const g=guessAdd(r,el), have=inDeck(g.kind==='v'?g.past:g.ar); return (have?`<div class="wp-deck"><span>✓ In your flashcards · ${esc(have.cat)}</span></div>`:`<button class="wp-add">＋ Add to my flashcards</button>`)+`<a class="wp-alm" href="${almaany(word)}" target="_blank" rel="noopener">Look it up in Almaany ↗</a>`; })()}`;
   pop.classList.add('on');
   const b=el.getBoundingClientRect(), W=innerWidth;
   if(W<600){ pop.style.left='';pop.style.top=''; pop.classList.add('sheet'); }
@@ -1733,6 +1735,8 @@ function guessAdd(r,el){
   return g;
 }
 const BW={'ا':'A','أ':'A','إ':'A','آ':'A','ء':'A','ؤ':'A','ئ':'A','ب':'b','ت':'t','ث':'v','ج':'j','ح':'H','خ':'x','د':'d','ذ':'*','ر':'r','ز':'z','س':'s','ش':'$','ص':'S','ض':'D','ط':'T','ظ':'Z','ع':'E','غ':'g','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'y','ة':'p'};
+// Almaany (almaany.com), the popular Arabic–English dictionary — opens the word on their site
+function almaany(w){ return 'https://www.almaany.com/ar/dict/ar-en/'+encodeURIComponent((w||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[،.:!؟?؛«»"()﴿﴾]/g,'').trim())+'/'; }
 function aaLink(g,e){
   const src=(e&&e.r)||(g.kind==='v'&&g.past)||g.ar||'';
   const q=[...src.replace(/[\u064B-\u0652\u0670\u0640\s]/g,'')].map(c=>BW[c]||'').join('');
@@ -1751,7 +1755,7 @@ function addForm(r,el){
         <div class="af-sub">Ism fāʿil — saved as its own card in <b>Ism Fāʿil (Doers)</b></div>${fld('fa','The doer',1,'leave empty to skip')}${fld('faEn','Meaning',0)}`}
       ${dictPanel(g)}
       <p class="af-note">${g._wk==='busy'?'Looking the word up in Wiktionary and the classical dictionaries…':g._wk==='none'?'Wiktionary had nothing more for this word — fill in what’s missing.':'Filled in from the site’s glossaries, Wiktionary and Lane’s Lexicon. Check the vowels before saving.'}</p>
-      <div class="af-dict"><a href="${aaLink(g,ent)}" target="_blank" rel="noopener">Look it up in Hans Wehr &amp; Lane’s Lexicon ↗</a> <span>(opens the root’s page in Arabic Almanac)</span></div>
+      <div class="af-dict"><a href="${almaany(g.kind==='v'&&g.past?g.past:g.ar)}" target="_blank" rel="noopener">Look it up in Almaany ↗</a> · <a href="${aaLink(g,ent)}" target="_blank" rel="noopener">Hans Wehr &amp; Lane’s Lexicon ↗</a></div>
       <div class="af-ctx"><span class="ctx-l">Where you read it</span><div class="ar" dir="rtl">${ctxHtml(g)}</div></div>
       <div class="af-btns"><button class="af-c">Cancel</button><button class="af-s">Save card</button></div></div>`;
     pop.querySelector('.wp-x').onclick=closePop;

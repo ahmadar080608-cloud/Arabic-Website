@@ -107,7 +107,7 @@ function renderDict(){
     const none=!site&&!wk&&!laneHTML&&!muk?`<section class="panel"><p class="muted">None of the built-in dictionaries had “${esc(q)}”. Try the dictionary form (past tense for verbs, singular without ال for nouns), type the root (e.g. <span class="ar">ك ت ب</span>), or use the links below.</p></section>`:'';
     body=`<section class="panel dq-word"><div class="ar dq-big"><span class="tw">${esc(q)}</span> <button class="wp-say" onclick="say(${JSON.stringify(q).replace(/"/g,'&quot;')},event)">🔊</button></div>
       ${r.root?`<div class="muted">Root <span class="ar dq-root">${esc(r.root.replace(/ء/g,'أ').split(' ').join(' · '))}</span>${r.guessed?' <span class="small">(worked out from the word’s pattern — check it)</span>':''}</div>`:''}
-      <p class="muted small">Tap the word to add it to your flashcards.</p></section>
+      <p class="muted small">Tap the word to add it to your flashcards.</p><a class="dq-alm" href="${almaany(q)}" target="_blank" rel="noopener">Open in Almaany المعاني ↗</a></section>
       ${site}${wk}${laneHTML}${muk}${qur}${none}
       <section class="panel"><div class="panel-h"><h2>More dictionaries</h2><span class="muted small">open in a new tab</span></div>${dqLinks(q,r.root)}</section>`;
   } else {
