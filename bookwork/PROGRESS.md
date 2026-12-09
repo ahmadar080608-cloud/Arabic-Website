@@ -10,7 +10,7 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 ʿUmdat al-Aḥkām is NOT locked: it is written to ../umdah.js (Ḥadīth tab).
 
 ## Where each book stands (next = where to continue)
-- al-Fawāʾid (fw): fw-1 to fw-18 (… intimacy with Allah; Dhū al-Bijādayn). Next: JK000060 line 861 “فصل الدنيا كامرأة بغي”.
+- al-Fawāʾid (fw): fw-1 to fw-19 (… the faithless world; “the strangest of things”). Next: JK000060 line 906 (after “والوقت ضائع بينهما”).
 - Ṣayd al-Khāṭir (sk): introduction + fuṣūl to sk-26 (… Bayn al-ʿIlm wa al-ʿAmal; al-Tafakkur fī Allāh wa Maḥabbatuh). Next: “فصل التسليم للحكمة العليا” (SaydKhatir JK010547 line 788).
 - ʿUmdat al-Aḥkām (um): COMPLETE — all 423 ḥadīth (um-1 to um-70). SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
 - al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-9 (to the ṣabgh ḥadīth of Muslim). Next: the ḥadīth of al-Barāʾ “خرجنا مع رسول الله في جنازة رجل من الأنصار” (DaWaDawa JK000062 line 491).
