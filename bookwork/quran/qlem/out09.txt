@@ -1,0 +1,295 @@
+1|let (enemies) rejoice;let rejoice
+2|return (in repentance), be Jewish;returned
+3|encompass;encompassed
+4|gush forth;gushed forth
+5|keep the Sabbath;kept the Sabbath
+6|proclaim, declare;proclaimed
+7|raise, shake;raised
+8|lead on step by step;led on step by step
+9|become heavy;became heavy
+10|listen in silence;listened in silence
+11|cover, overwhelm;covered
+12|distinguish, separate;distinguished
+13|heap up;heaped up
+14|make an appointment;made an appointment
+15|make few;made few
+16|stand firm;stood firm
+17|disperse, scatter;dispersed
+18|strike fear, terrify;struck fear
+19|subdue thoroughly;subdued thoroughly
+20|take as spoils;took as spoils
+21|give power over;gave power over
+22|travel freely;travelled freely
+23|pass, slip away;passed
+24|seek protection;sought protection
+25|attack, defame;attacked
+26|heal;healed
+27|be spacious;was spacious
+28|follow (a religion), accept;followed
+29|imitate;imitated
+30|heat;heated;heated
+31|brand;branded
+32|adjust, make agree;adjusted
+33|cling heavily;clung heavily
+34|replace;replaced
+35|hold back;held back
+36|hasten about, spread;hastened about
+37|fall;fell
+38|rush;rushed
+39|be displeased;was displeased
+40|oppose;opposed
+41|cause to follow;caused to follow
+42|weep;wept
+43|be sincere;were sincere
+44|persist (in hypocrisy);persisted
+45|found, lay the foundation;founded
+46|collapse;collapsed
+47|pledge allegiance, trade;pledged
+48|stay behind;stayed behind
+49|gain understanding;gained understanding
+50|be near;were near
+51|make known;made known
+52|be adorned;was adorned
+53|separate;separated
+54|send ahead (deeds);sent ahead
+55|recognise one another;recognised one another
+56|ask to be informed;asked to be informed
+57|turn away;turned away
+58|fold up, turn;folded up
+59|cover oneself;covered themselves
+60|be obscured;was obscured;obscured
+61|look down on;looked down on
+62|grieve, be distressed;grieved
+63|address, speak to;addressed
+64|boil, gush;boiled
+65|swallow;swallowed
+66|withhold (rain), stop;withheld
+67|seize, afflict;seized
+68|settle, make dwell;settled
+69|find strange;found strange
+70|sense, feel (fear);sensed
+71|wonder, be amazed;wondered
+72|travel by night;travelled by night
+73|be far, be done away with;was done away with
+74|lead (to water);led
+75|speak;spoke
+76|be happy;were happy;made happy
+77|pick up;picked up
+78|entice, make seem fair;enticed
+79|close, lock;closed
+80|affect deeply (with love);affected deeply
+81|prepare;prepared
+82|admire greatly;admired greatly
+83|blame;blamed
+84|refuse firmly;refused firmly
+85|incline;inclined
+86|interpret (dreams);interpreted
+87|remember;remembered
+88|be given rain, be relieved;were given rain;given rain
+89|press (juice);pressed
+90|become evident;became evident
+91|supply, equip;supplied
+92|receive by measure;received by measure
+93|bring provisions;brought provisions
+94|withdraw (in private);withdrew
+95|keep on, not cease;kept on
+96|search, seek news;searched
+97|think senile;thought senile
+98|be certain;were certain
+99|seem alike;seemed alike
+100|flow;flowed
+101|despair;despaired
+102|turn away;turned away;turned away
+103|prefer, love;preferred
+104|fail, be disappointed;failed
+105|sip;sipped
+106|swallow easily;swallowed easily
+107|blow hard;blew hard
+108|be impatient;were impatient
+109|uproot;uprooted;uprooted
+110|keep away;kept away
+111|make public;made public
+112|turn back, return;turned back
+113|ascend;ascended
+114|be dazzled;were dazzled;dazzled
+115|be afraid;was afraid
+116|disgrace, shame;disgraced
+117|lower;lowered
+118|proclaim openly;proclaimed openly
+119|bring home (in the evening);brought home
+120|send out to graze;sent out to graze
+121|pasture;pastured
+122|incline (of shadows);inclined
+123|bury;buried
+124|send, direct;sent
+125|find light;found light
+126|deny;denied
+127|go through, search;went through
+128|do evil;did evil
+129|erase;erased
+130|repel, scold;repelled
+131|squander;squandered
+132|measure (out);measured;measured
+133|weigh;weighed
+134|choose for;chose for
+135|shake (heads);shook
+136|bring under control;brought under control
+137|assault, rally;assaulted
+138|share;shared
+139|drive;drove
+140|pray at night (tahajjud);prayed at night
+141|cause to gush forth;caused to gush forth
+142|ascend;ascended
+143|die down, abate;died down
+144|be quiet, lower the voice;lowered the voice
+145|spread out;spread out
+146|prepare;prepared
+147|incline away;inclined away
+148|pass by, turn away from;passed by
+149|ask one another;asked one another
+150|be cautious, be courteous;was courteous
+151|make known (of them);made known
+152|argue;argued
+153|make heedless;made heedless
+154|adorn;adorned;adorned
+155|surround;surrounded
+156|talk with;talked with
+157|perish;perished
+158|scatter;scattered
+159|leave out;left out
+160|go on, pass;went on
+161|accompany;accompanied
+162|help;helped
+163|level up;levelled up
+164|spread (with grey);spread
+165|appear in form;appeared in form
+166|shake;shook
+167|let fall;let fall
+168|point;pointed
+169|split, crack;split
+170|be fitting, befit;was fitting
+171|perish;perished
+172|beat down (leaves);beat down
+173|open, expand;opened
+174|choose, prepare;chose
+175|slacken;slackened
+176|act hastily (against);acted hastily
+177|pasture;pastured
+178|destroy utterly;destroyed utterly
+179|prevail, be uppermost;prevailed
+180|swallow up;swallowed up
+181|prefer;preferred
+182|make hasten;made hasten
+183|be long;was long
+184|burn;burned
+185|be humbled;were humbled
+186|be naked;was naked
+187|be thirsty;was thirsty
+188|suffer the sun's heat;suffered the sun's heat
+189|be disgraced;were disgraced
+190|break, destroy;destroyed
+191|grow weary;grew weary
+192|slacken, cease;slackened
+193|raise (the dead);raised
+194|approve;approved
+195|separate, split apart;separated
+196|guard, protect;guarded
+197|be protected;were protected;protected
+198|dive;dived
+199|descend swiftly;descended swiftly
+200|draw near;drew near
+201|come down to, arrive at;came down to
+202|desire;desired
+203|announce, warn;announced
+204|honour, respect;honoured
+205|demolish;demolished;demolished
+206|make precise;made precise
+207|dispute;disputed
+208|assault, attack;assaulted
+209|snatch away;snatched away
+210|recover, rescue;recovered
+211|be blessed;was blessed
+212|grow;grew
+213|claim superiority;claimed superiority
+214|turn back on heels;turned back
+215|persist;persisted
+216|seek refuge;sought refuge
+217|be present, attend;were present
+218|burn (the face);burned
+219|spread;spread
+220|be pure;was pure
+221|swear (not to give);swore
+222|ask permission, seek familiarity;asked permission
+223|make a contract of emancipation;made a contract
+224|turn about;turned about
+225|be unjust;was unjust
+226|slip away;slipped away
+227|go against, disobey;went against
+228|have written;had written
+229|recite in measured tones;recited in measured tones
+230|spend the night;spent the night
+231|be stingy;were stingy
+232|commit adultery;committed adultery
+233|bring into view;brought into view;brought into view
+234|throw headlong;threw headlong;thrown headlong
+235|build;built
+236|amuse oneself, play;played
+237|wander aimlessly;wandered
+238|warm oneself;warmed themselves
+239|look back;looked back
+240|reject, deny;rejected
+241|crush;crushed
+242|smile;smiled
+243|inspect;inspected
+244|slaughter;slaughtered
+245|disguise;disguised
+246|swear to one another;swore to one another
+247|follow close behind;followed close behind
+248|throw down (on the face);threw down;thrown down
+249|strike with the fist;struck with the fist
+250|cry for help;cried for help
+251|plot, take counsel;plotted
+252|keep back;kept back
+253|take away (their flocks);took away
+254|make difficult;made difficult
+255|be prolonged;was prolonged
+256|convey (one after another);conveyed
+257|bring, collect;brought;brought
+258|be ungrateful (in plenty);was ungrateful
+259|burden;burdened
+260|turn over, return;turned over;returned
+261|write;wrote
+262|despair;despaired
+263|delight;delighted;made to delight
+264|reach evening;reached evening
+265|display, reveal;revealed
+266|despair;despaired
+267|be divided;were divided
+268|prepare (a place);prepared
+269|turn away (the cheek);turned away
+270|forsake;forsook
+271|intend;intended
+272|attack (with sharp tongues);attacked
+273|take captive;took captive
+274|tread, set foot;trod
+275|come!;came
+276|be soft (in speech);were soft
+277|display oneself;displayed
+278|marry (to);married (to)
+279|count (the waiting period);counted
+280|marry;married
+281|set aside;set aside
+282|bring near, draw close;brought near
+283|be neighbours;were neighbours
+284|fear;feared
+285|descend;descended
+286|make soft;made soft
+287|make flow;made flow
+288|recompense;recompensed
+289|lengthen (the distance);lengthened
+290|be relieved of fear;was relieved of fear;relieved of fear
+291|join, attach;joined
+292|be terrified;were terrified
+293|intervene, come between;came between;intervened
+294|ascend;ascended
+295|cry out;cried out

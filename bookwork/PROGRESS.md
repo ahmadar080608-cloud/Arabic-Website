@@ -15,7 +15,7 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 - ʿUmdat al-Aḥkām (um): COMPLETE — all 423 ḥadīth (um-1 to um-70). SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
 - al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-10 (to the ḥadīth of Buraydah, “ayyuhā al-nās utītum”). Next: Jābir in Muslim “كل ما أسكر حرام … طينة الخبال” (DaWaDawa JK000062 line 550).
 - ʿUddat al-Ṣābirīn (us): us-0 to us-10 (Bāb 9 to “ṣalawātu Allāhi wa salāmuhu ʿalayhim ajmaʿīn”). Next: “فإن قيل أي أنواع الصبر الثلاثة أكمل” (CuddatSabirin JK000057 line 645).
-- Qurʾān: all 114 sūrahs; sūrahs 2–35 from Tanzil (verbatim). About 4,600 word forms in 2–35 still use the site dictionary instead of their own glossary line (list: run addq_all.py → qmiss.txt).
+- Qurʾān: all 114 sūrahs; sūrahs 2–35 from Tanzil (verbatim). Every word form in 2–35 has its own glossary line (built from the Quranic Arabic Corpus + bookwork/quran/qlem meanings; see bookwork/quran).
 
 
 Build note: build.py now prefers an exact match after stripping وَ/فَ over a tashkīl-stripped guess (stops وَلَمْ being read as وَلِمَ). Before publishing, run `PYTHONPATH=. python3 fz.py <chapter files>` style check for fuzzy matches and add exact lines (gl/i.txt) where the guess has a different meaning.

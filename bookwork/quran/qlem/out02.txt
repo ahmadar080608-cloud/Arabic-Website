@@ -1,0 +1,300 @@
+1|weighing, weight
+2|humbled, disgraced (one)|those humbled
+3|left (side)|left sides
+4|tribe, kind, host
+5|made subservient (thing)|made subservient (things)
+6|blind (of heart)|blind (ones)
+7|one who hates, unwilling|those who hate
+8|white|white (ones)
+9|one who throws|those who throw
+10|omen, fate, bird
+11|the sea, river
+12|humiliation
+13|the Sabbath
+14|story, narration
+15|guide
+16|sleep
+17|weakness
+18|patient woman|patient women
+19|giving water, drinking cup
+20|kinsfolk, clan
+21|more beloved, dearer
+22|striving, jihād
+23|fleeing, turning back|those turning back
+24|rabbis, scholars|rabbis, scholars
+25|monks|monks
+26|one who waits|those who wait
+27|spending, expenditure|spendings
+28|disgrace
+29|Thamūd
+30|opposite sides; behind
+31|heat
+32|good thing|good things
+33|weak (one)|the weak
+34|evil
+35|one who guards|those who guard
+36|stormy
+37|plant, vegetation
+38|weight (of)
+39|severe, intense
+40|Egypt
+41|All-Aware, aware
+42|despairing
+43|one who leaves|those who leave
+44|lowest, meanest|lowest (people)
+45|Hūd
+46|sighing, groaning
+47|band, group
+48|well-wisher, sincere adviser|sincere advisers
+49|water-drawer; one who comes to (it)
+50|shirt
+51|master, husband|masters, leaders
+52|prison
+53|the Irresistible, Subduer
+54|established, secure
+55|treasures, storehouses|treasures
+56|host, one who receives guests|hosts
+57|caravan
+58|insight, clear proof|clear proofs
+59|glory be to
+60|clustered (palms)|clustered (palms)
+61|turning back, return
+62|ornament
+63|return (in repentance)
+64|fruit, food
+65|helper (to rescue)
+66|destination, journey's end
+67|very unjust
+68|garments, shirts|garments
+69|known, appointed
+70|sect, party|sects, kinds
+71|jinn
+72|one who saves|those who save
+73|at sunrise|at sunrise
+74|grapes, vine|grapes
+75|foundations|foundations
+76|roof, ceiling
+77|belly, inside|bellies
+78|easy to swallow, pleasant
+79|fear
+80|one who does good|those who do good
+81|done, fulfilled
+82|one living in luxury|those living in luxury
+83|gift, giving
+84|neck|necks
+85|asked about, questioned
+86|side
+87|way out; brought out
+88|revelation, sending down
+89|upright, correct
+90|barren, dry
+91|cave
+92|left
+93|dog
+94|three
+95|place of return
+96|one who triumphs, helps himself|those who triumph
+97|one who misleads|those who mislead
+98|support, helper
+99|destruction
+100|barrier, dam|two barriers
+101|Yaʾjūj (Gog)
+102|Maʾjūj (Magog)
+103|even, sound, straight
+104|trunk (of a palm)
+105|right (side)
+106|Idrīs
+107|livelihood, way of living
+108|blessed
+109|establishing
+110|lump of flesh
+111|formed
+112|clothes, garments|clothes, garments
+113|Ibrāhīm (Abraham)
+114|standing (one)|those standing
+115|falsehood, false testimony
+116|All-Powerful, able
+117|guide
+118|with, before, in the presence of
+119|one who says, speaker|those who say
+120|fifth
+121|four
+122|lie, slander
+123|evil woman, evil thing|evil women
+124|private part, chastity|private parts
+125|bosom, neck opening|bosoms
+126|lamp
+127|glass
+128|blessed
+129|wave|waves
+130|paternal uncle|paternal uncles
+131|maternal uncle|maternal uncles
+132|rain
+133|place of residence, abode
+134|room, chamber|rooms
+135|one of firm faith|those of firm faith
+136|treasure|treasures
+137|one who strays|those who stray
+138|drinking share
+139|valley
+140|safe, secure (one)|those who are safe
+141|grief
+142|ah! (wonder)
+143|Luqmān
+144|weakness
+145|covering, veil
+146|rainstorm
+147|thunder
+148|rivals, equals (to Allah)|rivals, equals (to Allah)
+149|sūrah, chapter
+150|purified
+151|one who returns|those who return
+152|drinking place
+153|one
+154|lower, nearer
+155|despised, rejected|despised (ones)
+156|cow
+157|old
+158|middle-aged, between
+159|bright (in colour)
+160|trained, tame
+161|mark, blemish
+162|stones|stones
+163|this world, nearest
+164|covered, wrapped (hearts)|wrapped
+165|one who removes
+166|Mīkāl (Michael)
+167|Babylon
+168|Hārūt
+169|Mārūt
+170|man, person
+171|one who harms|those who harm
+172|envy
+173|ruin
+174|east
+175|where
+176|All-Encompassing, vast
+177|place of prayer
+178|one who circles (the Kaʿbah)|those who circle (the Kaʿbah)
+179|prostration
+180|Yaʿqūb (Jacob)
+181|Isḥāq (Isaac)
+182|colour, hue
+183|great, hard
+184|where, wherever
+185|follower
+186|doubter|doubters
+187|direction
+188|one who turns towards
+189|hunger
+190|al-Marwah
+191|one who curses|those who curse
+192|cause, means, tie|ties, means
+193|return, another chance
+194|regret|regrets
+195|call
+196|towards, in the direction of
+197|neck, slave|necks, slaves
+198|one who fulfils|those who fulfil
+199|the killed|the killed
+200|free man
+201|one making a will
+202|partiality, injustice
+203|hardship
+204|caller
+205|now
+206|new moons|new moons
+207|sacred thing, sanctity|sacred things
+208|destination, place of sacrifice
+209|residents (of)
+210|disobedience, wickedness
+211|blame, sin
+212|place of ritual, al-Mashʿar
+213|most quarrelsome
+214|pleasure, approval
+215|peace, Islam
+216|all together, completely
+217|clouds
+218|when
+219|dislike, hardship
+220|one who purifies himself|those who purify themselves
+221|waiting
+222|more entitled, more worthy
+223|taking back
+224|divorce
+225|keeping, retaining
+226|releasing
+227|harm
+228|clothing
+229|weaning
+230|mutual consent
+231|mutual consultation
+232|proposal (of marriage)
+233|wealthy (one)
+234|poor (one)
+235|half
+236|divorced woman|divorced women
+237|body
+238|Ṭālūt (Saul)
+239|friendship
+240|drowsiness
+241|sleep
+242|footstool, kursī
+243|guarding, preserving
+244|the Most High
+245|handhold
+246|firmest
+247|breaking
+248|ear of corn|ears of corn
+249|hurt, harm
+250|dust, soil
+251|heavy rain
+252|bare
+253|hill
+254|light rain, drizzle
+255|whirlwind
+256|one who takes
+257|poor person|the poor
+258|restraint (from begging)
+259|persistence (in asking)
+260|openly, publicly
+261|touch
+262|hardship, difficulty
+263|postponement
+264|ease
+265|fixed, specified
+266|pledge, security
+267|in hand, received
+268|forgiveness
+269|retribution
+270|deviation, swerving
+271|the Bestower
+272|fuel
+273|way, custom
+274|disbelieving
+275|heaped up
+276|one who spends|those who spend
+277|O Allah
+278|Owner, Master
+279|caution, precaution
+280|good, beautiful
+281|Maryam (Mary)
+282|prayer chamber
+283|chaste
+284|honoured, distinguished
+285|of mature age
+286|disciple|disciples
+287|planner|planners
+288|one who takes (in full)
+289|one who raises
+290|one who purifies
+291|equal, the same
+292|dīnār (gold coin)
+293|unwillingly
+294|Bakkah (Makkah)
+295|world, creation|the worlds
+296|pilgrimage
+297|edge, brink
+298|pit
+299|poverty, misery
+300|upright, standing

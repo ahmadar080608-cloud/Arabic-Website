@@ -1,0 +1,300 @@
+1|barrier, wall
+2|blocks, pieces (of iron)
+3|two mountain sides
+4|piercing, tunnel
+5|levelled, flat
+6|presentation, display
+7|work, making
+8|ink
+9|addition, support
+10|white hair, grey hair
+11|pleasing, well pleasing
+12|namesake, equal
+13|extreme old age
+14|tenderness, compassion
+15|disobedient
+16|eastern
+17|pure
+18|unchaste woman
+19|decreed
+20|remote, far-off
+21|pains of childbirth
+22|something forgotten
+23|stream, rivulet
+24|fresh ripe dates
+25|freshly picked
+26|fast, abstaining
+27|human being
+28|monstrous, strange thing
+29|man
+30|witnessing, scene
+31|one who desires, averse
+32|long time
+33|gracious, kind
+34|chosen, purified
+35|the Mount (Ṭūr)
+36|weeping
+37|error, perdition
+38|bound to come
+39|forgetful
+40|on their knees
+41|burning
+42|decree, inevitable
+43|assembly, gathering
+44|appearance, outward look
+45|weaker
+46|alone, single
+47|opponent, against
+48|counting
+49|herd, driven (to water)
+50|monstrous, terrible
+51|collapse, crumbling
+52|love, affection
+53|contentious, hostile
+54|whisper, faint sound
+55|moist earth, soil
+56|more hidden
+57|sacred, holy
+58|sheep, flock
+59|uses, needs
+60|helper, minister
+61|strength, back
+62|request
+63|shore
+64|trial
+65|gentle, soft
+66|various, diverse
+67|intelligence, understanding
+68|way, tradition
+69|more lasting
+70|highest
+71|dry
+72|being overtaken
+73|power, will
+74|Hārūn (Aaron)
+75|the Sāmirī
+76|scattering (into dust)
+77|blue-eyed, blinded
+78|best (in conduct)
+79|crookedness
+80|Self-Subsisting Sustainer
+81|deprivation, injustice
+82|firm resolve
+83|inevitable, binding
+84|hours (of the night)
+85|splendour, glitter
+86|scriptures, scrolls
+87|distracted, heedless
+88|wrongdoing (town)
+89|vanishing, perishing
+90|honoured (one)|honoured (ones)
+91|joined together
+92|guarded, protected
+93|orbit
+94|eternal life
+95|haste
+96|life, lifespan
+97|justice, fairness
+98|mustard seed
+99|one who plays|those who play
+100|doing
+101|giving
+102|Dāwūd (David)
+103|coats of armour
+104|stormy
+105|hope, longing
+106|fear, awe
+107|elevation, slope
+108|faint sound
+109|message, conveying
+110|nursing mother
+111|blaze
+112|barren, lifeless
+113|side, neck
+114|associate, companion
+115|one who honours
+116|scalding water; close friend
+117|pearls
+118|visitor, dweller of the desert
+119|deviation
+120|lean (camel)
+121|mountain pass, distant route
+122|livestock, beast
+123|miserable one
+124|untidiness, rites
+125|vows|vows
+126|ancient
+127|humble (one)|the humble
+128|lined up
+129|one who asks, poor visitor
+130|ungrateful
+131|monasteries|monasteries
+132|churches|churches
+133|well
+134|lofty, high
+135|one trying to frustrate|those trying to frustrate
+136|hard (hearts)
+137|barren, destructive
+138|All-Knowing, knowing
+139|Most Pardoning
+140|observing (rites)|those observing (rites)
+141|fly|flies
+142|one who seeks
+143|one sought
+144|Firdaws (highest Paradise)
+145|oil
+146|condiment, relish
+147|one who eats|those who eat
+148|away with, destruction
+149|in succession
+150|haughty|haughty (ones)
+151|flowing spring
+152|confusion, ignorance
+153|fearful (one)|fearful (ones)
+154|fearful
+155|telling tales by night
+156|payment, reward
+157|one deviating|those deviating
+158|whisperings, promptings|whisperings
+159|lineage|lineages
+160|grimacing (one)|grimacing (ones)
+161|wretchedness
+162|object of mockery
+163|one who counts|those who count
+164|pity, compassion
+165|lash
+166|greater part
+167|unaware (woman)|unaware (women)
+168|declared innocent|declared innocent
+169|inhabited
+170|head coverings
+171|desire
+172|unmarried (people)|unmarried (people)
+173|prostitution
+174|chastity
+175|niche
+176|star
+177|shining, pearl-like
+178|olive tree
+179|eastern
+180|western
+181|oil
+182|mirage
+183|plain
+184|thirsty (one)
+185|deep, vast
+186|spreading (wings)|spreading (wings)
+187|heaped up
+188|rain
+189|submissive (one)|submissive (ones)
+190|one going around|those going around
+191|displaying beauty|displaying beauty
+192|friend
+193|gathering, collective
+194|slipping away, hiding
+195|market|markets
+196|raging
+197|insolence, arrogance
+198|forbidden, barrier
+199|scattered
+200|resting place
+201|abandoned, forsaken
+202|the well (al-Rass)
+203|still, motionless
+204|withdrawal, drawing in
+205|dead
+206|sweet, fresh
+207|sweet (water)
+208|salt
+209|bitter, salty
+210|in-law, marriage tie
+211|moon
+212|succession, alternation
+213|gently, humbly
+214|moderate, balanced
+215|penalty
+216|humiliated
+217|new
+218|one who listens|those who listen
+219|staffs, sticks|staffs
+220|pursued (one)|pursued (ones)
+221|band, small group
+222|enraging, angering|enraging
+223|cautious (one)|cautious (ones)
+224|overtaken (one)|overtaken (ones)
+225|part (of the sea)
+226|mountain
+227|intercessor|intercessors
+228|stoned (one)|those stoned
+229|high place
+230|fortresses, structures|fortresses
+231|admonisher|admonishers
+232|custom, character
+233|punished (one)|punished (ones)
+234|soft, tender
+235|skilful, proud|skilful
+236|one who hates, detests|those who detest
+237|Shuʿayb
+238|one who gives short measure|those who give short measure
+239|generation, creation
+240|trustworthy
+241|non-Arabs|non-Arabs
+242|removed, kept away|kept away
+243|liar
+244|flame, meteor
+245|burning brand
+246|haughtiness
+247|ants
+248|what is hidden
+249|my book, letter
+250|mighty, honoured|honoured (ones)
+251|one who waits to see
+252|gift
+253|glance
+254|placed firmly
+255|palace
+256|smoothed, polished
+257|nine
+258|band, group of men
+259|one in distress
+260|hidden thing
+261|troop, group
+262|Firʿawn (Pharaoh)
+263|empty
+264|wet nurses
+265|city
+266|clearly misguided
+267|shepherds|shepherds
+268|burning brand
+269|fear
+270|helper, support
+271|invented
+272|despised (one)|despised (ones)
+273|dweller, resident
+274|ones who destroy
+275|one who meets
+276|Qārūn (Korah)
+277|one who returns
+278|one who carries|those who carry
+279|flood
+280|creation, bringing forth
+281|meeting place
+282|having clear sight|having clear sight
+283|spider
+284|weakest, frailest
+285|play, sport
+286|defeat
+287|a few (three to nine)
+288|evil, worst (end)
+289|natural disposition (fiṭrah)
+290|usury, interest
+291|one who multiplies|those who get manifold
+292|heralding (winds)|heralding (winds)
+293|turned yellow
+294|grey hair, old age
+295|falsifier|falsifiers
+296|cheek
+297|walk, pace
+298|hidden, inner
+299|resurrection
+300|moderate

@@ -1,0 +1,300 @@
+1|disgrace;disgraced
+2|restrain, hold back;restrained
+3|delay, postpone;delayed
+4|be about to, almost;was about to
+5|establish, give power;established
+6|explain in detail;explained in detail
+7|choose;chose;chosen
+8|make firm;made firm
+9|determine, measure out;determined
+10|try to seduce;tried to seduce
+11|remain, continue;remained
+12|buy, purchase;bought
+13|dwell, live;dwelt
+14|approach, go near;approached
+15|hope, covet;hoped
+16|open;opened
+17|become clear;became clear
+18|strive, hasten;strove
+19|submit, become Muslim;submitted
+20|enjoin, instruct;enjoined
+21|answer, respond;answered;answered
+22|keep away from, withdraw;withdrew
+23|beware;bewared
+24|extend, spread out;extended
+25|taste, eat;tasted, ate
+26|take away, pull out;took away
+27|differ;differed
+28|be true to, fulfil;was true to
+29|hear;heard
+30|submit, greet;submitted
+31|go forth;went forth
+32|remove, take away;removed
+33|wait;waited
+34|become blind;became blind
+35|guard, keep;guarded
+36|taste;tasted
+37|produce, bring into being;produced
+38|make successor;made successors
+39|mislead;misled
+40|destroy completely;destroyed completely
+41|cut up, divide;divided
+42|extend, prolong;extended
+43|shelter, give refuge;sheltered
+44|avail, benefit;availed
+45|make subservient;made subservient
+46|give, grant;gave, granted
+47|insert, make go;inserted
+48|retaliate, punish;retaliated
+49|walk;walked
+50|prepare;prepared
+51|rise over, be equal;rose over
+52|will, wish;willed
+53|accept;accepted;accepted
+54|keep alive, be shy of;kept alive
+55|part, separate;parted
+56|drown;drowned
+57|appoint, make an appointment;appointed
+58|return with, incur;returned with
+59|acknowledge;acknowledged
+60|support, strengthen;supported
+61|send ahead;sent ahead
+62|throw away;threw away;thrown away
+63|separate, divide;separated
+64|sell;sold
+65|overlook, forgive;overlooked
+66|test, try;tested
+67|force, compel;forced;forced
+68|purify;purified
+69|earn;earned
+70|give respite;gave respite;given respite
+71|do good;did good
+72|enjoy;enjoyed
+73|please, impress;pleased
+74|call to witness;called to witness
+75|mock;mocked
+76|perhaps, may (it be)
+77|reflect, think;reflected
+78|purify oneself;purified oneself
+79|stand, rise;stood
+80|withhold, grasp;withheld
+81|drink;drank;drunk
+82|excellent is
+83|remind;reminded;reminded
+84|earn, acquire;earned
+85|burden, charge;burdened
+86|unite, join;united
+87|appear, become apparent;appeared
+88|settle, lodge;settled
+89|lose courage;lost courage
+90|dispute;disputed
+91|grieve;grieved
+92|grant respite;granted respite
+93|deceive, delude;deceived
+94|enjoy;enjoyed
+95|hope;hoped
+96|ask for a ruling;asked for a ruling
+97|mock, ridicule;mocked;mocked
+98|prevent, protect;prevented;prevented
+99|kill (in great numbers);killed;killed
+100|reach, attain;reached
+101|swear;swore;sworn
+102|remove;removed
+103|vary, explain in various ways;varied
+104|be cut off;was cut off
+105|be exalted;was exalted
+106|begin;began;begun
+107|return, go back;returned
+108|avail, enrich;availed
+109|drive;drove;driven
+110|precede, outstrip;preceded
+111|seal;sealed
+112|give as inheritance;gave as inheritance
+113|listen;listened
+114|make hear;made hear
+115|betray;betrayed
+116|maintain, populate;maintained
+117|make;made;made
+118|ride;rode;ridden
+119|give drink;gave drink;watered
+120|hasten, seek to hasten;sought to hasten
+121|bring back, repeat;brought back
+122|originate, create;originated
+123|cast, throw;cast
+124|cause to swallow (into the earth);caused to swallow
+125|lie;lied;belied
+126|break;broke
+127|tell, inform;told
+128|be arrogant;was arrogant
+129|follow;followed
+130|bestow favour;bestowed favour
+131|be defiantly disobedient;defiantly disobeyed
+132|desire, incline;desired
+133|seek victory;sought victory
+134|wish;wished
+135|wretched is
+136|cause to forget;caused to forget
+137|raise;raised
+138|cause to be lost;caused to be lost
+139|magnify (Allah);magnified
+140|find, overtake;found;found
+141|pour forth, depart;poured forth
+142|protect;protected
+143|take to task;took to task
+144|ransom oneself;ransomed oneself
+145|release;released
+146|burden, charge;burdened;charged
+147|appoint, specify;appointed
+148|multiply;multiplied;multiplied
+149|cross, pass;crossed
+150|go out, come forth;went out
+151|be corrupted, ruined;was corrupted
+152|clothe, cover;clothed
+153|render, pay back;rendered
+154|meet;met
+155|take care of;took care of
+156|twist;twisted
+157|hold fast;held fast
+158|divide, separate;divided
+159|hasten;hastened
+160|push, repel;pushed
+161|avert, repel;averted
+162|be just, turn away;was just
+163|keep chaste;kept chaste
+164|instruct, bequeath;instructed;bequeathed
+165|guard (chastity), protect;guarded;married
+166|burn in fire;burned
+167|avoid;avoided
+168|forsake, leave;forsook
+169|bear, carry;bore
+170|oppose;opposed
+171|give a ruling;gave a ruling
+172|disdain;disdained
+173|become worthless;became worthless
+174|offer, bring near;offered
+175|hide, cover;hid;covered
+176|own, possess;owned
+177|understand;understood
+178|indulge, engage (in vain talk);indulged
+179|make a hole, invent;made a hole
+180|see;saw
+181|commit;committed
+182|lead (by deception);led
+183|announce, call out;announced
+184|name;named
+185|hasten;hastened
+186|strike;struck
+187|plot against;plotted against
+188|incite;incited
+189|strengthen, bind;strengthened
+190|snatch away;snatched away;snatched away
+191|support;supported
+192|please, satisfy;pleased
+193|hoard;hoarded
+194|swear;swore
+195|doubt;doubted
+196|deviate, swerve;deviated
+197|be strained, become narrow;was strained
+198|move, cause to travel;moved;moved
+199|resolve, agree;resolved
+200|strengthen;strengthened
+201|take refuge;took refuge
+202|be wretched;were wretched
+203|be given luxury;was given luxury;given luxury
+204|imprison;imprisoned;imprisoned
+205|approach, turn towards;approached
+206|take out, extract;took out
+207|cause to dwell;caused to dwell
+208|count;counted
+209|cease, move away;ceased
+210|give drink;gave drink
+211|fashion, proportion;fashioned
+212|cry out, groan;cried out
+213|be exalted, be haughty;was exalted
+214|provoke, incite;provoked
+215|cause to fall;caused to fall
+216|recite, read;recited
+217|turn over;turned over;turned over
+218|present, display;presented
+219|descend;descended
+220|compel, force;compelled
+221|see, perceive;saw
+222|lower (the gaze);lowered
+223|meet, be received;received;received
+224|thank, be grateful;thanked
+225|deceive;deceived
+226|be alone, pass;were alone
+227|light up;lit up
+228|snatch away;snatched away
+229|shed (blood);shed
+230|fear;feared
+231|bow;bowed
+232|afflict;afflicted
+233|ask for water;asked for water
+234|split;split
+235|understand, reason;understood
+236|lighten;lightened;lightened
+237|grant long life;granted long life;granted long life
+238|listen to us (rāʿinā)
+239|abrogate;abrogated
+240|enjoin, make a covenant;enjoined
+241|race, compete;raced
+242|go around;went around
+243|disown;disowned
+244|find;found
+245|fast;fasted
+246|respond;responded
+247|deceive, betray;deceived
+248|have relations with;had relations with
+249|offer, let down (a bucket);let down
+250|be prevented;was prevented;prevented
+251|corrupt, cause mischief;corrupted
+252|slip;slipped
+253|dislike, hate;disliked
+254|give in marriage;gave in marriage
+255|transgress;transgressed
+256|divorce;divorced
+257|agree mutually;agreed
+258|conceal;concealed
+259|resolve, decide;resolved
+260|set out, depart;set out
+261|pour out;poured out
+262|be confounded;was confounded;confounded
+263|be reassured;was reassured
+264|aim at, seek;aimed
+265|vow, warn;vowed;warned
+266|destroy, blot out;destroyed
+267|increase, grow;increased
+268|dictate;dictated
+269|diminish, defraud;diminished
+270|call to witness;called to witness
+271|make a mistake;made a mistake
+272|shape, fashion;shaped
+273|cause to enter;caused to enter
+274|be devoutly obedient;was devoutly obedient
+275|heal;healed
+276|become white;became white
+277|travel;travelled
+278|weaken, lose heart;weakened
+279|be weak;was weak
+280|reward, repay;rewarded
+281|rejoice;rejoiced
+282|frighten;frightened
+283|test, try;tested;tested
+284|rejoice, be glad;rejoiced
+285|exchange;exchanged
+286|perceive;perceived
+287|nurse, suckle;nursed
+288|incline;inclined
+289|touch;touched
+290|wipe;wiped
+291|obliterate;obliterated
+292|make judge;made judge
+293|be good;was good
+294|plot by night;plotted by night
+295|urge, encourage;urged
+296|intercede;interceded
+297|greet;greeted;greeted
+298|cause to relapse;caused to relapse;made to relapse
+299|be restrained, besiege;were restrained
+300|pray;prayed

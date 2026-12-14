@@ -1,0 +1,300 @@
+1|icy cold, frost
+2|intimate friends, confidants
+3|ruin, corruption
+4|Badr
+5|sent down|sent down
+6|onset, sudden attack
+7|marked (for battle)|marked (for battle)
+8|disappointed (one)|disappointed (ones)
+9|one who restrains (anger)|those who restrain (anger)
+10|one who pardons|those who pardon
+11|denier|deniers
+12|Muḥammad ﷺ
+13|fixed (in time)
+14|devoted followers (of the Lord)|devoted followers
+15|security, calm
+16|ignorance (before Islam)
+17|fighters (on campaign)|fighters
+18|harsh
+19|displeasure, wrath
+20|unjust, oppressive (to)
+21|offering, sacrifice
+22|enlightening, shining
+23|one that tastes
+24|escape, place of safety
+25|great sin
+26|three (at a time)
+27|four (at a time)
+28|bridal gift (mahr)|bridal gifts
+29|free gift
+30|haste
+31|ordained, fixed
+32|division (of inheritance)
+33|weak (ones)
+34|right, sound
+35|two females
+36|one sixth
+37|debt
+38|one quarter
+39|exchanging, replacing
+40|one (of them)
+41|hateful thing, loathing
+42|nursing, suckling
+43|stepdaughters|stepdaughters
+44|guardianship, care|care
+45|wives (of)|wives
+46|loins|loins
+47|fornicator|fornicators
+48|fornicatress|fornicating women
+49|secret lovers|secret lovers
+50|hardship, sin
+51|entrance, place of entry
+52|protector and maintainer|protectors and maintainers
+53|rift, dispute
+54|arbitrator
+55|neighbour
+56|arrogant
+57|companion
+58|atom, smallest ant
+59|passer-by (on a journey)|passing through
+60|toilet, place of relieving oneself
+61|ground, clean earth
+62|made to hear
+63|twisting
+64|insult, attack
+65|more upright
+66|thread on a date-stone (least amount)
+67|idols, superstition (jibt)
+68|better guided
+69|speck on a date-stone (least amount)
+70|turning away
+71|reconciliation
+72|strengthening
+73|lofty, strongly built
+74|share, portion
+75|Keeper, Sustainer
+76|more truthful
+77|peace, submission
+78|mistake, by mistake
+79|handed over, paid
+80|deliberate, intentional
+81|spoils, gains|spoils
+82|one who strives (in Allah's way)|those who strive
+83|the best (reward)
+84|wronging (themselves)|those wronging (themselves)
+85|place of refuge
+86|single assault
+87|fixed in time
+88|advocate, disputer
+89|sinful
+90|reconciliation
+91|one left hanging
+92|Praiseworthy
+93|more worthy, nearer
+94|desire, whim
+95|one who deceives
+96|lazy (ones)|lazy (ones)
+97|depth, lowest level
+98|lowest
+99|one who gives|those who give
+100|Ayyūb (Job)
+101|Yūnus (Jonah)
+102|speaking (directly)
+103|road, way
+104|rites, symbols|rites, symbols
+105|hatred
+106|strangled (animal)
+107|beaten to death (animal)
+108|killed by a fall (animal)
+109|gored (animal)
+110|inclining (to sin)
+111|training (hunting animals)|trainers (of hunting animals)
+112|elbows|elbows
+113|two ankles
+114|difficulty, hardship
+115|chief, leader|chiefs
+116|treachery
+117|beloved ones|beloved ones
+118|interval (between messengers)
+119|forbidden
+120|regretful (one)|regretful (ones)
+121|sake, reason
+122|male thief
+123|female thief
+124|avid listener|avid listeners
+125|places, proper places|places
+126|devourer|devourers
+127|rabbis, godly scholars|rabbis, godly scholars
+128|wounds|wounds
+129|guardian, overseer
+130|law
+131|clear way
+132|turn of fortune, misfortune
+133|outstretched (two hands)
+134|moderate
+135|many, much
+136|Sabian|Sabians
+137|tears
+138|feeding
+139|expiation
+140|wine, intoxicants
+141|stone altars|stone altars
+142|one who desists|those who desist
+143|spears|spears
+144|game (hunted animals)
+145|travellers, caravan
+146|the Kaʿbah
+147|baḥīrah (dedicated she-camel)
+148|sāʾibah (camel let loose)
+149|waṣīlah (dedicated she-camel)
+150|ḥām (dedicated stallion)
+151|two closest (heirs)
+152|abundant (rain)
+153|Originator, Creator
+154|one who removes
+155|coverings|coverings
+156|deafness
+157|regret
+158|one who changes
+159|tunnel
+160|ladder
+161|morning
+162|more knowing, most knowing
+163|one who judges, decides|best of judges
+164|guardian, watcher|guardians
+165|secretly
+166|bewildered
+167|the Horn, trumpet
+168|one that sets|those that set
+169|rising
+170|rising
+171|security, safety
+172|Zakariyyā (Zechariah)
+173|Ilyās (Elijah)
+174|one who brings out
+175|reckoning, calculation
+176|place of storage, repository
+177|green shoots
+178|piled up
+179|spathe (of the palm)
+180|bunches of dates|bunches of dates
+181|olive
+182|similar, alike
+183|ripening
+184|wife, companion
+185|Subtle, Most Kind
+186|one who commits|those who commit
+187|explained in detail
+188|sent down
+189|inner, hidden
+190|one who comes out
+191|exclusively, purely
+192|forbidden
+193|foolishness
+194|harvest
+195|beasts of burden
+196|small animals; bedding
+197|cattle, cows
+198|one who eats
+199|poured out, flowing
+200|fat|fat
+201|entrails
+202|bring!, come!
+203|poverty
+204|study
+205|life, living
+206|successor, vicegerent|successors
+207|by night
+208|disgraced
+209|banished, rejected
+210|abiding forever|those abiding forever
+211|leaf|leaves
+212|adornment, fine clothing
+213|six
+214|swiftly
+215|hope, longing
+216|bringers of glad tidings
+217|scanty, poor
+218|foolishness
+219|favours, blessings|favours
+220|plains|plains
+221|ease, prosperity
+222|cities|cities
+223|one who gathers, summoner|summoners
+224|staff, stick
+225|one who subdues, prevails|those who prevail
+226|years (of famine)|years
+227|destroyed
+228|levelling, crushing
+229|tablet|tablets
+230|inscription, copy
+231|forgiver|forgivers
+232|written
+233|two
+234|lying by (the sea)
+235|excuse
+236|severe, wretched
+237|swift
+238|when?
+239|burden, pregnancy
+240|silent (one)|silent (ones)
+241|one who sees|those who see
+242|mornings
+243|evening|evenings
+244|armed force, power
+245|one who reinforces
+246|following one after another
+247|fingertips
+248|turning aside (to manoeuvre)
+249|withdrawing (to join)
+250|trial, test
+251|one who weakens
+252|victory, decision, opening
+253|group, company
+254|trust|trusts
+255|whistling
+256|clapping
+257|protector, master
+258|side of a valley
+259|farther
+260|caravan
+261|appointment
+262|arrogance, insolence
+263|showing off
+264|one who changes
+265|peace
+266|twenty
+267|treachery
+268|alliance, protection
+269|one who can escape (Allah)|those who can escape
+270|one who disgraces
+271|announcement, proclamation
+272|term, period
+273|ambush place
+274|place of safety
+275|tie of kinship, pact
+276|covenant
+277|intimate ally
+278|pilgrims
+279|maintenance, building up
+280|decline (in trade)
+281|battlefields, places|battlefields
+282|Ḥunayn
+283|impure, unclean
+284|poverty
+285|ʿUzayr
+286|gold
+287|silver
+288|postponing (sacred months)
+289|light|light (equipped)
+290|heavy|heavy (equipped)
+291|journey
+292|distance, long journey
+293|going out
+294|preparation, number
+295|setting out
+296|encompassing
+297|two best things
+298|caves|caves
+299|place to enter
+300|those whose hearts are to be reconciled

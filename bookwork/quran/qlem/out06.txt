@@ -1,0 +1,300 @@
+1|treacherous
+2|one who can avail, compensate
+3|despicable, worthless
+4|hanging (their heads)|hanging (their heads)
+5|comfort, delight (of the eye)
+6|one who takes retribution|those who take retribution
+7|more just
+8|truthfulness
+9|throats|throats
+10|shaking
+11|Yathrib (Madinah)
+12|one who hinders|those who hinder
+13|stingy|stingy (ones)
+14|sharp
+15|living in the desert|living in the desert
+16|submission
+17|vow, pledge (fulfilled with death)
+18|fortresses|fortresses
+19|release
+20|woman who does good|women who do good
+21|display (of beauty)
+22|purification
+23|truthful woman|truthful women
+24|one who gives charity|men who give charity
+25|woman who gives charity|women who give charity
+26|one who fasts|men who fast
+27|woman who fasts|women who fast
+28|woman who remembers|women who remember
+29|one who reveals
+30|need, formality
+31|decreed
+32|seal
+33|caller, one who invites
+34|lamp
+35|one who waits|waiting
+36|readiness (of food)
+37|seeking to linger|seeking to linger
+38|outer garments|outer garments
+39|one who spreads rumours|those who spread rumours
+40|accursed|accursed
+41|massacre
+42|great ones, leaders|great ones, leaders
+43|curse
+44|ignorant
+45|smaller
+46|disintegration
+47|error, going astray
+48|far, distant
+49|full coat of mail|full coats of mail
+50|links (of armour)
+51|prayer chambers|prayer chambers
+52|statues|statues
+53|reservoirs|reservoirs
+54|cauldrons|cauldrons
+55|firm mountains, anchored|anchored
+56|staff
+57|Sabaʾ (Sheba)
+58|land, town
+59|dam, flood
+60|bitter
+61|tamarisk
+62|journeys|journeys
+63|share, partnership
+64|helper, supporter
+65|the Judge, Opener
+66|made to stand|made to stand
+67|nearness
+68|high chamber|high chambers
+69|tenth
+70|alone, one by one
+71|reaching, attaining
+72|disquieting
+73|sender, one who releases
+74|creator
+75|resurrection
+76|words
+77|thin skin of a date-stone
+78|heavily laden
+79|scorching heat
+80|streaks|streaks
+81|red
+82|intensely black
+83|lasting home
+84|weariness
+85|evil
+86|from, of
+87|indeed, verily
+88|that
+89|on, upon, over
+90|if; not
+91|to, towards
+92|perhaps, so that
+93|from, about
+94|what; not
+95|in
+96|certainly, already
+97|that, to
+98|no, not
+99|will never
+100|as if
+101|but
+102|but
+103|if (only)
+104|did not
+105|or; or rather
+106|if not for; why not
+107|is it? (question)
+108|will (soon)
+109|except, but
+110|as for
+111|then
+112|then, in that case
+113|whether, if
+114|until, even
+115|yes indeed
+116|rather, but
+117|so that
+118|as if
+119|if only, I wish
+120|yes indeed
+121|no!, by no means
+122|come, bring;came, brought;given
+123|give;gave;given
+124|be;was
+125|say;said
+126|make;made
+127|follow;followed
+128|take;took;taken
+129|bring out;brought out
+130|see;saw;seen
+131|come;came
+132|know;knew;known
+133|believe;believed
+134|kill;killed
+135|call, invoke;called, invoked
+136|lead astray;led astray
+137|guide;guided
+138|take, seize;took, seized;taken
+139|touch;touched
+140|inform;informed
+141|ask;asked
+142|fear (Allah), be mindful;feared (Allah)
+143|deny;denied
+144|teach;taught
+145|punish;punished
+146|remember, mention;remembered, mentioned
+147|throw, cast;threw, cast;thrown
+148|strike, befall;struck, befell;struck
+149|send down;sent down
+150|eat;ate;eaten
+151|want, intend;wanted, intended
+152|provide;provided
+153|help;helped
+154|disbelieve;disbelieved
+155|send;sent
+156|send down, reveal;sent down;sent down
+157|warn;warned
+158|decree, complete;decreed, completed
+159|increase;increased
+160|recompense, reward;recompensed, rewarded
+161|command, order;commanded, ordered
+162|show;showed;shown
+163|fear;feared
+164|turn away, hinder;turned away, hindered
+165|go, take away;went, took away;taken away
+166|look, wait;looked, waited
+167|enter;entered
+168|turn away;turned away
+169|find;found
+170|return, turn back;returned, turned back
+171|fear;feared
+172|send, raise up;sent, raised up
+173|wrong, do injustice;wronged;wronged
+174|turn (away);turned (away)
+175|gather;gathered
+176|admit, cause to enter;admitted
+177|associate partners (with Allah);associated partners
+178|strike, set forth;struck, set forth;struck
+179|be pleased;was pleased
+180|fight;fought
+181|seek;sought
+182|destroy;destroyed
+183|think, suppose;thought, supposed
+184|carry, bear;carried;carried
+185|leave;left
+186|give glad tidings;gave glad tidings;given glad tidings
+187|recite;recited
+188|complete, fulfil;completed, fulfilled
+189|make lawful;made lawful
+190|return;returned
+191|reveal, inspire;revealed, inspired
+192|create;created
+193|worship;worshipped
+194|spend;spent
+195|glorify;glorified
+196|conceal;concealed
+197|think, assume;thought, assumed
+198|save;saved
+199|curse;cursed
+200|go astray;went astray
+201|give enjoyment;gave enjoyment;given enjoyment
+202|forget;forgot;forgotten
+203|establish, keep up;established
+204|save;saved
+205|repent;repented
+206|do, work;did, worked;done
+207|make clear;made clear
+208|do;did;done
+209|bear witness, witness;bore witness;witnessed
+210|test, try;tested
+211|write, prescribe;wrote, prescribed;prescribed
+212|feel secure;felt secure
+213|marry;married
+214|take heed, remember;took heed
+215|take (the soul), cause to die;took (the soul);taken (in death)
+216|remain, stay;remained
+217|judge;judged
+218|forbid;forbade;forbidden
+219|ask forgiveness;asked forgiveness
+220|tempt, try;tempted, tried
+221|love;loved
+222|reach;reached
+223|plot;plotted
+224|become;became
+225|make taste;made taste
+226|ask permission;asked permission
+227|give life;gave life
+228|reveal, show;revealed
+229|pardon;pardoned
+230|argue;argued
+231|disobey;disobeyed
+232|die;died;made to die
+233|turn back, return;turned back
+234|be patient;was patient
+235|hold, keep;held, kept
+236|leave;left
+237|promise;promised
+238|hide, conceal;hid, concealed;hidden
+239|pay in full;paid in full
+240|forbid, make unlawful;forbade, made unlawful;made unlawful
+241|seek, wrong;sought
+242|rely (on Allah);relied
+243|harm, hurt;harmed, hurt
+244|inherit;inherited
+245|argue, dispute;argued, disputed
+246|relate, narrate;related, narrated
+247|have mercy;had mercy
+248|confuse, mix up;confused
+249|go out, come out;went out
+250|surround, encompass;surrounded;surrounded
+251|purify;purified
+252|be guided;was guided
+253|be not;was not
+254|change, exchange;changed
+255|follow up, pursue;pursued
+256|remove, expiate;removed
+257|obey;obeyed
+258|speak (to);spoke (to);spoken to
+259|turn away;turned away
+260|admonish;admonished
+261|fall down;fell down
+262|cut;cut
+263|fulfil;fulfilled
+264|favour, prefer;favoured;favoured
+265|make grow;made grow
+266|transgress;transgressed
+267|break (a promise);broke
+268|benefit;benefited
+269|reform, put right;reformed
+270|make attractive;made attractive
+271|permit, give leave;permitted
+272|refuse;refused
+273|forgive;forgave;forgiven
+274|gather;gathered
+275|accept;accepted
+276|put, lay down;put, laid down
+277|invent (a lie);invented
+278|grieve, be evil;grieved
+279|reinforce, extend;reinforced
+280|strive;strove
+281|confer favour;conferred favour
+282|be able;was able
+283|sit;sat
+284|be free (from iḥrām), come down;came down
+285|call;called
+286|meet;met
+287|prostrate;prostrated
+288|conceal, keep secret;concealed
+289|wish, love;wished
+290|choose;chose;chosen
+291|suffice;sufficed
+292|emigrate;emigrated
+293|recognise, know;recognised;known
+294|stop, desist;stopped
+295|overcome;overcame;overcome
+296|blow;blew;blown
+297|harm;harmed
+298|intend, be concerned;intended
+299|turn away;turned away
+300|cover, overwhelm;covered;covered

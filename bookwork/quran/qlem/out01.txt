@@ -1,0 +1,300 @@
+1|captive|captives
+2|glad tidings
+3|Sulaymān (Solomon)
+4|proof
+5|desires, whims|desires, whims
+6|the Tribes (of Israel)|the Tribes
+7|ʿĪsā (Jesus)
+8|calamity, disaster|calamities
+9|difference, alternation
+10|ship, ships|ships
+11|clouds
+12|clear
+13|dead animal, carrion
+14|flesh, meat
+15|poverty, adversity
+16|female
+17|bequest, will
+18|numbered, counted|numbered (days)
+19|sick
+20|Ḥajj, pilgrimage
+21|transgressor
+22|charity|charities
+23|three
+24|seven
+25|astray, one gone astray|those astray
+26|woman who associates partners with Allah|women who associate partners with Allah
+27|how, from where, when
+28|idle talk, vain speech
+29|wombs, family ties|wombs, family ties
+30|husband|husbands
+31|putting things right, reconciliation
+32|wisdom
+33|ten
+34|knot, tie
+35|measure, decree, means
+36|devoutly obedient (one)
+37|known, what is right and fair
+38|family, people (of)
+39|Jālūt (Goliath)
+40|foot|feet
+41|after
+42|knowledge
+43|throne|thrones, trellises
+44|donkey|donkeys
+45|striving, effort
+46|double|double
+47|old age; greatness
+48|burden
+49|seeking
+50|heap (of gold), great amount|heaps
+51|horses
+52|beauty, goodness
+53|truthful (one)
+54|Islam, submission
+55|Nūḥ (Noah)
+56|evening
+57|share (in the Hereafter)
+58|repentance
+59|rope
+60|rage, anger
+61|reward, recompense
+62|admonition
+63|reward
+64|harsh, severe, solemn
+65|mouths|mouths
+66|watcher, ever watchful
+67|third|two thirds
+68|parents
+69|paternal aunt|paternal aunts
+70|maternal aunt|maternal aunts
+71|chaste woman, married woman|chaste women, married women
+72|one who takes|those who take
+73|heirs, relatives
+74|in a state of major impurity
+75|what?
+76|from (the presence of)
+77|love, affection
+78|one who sits back|those who sit back
+79|weapons|weapons
+80|encompassing
+81|taking, seizure
+82|bringer of glad tidings
+83|brothers|brothers
+84|defiance, disobedience
+85|defiantly disobedient (one)
+86|keys, treasures|keys, treasures
+87|reminder
+88|amusement, diversion
+89|Yūsuf (Joseph)
+90|Lūṭ (Lot)
+91|return
+92|mankind
+93|criminal
+94|dwelling, abode
+95|coming
+96|forbidden; al-Ḥijr
+97|heedless (one)
+98|one who waits|those who wait
+99|one given respite|those given respite
+100|clothing, garment
+101|misguidance, error
+102|rancour; iron collar|iron collars
+103|she-camel
+104|thing|things
+105|end, outcome
+106|fish|fish
+107|madness; jinn
+108|fear
+109|thousand|thousands
+110|strong, All-Strong
+111|year
+112|building, structure
+113|light, radiance
+114|chiefs, assembly
+115|greatest loser|greatest losers
+116|Arabic, in Arabic
+117|dream, vision
+118|doer|doers
+119|knower, one who knows|those who know
+120|affair, case
+121|measure (of grain)
+122|young man|young men
+123|solemn pledge
+124|load, camel-load
+125|father|fathers
+126|foam, froth
+127|falsehood
+128|parents
+129|bewitched
+130|leader, record, clear way
+131|load, burden|loads, burdens
+132|trees
+133|differing, various
+134|iron
+135|nine
+136|party, group|parties
+137|fornicatress, adulteress
+138|fornicator, adulterer
+139|private time, exposed (place)|times of privacy
+140|disease, sickness
+141|mocker|mockers
+142|rightly guided (one)
+143|doubt
+144|praise
+145|Ādam
+146|patience
+147|night
+148|apes|apes
+149|kinship, near relatives
+150|one who turns away|those who turn away
+151|aggression, transgression
+152|humiliating
+153|Jibrīl (Gabriel)
+154|reward
+155|there
+156|Ismāʿīl (Ishmael)
+157|submitting (woman), Muslim woman|Muslim women
+158|rite, ritual|rites
+159|direction (of), towards
+160|argument, proof
+161|one who asks, beggar|those who ask
+162|time, while
+163|following, pursuit
+164|retribution, legal retaliation
+165|life
+166|ransom, compensation
+167|sexual relations
+168|thread
+169|sacrificial animal
+170|sacrifice, worship
+171|ten
+172|known, appointed|appointed (days)
+173|honour, might, pride
+174|turning (people) away, obstructing
+175|gambling
+176|benefits, uses|benefits
+177|benefit
+178|slave woman|slave women
+179|degree, rank|degrees
+180|mother
+181|king|kings
+182|abundance, means
+183|the ark, chest
+184|remnant, what remains
+185|one who tests
+186|how many!
+187|compulsion
+188|fallen in, empty (ruins)
+189|drink
+190|bones|bones
+191|reminder of a favour; manna
+192|trade, selling
+193|disbeliever, ungrateful
+194|war
+195|foolish (one)|the foolish
+196|man|men
+197|scribe, writer
+198|sinful (one)
+199|firmly grounded (one)
+200|branded, marked
+201|return, place of return
+202|helper|helpers
+203|how?
+204|barren
+205|pen|pens
+206|brought near|those brought near
+207|Jews, Jewish
+208|prophethood
+209|lawful, free (to live)
+210|Isrāʾīl (Jacob)
+211|piety, God-fearing
+212|hatred
+213|five
+214|shameful deed, immorality|shameful deeds
+215|wound
+216|heel|heels
+217|how many!
+218|excess, extravagance
+219|terror
+220|distress, grief
+221|slumber
+222|places of rest, beds|beds
+223|gathering, host|hosts
+224|one who relies on Allah|those who rely on Allah
+225|good pleasure
+226|permission
+227|worker, one who does
+228|righteous; land|the righteous
+229|one (f)
+230|marriage
+231|portion, share
+232|one who leaves no parent or child (kalālah)
+233|Accepting of repentance
+234|clear, manifest
+235|slander
+236|chaste, (in) marriage|chaste (men)
+237|means (to marry), wealth
+238|young woman, slave girl|young women
+239|devoutly obedient woman|devoutly obedient women
+240|woman who guards|women who guard
+241|ill-conduct, aversion
+242|boastful
+243|intoxicated|intoxicated (people)
+244|back|backs
+245|skins|skins
+246|child|children
+247|fear
+248|towers, fortresses|towers
+249|freeing
+250|blood money
+251|worldly gain, goods
+252|wide, spacious
+253|emigrant|emigrants
+254|traitor|traitors
+255|treacherous
+256|escape
+257|wishful thinking, wish|wishes
+258|the Messiah
+259|doubt
+260|eating, devouring
+261|the Zabūr (Psalms)
+262|garlands, marked animals|garlands
+263|divining arrows|divining arrows
+264|enmity
+265|bringer of good news
+266|crow
+267|transgressor, extravagant (one)
+268|lie, falsehood
+269|unlawful gain
+270|nose
+271|tooth
+272|trace, footstep|traces, footsteps
+273|humble (ones)|humble (ones)
+274|pig, swine|swine
+275|further astray
+276|chained, tied up
+277|bliss
+278|harm
+279|reaching
+280|provider|providers
+281|secret
+282|openness, what is said aloud
+283|river|rivers
+284|parchment, paper|sheets (of paper)
+285|struck with despair
+286|last remnant, root
+287|seeing, All-Seeing
+288|reckoner
+289|dominion, kingdom
+290|Yaḥyā (John)
+291|human being, mankind
+292|grain, seed
+293|enmity, aggression
+294|face to face; front
+295|ornament, embellishment
+296|trellised
+297|full strength, maturity
+298|detailed explanation
+299|death
+300|absent

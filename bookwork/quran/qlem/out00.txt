@@ -1,0 +1,300 @@
+1|Lord
+2|soul, self|selves
+3|*
+4|messenger
+5|*
+6|all, every
+7|*
+8|garden, Paradise
+9|god
+10|wealth, property|possessions
+11|Allah
+12|like, the like (of)
+13|women
+14|spouse, wife, pair
+15|mercy
+16|people, nation|peoples
+17|heart
+18|with, near, in the presence of
+19|mother
+20|son|sons, children
+21|protector, ally
+22|example, parable
+23|brother|brothers
+24|matter, command, affair|matters
+25|other, another, last
+26|*
+27|day|days
+28|which, whichever; O (with ـهَا)
+29|provision, sustenance
+30|covenant, promise
+31|evil deed|evil deeds
+32|home, abode|homes
+33|people, family (of)
+34|partner|partners
+35|light
+36|truth, right
+37|disbeliever
+38|hand|hands
+39|clear proof|clear proofs
+40|way, path|ways
+41|offspring, descendants
+42|prophet
+43|child|children
+44|eye, spring|eyes, springs
+45|sight, eye|eyes
+46|owner of, possessor of
+47|house|houses
+48|fathers, forefathers
+49|between, among
+50|remembrance, mention, reminder
+51|with
+52|sister|sisters
+53|tongue, language|tongues
+54|servant, slave|servants
+55|angel|angels
+56|favour, blessing|favours
+57|face, sake|faces
+58|word|words
+59|deed, work|deeds
+60|right hand, oath|right hands, oaths
+61|guidance
+62|witness|witnesses
+63|enemy|enemies
+64|enjoyment, provision
+65|sign, verse|signs, verses
+66|believer
+67|religion, judgement
+68|wind|winds
+69|supplication, call
+70|month|months
+71|army, soldier|armies, soldiers
+72|testimony, witnessing; the seen
+73|good, pure (thing)|good things
+74|one, anyone
+75|adornment
+76|plotting, scheme
+77|prayer|prayers
+78|devil, Satan|devils
+79|sky, heaven|heavens
+80|firm covenant
+81|first|forefathers, former peoples
+82|some, part (of)
+83|spirit, soul
+84|curse
+85|saying, word
+86|station, standing place
+87|sin
+88|punishment
+89|men
+90|woman, wife|women
+91|chest, breast|breasts
+92|refuge, abode
+93|way, practice|ways
+94|plot, scheming
+95|magic
+96|dwelling|dwellings
+97|appointed time, promised meeting
+98|dead (person)|the dead
+99|tree
+100|food
+101|faith
+102|living, alive|living
+103|evil, harm
+104|book, scripture|books
+105|term, appointed time|terms
+106|helper|helpers
+107|foot, leg|feet
+108|Qurʾān, recitation
+109|hearing
+110|people, mankind
+111|deaf|deaf (ones)
+112|ear|ears
+113|fire, the Fire
+114|above, over
+115|*
+116|wrongdoer
+117|zakah, purity
+118|dominion, kingdom
+119|before
+120|nation, community|nations
+121|righteous
+122|son|sons
+123|water
+124|strength, power
+125|door, gate|doors
+126|trial, temptation, persecution|trials
+127|evil, worse
+128|disbelief
+129|forgiveness
+130|birds
+131|interpretation, final outcome
+132|male
+133|group, party|groups
+134|most (of)
+135|assumption, thought
+136|reward|rewards, dues
+137|side|sides
+138|good, pure
+139|daughter|daughters
+140|believing woman|believing women
+141|human being, man|people
+142|shade, shadow|shadows
+143|creation
+144|other than, without
+145|news, story|stories
+146|harm, affliction
+147|the Hour
+148|blind (one)|blind (ones)
+149|account, reckoning
+150|earth, land|lands
+151|promise
+152|seven
+153|God-fearing (one)
+154|corrupter, one who causes mischief
+155|*
+156|darkness|darknesses
+157|*
+158|confirming
+159|town, village|towns
+160|anger, wrath
+161|more severe, harder, strongest
+162|group, party
+163|masjid, place of prostration|masjids
+164|warner|warners
+165|All-Hearing, hearing
+166|patient (one)
+167|night
+168|creature, moving animal|creatures
+169|head|heads
+170|fighting
+171|tilth, crop
+172|time, once|times
+173|around, year
+174|hundred
+175|the Injīl (Gospel)
+176|sin|sins
+177|killing
+178|place
+179|good deed|good deeds
+180|might, harm, violence
+181|peace, greeting of peace
+182|one who establishes, lasting
+183|sea
+184|sun
+185|jinn
+186|heart|hearts
+187|one who associates partners with Allah
+188|cattle, livestock|cattle
+189|magician|magicians
+190|last; the Hereafter
+191|dumb, mute|dumb (ones)
+192|*
+193|fruit|fruits
+194|one who makes, appoints
+195|name|names
+196|dwelling place, place of rest
+197|one who bows|those who bow
+198|righteousness, piety
+199|humble (one)
+200|intercession
+201|Mūsā (Moses)
+202|sin, mistake|sins
+203|torment, filth
+204|unlettered (one)
+205|orphan|orphans
+206|blood|bloods
+207|little, few
+208|west, sunset
+209|religion, creed
+210|one devoted (in iʿtikāf), devotee
+211|land, town|lands
+212|Muslim, one who submits
+213|qiblah, direction of prayer
+214|straight
+215|turning
+216|the Most Merciful
+217|day, daytime
+218|love
+219|immorality, shameful deeds
+220|poor person|the poor
+221|hardship, adversity
+222|number, prescribed period
+223|criterion (between right and wrong)
+224|call, supplication
+225|fasting
+226|appointed time|appointed times
+227|sacred, forbidden|sacred (months)
+228|good, better
+229|piety, God-consciousness
+230|share, portion
+231|sufficiency, enough
+232|Hellfire, Jahannam
+233|canopy, shade|canopies
+234|warner|warners
+235|help, victory
+236|heir|heirs
+237|four
+238|group, party
+239|right guidance, maturity
+240|false deities, ṭāghūt
+241|rich, free of need|the rich
+242|date palms
+243|bounty, grace
+244|the Tawrāh (Torah)
+245|end, edge|two ends
+246|grateful (one)
+247|scriptures, pieces (of iron)
+248|nearer, closest|near relatives
+249|wrongdoing, injustice
+250|companion
+251|best, better
+252|weak, oppressed (one)
+253|behind, beyond
+254|secret talk, private counsel
+255|greater, greatest
+256|one who stretches out
+257|private parts, nakedness, corpse|private parts
+258|corruption, mischief
+259|judgement, ruling, wisdom
+260|beneath, under
+261|filth, abomination
+262|bad, impure
+263|generation|generations
+264|burden|burdens
+265|wing, blame (no blame)|wings
+266|the unseen
+267|intercessor|intercessors
+268|companions, people (of)
+269|back|backs
+270|star|stars
+271|date palms
+272|path
+273|one who destroys
+274|transgression, rebellion
+275|meeting
+276|one who punishes
+277|mountain|mountains
+278|besides, other than, below
+279|midst, between; friendship
+280|wrong, evil; unknown
+281|ʿĀd (the people of Hūd)
+282|foremost, one who outstrips
+283|one who turns back in repentance
+284|merchandise, goods
+285|voice
+286|*
+287|one who puts things right, reformer
+288|trade
+289|lightning
+290|thunderbolt|thunderbolts
+291|righteous deed|righteous deeds
+292|Most Merciful, merciful
+293|those who will meet
+294|justice; ransom, equivalent
+295|one who prostrates|those who prostrate
+296|Christian|Christians
+297|behind
+298|colour|colours
+299|woe
+300|parent|parents

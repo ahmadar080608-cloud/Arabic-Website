@@ -1,0 +1,300 @@
+1|debtor|those in debt
+2|overturned (city)|overturned cities
+3|hypocrisy
+4|one who gives willingly|those who give willingly
+5|one left behind|those left behind
+6|staying behind, sitting
+7|sitting (at home)
+8|one who stays behind|those who stay behind
+9|grave
+10|women who stay behind|those who stay behind
+11|one making excuses|those making excuses
+12|news|news
+13|more likely, more fitting
+14|turns of misfortune|turns of misfortune
+15|means of nearness|means of nearness
+16|means of nearness
+17|hypocrite|hypocrites
+18|reassurance, comfort
+19|deferred (ones)|deferred (ones)
+20|division, causing division
+21|lookout, waiting place
+22|one who purifies himself|those who purify themselves
+23|bank, cliff edge
+24|crumbling
+25|doubt
+26|one who repents|those who repent
+27|worshipper|worshippers
+28|one who praises|those who praise
+29|one who fasts, travels (for Allah)|those who fast
+30|one who commands|those who command
+31|one who forbids|those who forbid
+32|refuge
+33|fatigue
+34|hunger
+35|group, sect
+36|harshness, firmness
+37|All-Wise, wise
+38|greeting
+39|accord, direction (of)
+40|able (one)|able (ones)
+41|addition, more
+42|dust, darkness
+43|worship
+44|lawful
+45|reminding
+46|grief, uncertainty
+47|warned (one)|those warned
+48|lofty, haughty
+49|settlement, dwelling place
+50|resurrected (one)|resurrected (ones)
+51|averted, turned away
+52|favour, good fortune
+53|strained, distressed
+54|invented|invented (ones)
+55|at first sight, apparent
+56|advice
+57|crime
+58|revelation, inspiration
+59|drowned (one)|drowned (ones)
+60|sailing, course
+61|anchoring
+62|place apart
+63|protector
+64|wisest, most just
+65|blessing|blessings
+66|inventor (of lies)|inventors (of lies)
+67|tyrant
+68|hoped-for (one)
+69|loss
+70|blast, awful cry
+71|roasted
+72|Glorious
+73|forbearing
+74|tender-hearted, who often sighs
+75|strength, capacity
+76|distressing
+77|purer
+78|guest|guests
+79|part (of the night)
+80|striking, befalling
+81|morning
+82|near
+83|baked clay
+84|piled in layers
+85|Most Loving
+86|Madyan
+87|authority, proof
+88|right-minded
+89|place come to (to drink)
+90|gift
+91|given
+92|reaped, mown down
+93|ruin
+94|gathered
+95|witnessed
+96|sobbing, wailing
+97|one who does (whatever He wills)
+98|cut off
+99|one who pays in full|those who pay in full
+100|reduced, diminished
+101|early hours|early hours
+102|one who remembers|those who remember
+103|depths, bottom
+104|well
+105|low (price), paltry
+106|one who has no desire|those who have no desire
+107|predominant, prevailing
+108|come!
+109|young man, servant
+110|cushioned couch, banquet
+111|far be it
+112|saved (one)
+113|commanding
+114|one who denies, does not recognise|those who do not recognise
+115|provisions, supplies
+116|saddlebag, baggage|saddlebags
+117|bag, container|bags
+118|in private counsel
+119|wasted away, ill
+120|one who perishes|those who perish
+121|mercy, relief
+122|of little value
+123|blame, reproach
+124|desert
+125|overwhelming (punishment)
+126|pieces, tracts|pieces, tracts
+127|neighbouring|neighbouring (tracts)
+128|wonder, amazing
+129|exemplary punishments|exemplary punishments
+130|Most Exalted
+131|one who hides
+132|one going out (openly)
+133|successive (angels)|successive (angels)
+134|protector
+135|two palms
+136|valleys|valleys
+137|swelling, rising
+138|scum, waste
+139|blessedness, good
+140|disaster, striking calamity
+141|apparent, outward
+142|final outcome, end
+143|one who reverses
+144|sent (one), messenger|those sent, messengers
+145|very patient
+146|threat, warning
+147|ashes
+148|one who avails|those who avail
+149|branch
+150|both constantly moving
+151|one who fails (to keep)
+152|bound together|bound together
+153|tar, liquid pitch
+154|accursed, expelled
+155|well-measured, balanced
+156|fertilising (winds)|fertilising (winds)
+157|keeper, storer|keepers
+158|one who goes ahead|those who go ahead
+159|one who lags behind|those who lag behind
+160|scorching fire
+161|allotted, assigned
+162|facing one another|facing one another
+163|painful
+164|one who despairs|those who despair
+165|at morning|at morning
+166|life
+167|intoxication, blindness
+168|one who discerns|those who discern
+169|forgiveness, overlooking
+170|the Creator
+171|oft-repeated (verses)
+172|great, mighty
+173|one who divides|those who divide
+174|drop (of sperm)
+175|ploughing through (the sea)|ploughing through (the sea)
+176|landmark, sign|landmarks
+177|denying, refusing
+178|arrogant (one)|arrogant (ones)
+179|complete
+180|arrogant (one)|the arrogant
+181|gradual loss, fear
+182|lasting, constant
+183|darkened
+184|the Most High, highest
+185|hastened (into the Fire)|hastened (into the Fire)
+186|undigested food
+187|milk
+188|one who drinks|those who drink
+189|intoxicant
+190|bees
+191|made easy (to follow)|made easy (to follow)
+192|one who hands over|those who hand over
+193|grandchildren
+194|owned, slave
+195|burden
+196|twinkling, glance
+197|travelling
+198|staying, resting
+199|shelters|shelters
+200|clarification
+201|excellence, doing good
+202|making firm
+203|guarantor, surety
+204|spun yarn
+205|untwisted strands
+206|fabricator
+207|secure, safe
+208|grateful
+209|numbers, manpower
+210|destruction
+211|prison
+212|hasty
+213|wide open
+214|destruction
+215|blamed, condemned
+216|appreciated
+217|restricted, withheld
+218|preference, distinction
+219|forsaken
+220|uff! (word of contempt)
+221|humility
+222|one who turns back (to Allah)|those who turn back (to Allah)
+223|wastefulness
+224|wasteful (one)|the wasteful
+225|gentle, kind
+226|blamed
+227|regretful, destitute
+228|sin, mistake
+229|fornication, adultery
+230|wronged (one)
+231|helped
+232|balance, scale
+233|height
+234|barrier, veil
+235|hidden
+236|crumbled (dust)
+237|removal
+238|change, transfer
+239|written, inscribed
+240|warning, frightening
+241|accursed
+242|clay
+243|ample, full
+244|infantry, foot soldiers
+245|violent storm
+246|avenger, helper
+247|decline (of the sun)
+248|darkness (of night)
+249|extra (prayer)
+250|bound to vanish
+251|ingratitude, disbelief
+252|pieces|pieces
+253|ascension
+254|guided (one)
+255|stingy
+256|destroyed
+257|in a mixed crowd
+258|chins|chins
+259|humility
+260|abiding, remaining|abiding (forever)
+261|one who destroys (himself with grief)
+262|sorrow, grief
+263|inscription
+264|clear
+265|comfort, ease
+266|open space
+267|awake (ones)|awake
+268|asleep|asleep
+269|two forelegs
+270|threshold, entrance
+271|silver coins
+272|fourth
+273|eighth
+274|argument, dispute
+275|walls, enclosure
+276|green
+277|fine silk
+278|heavy brocade
+279|reclining (one)|reclining
+280|both (f)
+281|mightier, more honourable
+282|fewer, less
+283|slippery, barren
+284|fruit
+285|outcome, final end
+286|All-Powerful, able
+287|lasting (good deeds)|lasting (good deeds)
+288|hope
+289|laid bare, prominent
+290|row, in rows
+291|place of destruction
+292|long time, ages
+293|grave, dreadful thing
+294|terrible, evil thing
+295|parting
+296|ship
+297|black muddy
+298|rising place
+299|shelter, cover
+300|payment, tribute
