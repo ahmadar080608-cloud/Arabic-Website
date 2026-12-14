@@ -1734,8 +1734,9 @@ function guessAdd(r,el){
     const isHePres=x=>plainLabel(x.n,/^present verb\b/)||/present tense/.test(x.n||'')&&!/\+/.test(x.n||'')&&(/“he”/.test(x.n)||/^he\b/.test(x.e||''));
     const ofBase=familyOf(base), byRoot=rootVerbs(e.r);
     g.past=base||(isHePast(e)?e.a.replace(/[،.:!؟?«»]/g,''):'')||only(byRoot.filter(isHePast).map(x=>x.a));
-    const fam=[...ofBase, ...(base?[]:familyOf(g.past)), ...ents];
-    const pool=fam.length>ents.length?fam:[...ents,...byRoot];
+    const cleanRef=x=>!/^[وف]َ/.test(x.a||'')&&!/^(and|so|then) /i.test(x.e||'');   // a form with وَ / فَ stuck on the front is not the plain verb
+    const fam=[...ofBase, ...(base?[]:familyOf(g.past)), ...ents].filter(cleanRef);
+    const pool=(fam.length>ents.length?fam:[...ents,...byRoot]).filter(cleanRef);
     g.pres=only(pool.filter(isHePres).map(x=>x.a))
       ||only(pool.filter(x=>/present tense/.test(x.n||'')&&!/\+/.test(x.n||'')&&/ُ$/.test(x.a)&&/^(I|we|you)\b(?! all)(?! \(f)/.test(x.e||'')).map(x=>toHe(x.a)));
     const cmd=fam.find(x=>/command/.test(x.n)&&(!/“/.test(x.n)||/“you \(m/.test(x.n)));
@@ -1750,7 +1751,7 @@ function guessAdd(r,el){
       if(!g.past&&e.r){ const ft0=FORMTAG(n), x=rootAll(e.r).find(y=>plainLabel(y.n,/^past verb\b/)&&FORMTAG(y.n)===ft0)||rootAll(e.r).find(y=>plainLabel(y.n,/^past verb\b/)); if(x) g.past=x.a.replace(/[،.:!؟?«»]/g,''); }
       if(!g.past&&e.r&&FORMTAG(n)==='I'){ const R=e.r.split(' '); if(R.length===3&&!R.some(x=>/[وي]/.test(x))&&R[1]!==R[2]&&!/[ءأإؤئ]/.test(R[0])){ const H=x=>/[ءأإؤئ]/.test(x)?'أ':x; g.past=`${R[0]}\u064E${H(R[1])}\u064E${H(R[2])}\u064E`; g._d.past=1; } }
     }
-    const pe=g.past&&allEntries().find(x=>x.a===g.past), r=e.r||(pe&&pe.r)||'', ft=FORMTAG(pe?pe.n:n), sib=rootAll(r).filter(x=>FORMTAG(x.n)===ft);
+    const pe=g.past&&allEntries().find(x=>x.a===g.past), r=e.r||(pe&&pe.r)||'', ft=FORMTAG(pe?pe.n:n), sib=rootAll(r).filter(x=>FORMTAG(x.n)===ft&&cleanRef(x));
     const pick=re=>{ const x=sib.find(y=>plainLabel(y.n,re)); return x?x.a.replace(/[،.:!؟?«»]/g,''):''; };
     if(!g.pres) g.pres=pick(/^present verb\b/);
     if(!g.cmd) g.cmd=pick(/^imperative\b/);
@@ -1782,7 +1783,14 @@ let PLUR=null;
 const plurData=()=>PLUR||(PLUR=fetch('dict/plurals.json?v=1').then(r=>r.ok?r.json():{}).catch(()=>({})));
 const nrmAr=w=>(w||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىي]/g,'ي').replace(/[،.:!؟?«»]/g,'').trim();
 const coreV=w=>(w||'').replace(/[،.:!؟?«»]/g,'').replace(/[\u064B-\u0650]$/,'').replace(/[\u064B-\u0650]$/,'');
+const gerund=en=>{ let w=(en||'').trim().replace(/^to\s+/i,'').split(/[,;]/)[0].trim(); if(!w) return '';
+  const parts=w.split(/\s+/), v=parts[0].toLowerCase(), rest=parts.slice(1).join(' ');
+  let g=/(?:ie)$/.test(v)?v.slice(0,-2)+'ying':/[^e]e$/.test(v)&&!/^(be|see|flee|agree)$/.test(v)?v.slice(0,-1)+'ing':/^[^aeiou]*[aeiou][^aeiouwxy]$/.test(v)&&v.length<=4&&!/^(visit|open|enter|listen|offer|order|answer)/.test(v)?v+v.slice(-1)+'ing':v+'ing';
+  return (g.charAt(0).toUpperCase()+g.slice(1)+(rest?' '+rest:'')).trim(); };
 async function plurFill(g){
+  if(g.kind==='v'&&g.msd){ const d=await plurData(), L=d[nrmAr(g.msd)]; const vow=/[\u064E\u064F\u0650\u0652\u0651]/.test(g.msd);
+    const x=L&&(L.find(y=>!vow||coreV(y[0])===coreV(g.msd))||(!vow&&L.length===1?L[0]:null));
+    if(x){ if(!(g.msdPl||'').trim()){ g.msdPl=x[2]; (g._a=g._a||{}).msdPl=1; } if(!g.msdGen&&x[1]) g.msdGen=x[1]; } }
   if(g.kind!=='w'||!g.ar) return;
   const d=await plurData(), L=d[nrmAr(g.ar).replace(/^ال(?=..)/,'')]; if(!L) return;
   const vow=/[\u064E\u064F\u0650\u0652\u0651]/.test(g.ar), t=s=>(s||'').trim();
@@ -1803,13 +1811,15 @@ function addForm(r,el){
   const g=guessAdd(r,el);
   const fld=(k,label,ar,ph)=>`<label class="af-f"><span>${label}${g._a&&g._a[k]?' <em class="af-wk">from Arramooz</em>':g._l&&g._l[k]?' <em class="af-wk">from Lane’s Lexicon</em>':g._w&&g._w[k]?' <em class="af-wk">from Wiktionary</em>':g._d&&g._d[k]?' <em class="af-rule">worked out by rule — check</em>':''}</span><input data-f="${k}" ${ar?'class="ar" dir="rtl"':''} value="${esc(g[k])}" placeholder="${esc(ph||'')}"></label>`;
   const draw=()=>{
+    if(g.kind==='v'&&!g._me) g.msdEn=gerund(g.en);
     pop.innerHTML=`<button class="wp-x" aria-label="Close">×</button><div class="af">
       <div class="wp-rl">Add to my flashcards</div>
       <div class="af-k"><button data-k="w" class="${g.kind==='w'?'on':''}">Word</button><button data-k="v" class="${g.kind==='v'?'on':''}">Verb</button></div>
       ${g.kind==='w'?`${fld('ar','Arabic (dictionary form)',1)}${fld('en','Meaning',0,'e.g. house')}${fld('pl','Plural',1,'leave empty if none')}
         <label class="af-f"><span>Gender</span><select data-f="gen"><option value="">—</option><option value="m" ${g.gen==='m'?'selected':''}>Masculine</option><option value="f" ${g.gen==='f'?'selected':''}>Feminine</option></select></label>`
       :`${fld('en','Meaning',0,g.enHint?'to …  ('+g.enHint+')':'to …')}${fld('past','He did (past)',1,'e.g. فَعَلَ')}${fld('pres','He does (present)',1)}${fld('cmd','Do! (command)',1)}${fld('msd','Maṣdar',1)}
-        <div class="af-sub">Ism fāʿil — saved as its own card in <b>Ism Fāʿil (Doers)</b></div>${fld('fa','The doer',1,'leave empty to skip')}${fld('faEn','Meaning',0)}`}
+        <div class="af-sub">Ism fāʿil — saved as its own card in <b>Ism Fāʿil (Doers)</b></div>${fld('fa','The doer',1,'leave empty to skip')}${fld('faEn','Meaning',0)}
+        <div class="af-sub">Maṣdar — also saved as its own card in <b>Verbal Nouns (Maṣdar)</b></div>${fld('msdEn','Meaning',0,'e.g. going')}${fld('msdPl','Plural',1,'leave empty if none')}`}
       ${dictPanel(g)}
       <p class="af-note">${g._wk==='busy'?'Looking the word up in Wiktionary and the classical dictionaries…':g._wk==='none'?'Wiktionary had nothing more for this word — fill in what’s missing.':'Filled in from the site’s glossaries, Wiktionary and Lane’s Lexicon. Check the vowels before saving.'}${g._a&&g._a.pl?' Plurals: Arramooz Arabic dictionary (linuxscout, GPL-2).':''}</p>
       <div class="af-dict"><a href="${almaany(g.kind==='v'&&g.past?g.past:g.ar)}" target="_blank" rel="noopener">Look it up in Almaany ↗</a> · <a href="${aaLink(g,ent)}" target="_blank" rel="noopener">Hans Wehr &amp; Lane’s Lexicon ↗</a></div>
@@ -1817,7 +1827,7 @@ function addForm(r,el){
       <div class="af-btns"><button class="af-c">Cancel</button><button class="af-s">Save card</button></div></div>`;
     pop.querySelector('.wp-x').onclick=closePop;
     pop.querySelector('.af-c').onclick=e=>{ e.stopPropagation(); closePop(); };
-    pop.querySelectorAll('[data-f]').forEach(i=>i.oninput=i.onchange=()=>{ g[i.dataset.f]=i.value; if(i.value.trim()) i.closest('.af-f').classList.remove('miss'); });
+    pop.querySelectorAll('[data-f]').forEach(i=>i.oninput=i.onchange=()=>{ g[i.dataset.f]=i.value; if(i.dataset.f==='msdEn') g._me=1; if(i.value.trim()) i.closest('.af-f').classList.remove('miss'); });
     pop.querySelectorAll('[data-k]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); g.kind=b.dataset.k; draw(); look(); });
     const pi=pop.querySelector('[data-f="past"]'); if(pi) pi.addEventListener('change',()=>look());
     pop.querySelector('.af-s').onclick=e=>{ e.stopPropagation(); saveAdd(g); };
@@ -1853,12 +1863,15 @@ function saveAdd(g){
     const f=[t(g.past),t(g.pres),t(g.cmd),t(g.msd)]; while(!f[f.length-1]) f.pop();
     cards.push({...base, en:t(g.en), ar:f.map(x=>x||'—').join(' / '), pl:'', g:'', cat:'Verbs'});
     if(t(g.fa)) cards.push({...base, en:t(g.faEn)&&t(g.faEn)!=='Someone who'?t(g.faEn):'Someone who '+t(g.en).replace(/^to\s+/,''), ar:t(g.fa), pl:'', g:'m', cat:'Ism Fāʿil (Doers)'});
+    if(t(g.msd)) cards.push({...base, en:t(g.msdEn)||gerund(g.en)||t(g.en), ar:t(g.msd), pl:t(g.msdPl), g:g.msdGen||'', cat:'Verbal Nouns (Maṣdar)'});
   }
-  const dup=cards.map(c=>inDeck(c.ar)).find(Boolean);
+  const dup=inDeck(cards[0].ar);
   if(dup) return toast(`Already in your flashcards (${dup.cat})`);
+  const extra=cards.slice(1).filter(c=>!inDeck(c.ar)); cards.length=1; cards.push(...extra);   // a doer or maṣdar already in the deck is skipped, not an error
   cards.forEach((c,k)=>{ c.id=String(now+k); S.mine[c.id]={...c,t:now}; });
   save(); loadMine(); closePop();
-  toast(cards.length>1?'Added — verb + ism fāʿil cards':'Added to your flashcards');
+  const kinds=cards.slice(1).map(c=>c.cat==='Ism Fāʿil (Doers)'?'ism fāʿil':'maṣdar');
+  toast(kinds.length?'Added — verb + '+kinds.join(' + ')+' cards':'Added to your flashcards');
 }
 document.addEventListener('click',e=>{ const t=e.target.closest('.tw'); if(t){ showWord(t); return; } if(!e.target.closest('#wpop')) closePop(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closePop(); });
