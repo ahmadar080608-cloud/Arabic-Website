@@ -1765,6 +1765,7 @@ function guessAdd(r,el){
     const be=base&&familyOf(base).find(x=>x.a===base);
     g.en=((be&&be.e)||e.e||'').replace(/^(the|a|an) /i,'');
     g.gen=/feminine/.test(n)?'f':/masculine/.test(n)?'m':'';
+    if(!g.pl&&g.ar){ const k=nrmAr(g.ar).replace(/^ال(?=..)/,''), pe=allEntries().find(x=>/plural of/.test(x.n||'')&&nrmAr(((x.n.match(new RegExp('\\bof\\s+('+AR_W+')'))||[])[1])||'').replace(/^ال(?=..)/,'')===k); if(pe){ g.pl=dictNoun(pe.a.replace(/[،.:!؟?«»]/g,''),''); g._gp=1; (g._d=g._d||{}).pl=1; } }
   }
   return g;
 }
@@ -1776,9 +1777,31 @@ function aaLink(g,e){
   const q=[...src.replace(/[\u064B-\u0652\u0670\u0640\s]/g,'')].map(c=>BW[c]||'').join('');
   return 'https://ejtaal.net/aa/#q='+encodeURIComponent(q);
 }
+// ---- noun plural & gender: Arramooz (Arabic noun dictionary, GPL-2, linuxscout/arramooz) -> dict/plurals.json, fetched when you add a card ----
+let PLUR=null;
+const plurData=()=>PLUR||(PLUR=fetch('dict/plurals.json?v=1').then(r=>r.ok?r.json():{}).catch(()=>({})));
+const nrmAr=w=>(w||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ىي]/g,'ي').replace(/[،.:!؟?«»]/g,'').trim();
+const coreV=w=>(w||'').replace(/[،.:!؟?«»]/g,'').replace(/[\u064B-\u0650]$/,'').replace(/[\u064B-\u0650]$/,'');
+async function plurFill(g){
+  if(g.kind!=='w'||!g.ar) return;
+  const d=await plurData(), L=d[nrmAr(g.ar).replace(/^ال(?=..)/,'')]; if(!L) return;
+  const vow=/[\u064E\u064F\u0650\u0652\u0651]/.test(g.ar), t=s=>(s||'').trim();
+  const fit=L.filter(x=>!vow||coreV(x[0])===coreV(g.ar));
+  const x=fit[0]||(!vow&&L.length===1?L[0]:null); if(!x) return;
+  g._a=g._a||{};
+  if(!t(g.pl)||g._gp){ g.pl=x[2]; g._a.pl=1; g._gp=0; if(g._d) delete g._d.pl; }
+  if(!g.gen&&x[1]){ g.gen=x[1]; }
+}
+// last resort for a feminine noun in ـة with no plural found anywhere: the regular ـات plural, marked “worked out by rule — check”
+function plurRule(g){
+  if(g.kind!=='w'||(g.pl||'').trim()||!g.ar) return;
+  const a=g.ar.replace(/[،.:!؟?«»]/g,'').trim(), m=a.match(/^(.*ة)[\u064B-\u0652]*$/);
+  if(!m||/\s/.test(a)||a.length<4) return;
+  g.pl=m[1].replace(/ة$/,'')+'اتٌ'; (g._d=g._d||{}).pl=1; if(!g.gen) g.gen='f';
+}
 function addForm(r,el){
   const g=guessAdd(r,el);
-  const fld=(k,label,ar,ph)=>`<label class="af-f"><span>${label}${g._l&&g._l[k]?' <em class="af-wk">from Lane’s Lexicon</em>':g._w&&g._w[k]?' <em class="af-wk">from Wiktionary</em>':g._d&&g._d[k]?' <em class="af-rule">worked out by rule — check</em>':''}</span><input data-f="${k}" ${ar?'class="ar" dir="rtl"':''} value="${esc(g[k])}" placeholder="${esc(ph||'')}"></label>`;
+  const fld=(k,label,ar,ph)=>`<label class="af-f"><span>${label}${g._a&&g._a[k]?' <em class="af-wk">from Arramooz</em>':g._l&&g._l[k]?' <em class="af-wk">from Lane’s Lexicon</em>':g._w&&g._w[k]?' <em class="af-wk">from Wiktionary</em>':g._d&&g._d[k]?' <em class="af-rule">worked out by rule — check</em>':''}</span><input data-f="${k}" ${ar?'class="ar" dir="rtl"':''} value="${esc(g[k])}" placeholder="${esc(ph||'')}"></label>`;
   const draw=()=>{
     pop.innerHTML=`<button class="wp-x" aria-label="Close">×</button><div class="af">
       <div class="wp-rl">Add to my flashcards</div>
@@ -1788,7 +1811,7 @@ function addForm(r,el){
       :`${fld('en','Meaning',0,g.enHint?'to …  ('+g.enHint+')':'to …')}${fld('past','He did (past)',1,'e.g. فَعَلَ')}${fld('pres','He does (present)',1)}${fld('cmd','Do! (command)',1)}${fld('msd','Maṣdar',1)}
         <div class="af-sub">Ism fāʿil — saved as its own card in <b>Ism Fāʿil (Doers)</b></div>${fld('fa','The doer',1,'leave empty to skip')}${fld('faEn','Meaning',0)}`}
       ${dictPanel(g)}
-      <p class="af-note">${g._wk==='busy'?'Looking the word up in Wiktionary and the classical dictionaries…':g._wk==='none'?'Wiktionary had nothing more for this word — fill in what’s missing.':'Filled in from the site’s glossaries, Wiktionary and Lane’s Lexicon. Check the vowels before saving.'}</p>
+      <p class="af-note">${g._wk==='busy'?'Looking the word up in Wiktionary and the classical dictionaries…':g._wk==='none'?'Wiktionary had nothing more for this word — fill in what’s missing.':'Filled in from the site’s glossaries, Wiktionary and Lane’s Lexicon. Check the vowels before saving.'}${g._a&&g._a.pl?' Plurals: Arramooz Arabic dictionary (linuxscout, GPL-2).':''}</p>
       <div class="af-dict"><a href="${almaany(g.kind==='v'&&g.past?g.past:g.ar)}" target="_blank" rel="noopener">Look it up in Almaany ↗</a> · <a href="${aaLink(g,ent)}" target="_blank" rel="noopener">Hans Wehr &amp; Lane’s Lexicon ↗</a></div>
       <div class="af-ctx"><span class="ctx-l">Where you read it</span><div class="ar" dir="rtl">${ctxHtml(g)}</div></div>
       <div class="af-btns"><button class="af-c">Cancel</button><button class="af-s">Save card</button></div></div>`;
@@ -1800,10 +1823,12 @@ function addForm(r,el){
     pop.querySelector('.af-s').onclick=e=>{ e.stopPropagation(); saveAdd(g); };
   };
   const ent=((r&&r.entries)||[])[0]||{}, look=async()=>{
+    try{ await plurFill(g); }catch(_){}
     g._wk='busy'; draw();
     const got=await wikiFill(g,ent,ent.n||'');
     try{ await dictFill(g,ent); if(g._l&&Object.keys(g._l).length) got.add('lane'); }catch(_){}
     if(!pop.querySelector('.af')) return;                  // the form was closed meanwhile
+    plurRule(g);
     const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.f;
     g._wk=got.size?'done':'none'; draw();
     if(f){ const i=pop.querySelector(`[data-f="${f}"]`); if(i){ i.focus(); try{ i.setSelectionRange(i.value.length,i.value.length); }catch(_){} } }
