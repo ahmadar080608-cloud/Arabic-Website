@@ -39,6 +39,7 @@ Rules:
 - Do NOT invent or paraphrase ḥadīth, Qur'an verses, or sayings of the Companions or scholars. Only quote such a text if you are certain of its exact authentic wording; otherwise don't quote at all. Do not make up historical facts — if unsure, write a realistic everyday text about the topic instead.
 - Content must be suitable for a Muslim student. If the topic is inappropriate (sexual, hateful, encouraging harm or sin), return only {"error":"short reason"}.
 - Each paragraph has an accurate, natural English translation.
+- Give a "glossary" covering EVERY distinct word of the Arabic text (all paragraphs, titles included), one entry per word form exactly as written with its tashkīl, without punctuation: {"w":"the word","m":"short English meaning in context","r":"the 3 or 4 root letters separated by spaces, e.g. ك ت ب (leave empty for particles and names)","f":"one short grammar note, e.g. verb · past, noun · plural, particle"}. For a word with a prefix or attached pronoun, give the whole word as written (e.g. وَكَتَبُوهَا) and its meaning with the parts explained. Do not skip common words.
 - Give 10–16 vocabulary items: important words exactly as they appear in the text (with tashkīl) and their English meaning in context.
 - Write exactly ${L.q} questions, in English, answerable only from the text, in the order the information appears:
   • about half "mc": question, the correct answer, and three plausible wrong answers (same length and style as the right one);
@@ -46,11 +47,24 @@ Rules:
   • 1 "ar": an English meaning, the matching Arabic phrase (2–5 words) copied EXACTLY from the text, and three other Arabic phrases copied exactly from the text as wrong answers.
 
 Return ONLY JSON in this shape:
-{"type":"story","title_ar":"…","title_en":"…","paragraphs":[{"ar":"…","en":"…"}],"vocab":[{"ar":"…","en":"…"}],
+{"type":"story","title_ar":"…","title_en":"…","paragraphs":[{"ar":"…","en":"…"}],"vocab":[{"ar":"…","en":"…"}],"glossary":[{"w":"…","m":"…","r":"…","f":"…"}],
  "questions":[{"kind":"mc","q":"…","answer":"…","wrong":["…","…","…"]},{"kind":"tf","q":"…","answer":"T"},{"kind":"ar","q":"English meaning","answer":"Arabic phrase","wrong":["…","…","…"]}]}`;
 }
 
 const plain = t => String(t || "").replace(/[ً-ْٰـ]/g, "").replace(/[أإآ]/g, "ا").replace(/\s+/g, " ").trim();
+
+
+// the model's word-by-word glossary -> the site's word-list format { word: [meaning, root, note] }, used when the student taps a word
+function toGloss(list) {
+  const g = {};
+  for (const x of (Array.isArray(list) ? list : [])) {
+    if (!x || !x.w || !x.m) continue;
+    const w = String(x.w).replace(/[،.:!؟?؛«»"()…—]/g, "").trim();
+    if (!w || w.includes(" ") || g[w]) continue;
+    g[w] = [String(x.m).slice(0, 120), String(x.r || "").replace(/[^\u0621-\u064A ]/g, "").trim(), String(x.f || "").slice(0, 80)];
+  }
+  return g;
+}
 
 // turn the model's JSON into the site's passage format (same as hand-written passages), dropping anything malformed
 function toLib(j, topic, lv) {
@@ -72,7 +86,7 @@ function toLib(j, topic, lv) {
   }
   if (q.length < 4) throw new Error("The questions came back incomplete — try again.");
   const vocab = (j.vocab || []).filter(v => v && v.ar && v.en).map(v => [String(v.ar), String(v.en)]);
-  return { id: "ai" + Date.now(), lv, tp: "own", ty: TYPES.includes(j.type) ? j.type : "article", ti: [String(j.title_ar || topic), String(j.title_en || topic)], p: paras, v: vocab, q, ai: 1, topic };
+  return { id: "ai" + Date.now(), lv, tp: "own", ty: TYPES.includes(j.type) ? j.type : "article", ti: [String(j.title_ar || topic), String(j.title_en || topic)], p: paras, v: vocab, q, ai: 1, topic, g: toGloss(j.glossary) };
 }
 
 function friendly(e) {
@@ -118,10 +132,11 @@ Rules:
 - FULL tashkīl on every word including case endings. Fuṣḥā only, no dialect. Address the student as a man (masculine forms).
 - Islamic greetings and phrases where natural (السَّلَامُ عَلَيْكُمْ، إِنْ شَاءَ اللهُ، جَزَاكَ اللهُ خَيْرًا…). Do NOT quote or invent ḥadīth or Qur'an.
 - Each line has a natural English translation.
+- Give a "glossary" covering EVERY distinct word of the Arabic text (all paragraphs, titles included), one entry per word form exactly as written with its tashkīl, without punctuation: {"w":"the word","m":"short English meaning in context","r":"the 3 or 4 root letters separated by spaces, e.g. ك ت ب (leave empty for particles and names)","f":"one short grammar note, e.g. verb · past, noun · plural, particle"}. For a word with a prefix or attached pronoun, give the whole word as written (e.g. وَكَتَبُوهَا) and its meaning with the parts explained. Do not skip common words.
 - Give "a" a short role name in English (e.g. "Shopkeeper", "Friend", "Teacher").
 - Content must be suitable for a Muslim student. If the topic is inappropriate, return only {"error":"short reason"}.
 
-Return ONLY JSON: {"title_ar":"…","title_en":"…","a":"Role name","lines":[{"who":"a","ar":"…","en":"…"},{"who":"b","ar":"…","en":"…"}]}`;
+Return ONLY JSON: {"title_ar":"…","title_en":"…","a":"Role name","lines":[{"who":"a","ar":"…","en":"…"},{"who":"b","ar":"…","en":"…"}],"glossary":[{"w":"…","m":"…","r":"…","f":"…"}]}`;
 }
 async function dialogue(topic, lv) {
   let last;
@@ -133,7 +148,7 @@ async function dialogue(topic, lv) {
       if (j.error) throw Object.assign(new Error(j.error), { code: "refused" });
       const l = (j.lines || []).filter(x => x && (x.who === "a" || x.who === "b") && x.ar && x.en).map(x => [x.who, String(x.ar).trim(), String(x.en).trim()]);
       if (l.length < 4 || !l.some(x => x[0] === "b") || !l.some(x => x[0] === "a")) throw new Error("The conversation came back incomplete — try again.");
-      return { id: "ai" + Date.now(), lv: +lv || 1, ar: String(j.title_ar || topic), en: String(j.title_en || topic), a: String(j.a || "Partner").slice(0, 30), b: "You", l, ai: 1, topic };
+      return { id: "ai" + Date.now(), lv: +lv || 1, ar: String(j.title_ar || topic), en: String(j.title_en || topic), a: String(j.a || "Partner").slice(0, 30), b: "You", l, ai: 1, topic, g: toGloss(j.glossary) };
     } catch (e) {
       last = e;
       if (!/not found|404|unsupported|is not available|model/i.test(String(e && e.message))) break;

@@ -1953,7 +1953,7 @@ function libToComp(p){
     :q[0]==='ar'?{type:'ar',q:`Find the Arabic in the text that means “${q[1]}”.`,opts:sh(q.slice(2)),ans:q[2]}
     :{type:'mc',q:q[1],opts:sh(q.slice(2)),ans:q[2]});
   const paras=p.p.map(([ar,en])=>[{ar,en}]);
-  return {lib:true,id:p.id,lv:p.lv,topic:p.tp,ty:p.ty,title:{ar:p.ti[0],en:p.ti[1]},paras,vocab:p.v,qs,words:p.p.map(x=>x[0]).join(' ').split(/\s+/).length};
+  return {lib:true,id:p.id,lv:p.lv,topic:p.tp,ty:p.ty,title:{ar:p.ti[0],en:p.ti[1]},paras,vocab:p.v,gl:p.g||null,qs,words:p.p.map(x=>x[0]).join(' ').split(/\s+/).length};
 }
 function rcLibPool(all){ return (window.LIB||[]).filter(p=>p.lv===rc.level&&(rc.topic==='any'||p.tp===rc.topic)&&(all||!S.rcDone.includes(p.id))); }
 const stripT=t=>t.replace(/[\u064B-\u0652\u0670]/g,'');
@@ -1975,6 +1975,7 @@ function renderReading(){
   curGloss=null;
   if(!rc.data) rcNew();
   if(!rc.data) return renderOwnEmpty();
+  curGloss=(rc.data&&rc.data.gl&&Object.keys(rc.data.gl).length)?rc.data.gl:null;
   const D=rc.data, T=t=>rc.tash?t:stripT(t), total=D.qs.length;
   const score=D.qs.filter((q,i)=>rc.picks[i]===q.ans).length, answered=Object.keys(rc.picks).length;
   const passage=D.paras.map(p=>`<p class="rc-p">${p.map(s=>`<span class="rc-s">${tapAr(T(s.ar))}</span>${rc.showEn?`<span class="rc-en">${esc(s.en)}</span>`:''}`).join(' ')}</p>`).join('');
@@ -2187,9 +2188,9 @@ go('home');
 <script src="features.js?v=202612062200"></script>
 <script src="roots.js?v=202612051105"></script>
 <script src="dictionary.js?v=1796749817"></script>
-<script src="speak.js?v=1796514527"></script>
+<script src="speak.js?v=1797288422"></script>
 <script src="listening.js?v=1796514527"></script>
 <script type="module" src="account.js?v=202611292351"></script>
-<script type="module" src="ai.js?v=1796514527"></script>
+<script type="module" src="ai.js?v=1797288422"></script>
 </body>
 </html>
