@@ -10,11 +10,11 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 ʿUmdat al-Aḥkām is NOT locked: it is written to ../umdah.js (Ḥadīth tab).
 
 ## Where each book stands (next = where to continue)
-- al-Fawāʾid (fw): fw-1 to fw-20 (… dawlat al-bidaʿ; “buy yourself today”; the overloaded traveller). Next: JK000060 line 942 (“هل السائق العجلان يملك أمره” — verse; then “من تلمح حلاوة العافية”).
-- Ṣayd al-Khāṭir (sk): introduction + fuṣūl to sk-27 (… al-Taslīm lil-Ḥikmah al-ʿUlyā; Ḥalāwat al-Ṭāʿah wa Shuʾm al-Maʿṣiyah; the faṣl “Dawr al-Marʾah” on marriage/bodily fluids left out with a note). Next: “فصل بين السر والعلانية” (SaydKhatir JK010547 line 957).
+- al-Fawāʾid (fw): fw-1 to fw-21 (… fw-21 short sayings on himmah, the race, solitude, anger, the night journey, “this world is a crossing”). Next: “الاجتماع بالإخوان قسمان” (JK000060 line 987).
+- Ṣayd al-Khāṭir (sk): introduction + fuṣūl to sk-28 (… Bayn al-Sirr wa al-ʿAlāniyah; al-Sābiqūn al-Awwalūn; the faṣl “Dawr al-Marʾah” before sk-27’s second faṣl left out with a note). Next: the faṣl after the verse “إن الليالي والأيام حاملة” (SaydKhatir JK010547 line 1041).
 - ʿUmdat al-Aḥkām (um): COMPLETE — all 423 ḥadīth (um-1 to um-70). SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
-- al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-10 (to the ḥadīth of Buraydah, “ayyuhā al-nās utītum”). Next: Jābir in Muslim “كل ما أسكر حرام … طينة الخبال” (DaWaDawa JK000062 line 550).
-- ʿUddat al-Ṣābirīn (us): us-0 to us-10 (Bāb 9 to “ṣalawātu Allāhi wa salāmuhu ʿalayhim ajmaʿīn”). Next: “فإن قيل أي أنواع الصبر الثلاثة أكمل” (CuddatSabirin JK000057 line 645).
+- al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-11 (to “khulūdun wa lā mawt … ḥuznan ilā ḥuznihim”). Next: DaWaDawa JK000062 line 585 (“وفي …” after that ḥadīth).
+- ʿUddat al-Ṣābirīn (us): us-0 to us-11 (to “hal ʿalā tārikihā ḥaddun am lā”). Next: “فهذا بعض ما احتجت به الطائفة وقالت طائفة أخرى بل الصبر على فعل المأمور أفضل” (CuddatSabirin JK000057 line 678).
 - Qurʾān: all 114 sūrahs; sūrahs 2–35 from Tanzil (verbatim). Every word form in 2–35 has its own glossary line (built from the Quranic Arabic Corpus + bookwork/quran/qlem meanings; see bookwork/quran).
 
 
