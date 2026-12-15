@@ -65,7 +65,7 @@ async function push(force){
   pushing = true; ACC.status = 'syncing'; paint();
   try{
     const S = window.getS();
-    const data = { s: JSON.stringify(S), t: S._t||Date.now(), settings: window.getSettings(), summary: window.getSummary ? window.getSummary() : {},
+    const data = { s: window.serS ? window.serS() : JSON.stringify(S), t: S._t||Date.now(), settings: window.getSettings(), summary: window.getSummary ? window.getSummary() : {},
       name: ACC.user.displayName||'', email: ACC.user.email||'', updated: serverTimestamp() };
     if(ACC.isNew){ data.created = serverTimestamp(); }
     await setDoc(ref(), data, { merge: true });

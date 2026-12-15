@@ -862,7 +862,10 @@ const gTag=c=>needsG(c)?`<span class="gtag ${c.g}">${c.g==='m'?'masculine':'femi
 // ---- storage (per device) ----
 const KEY='arabic-flash-v1';
 let S={box:{},seen:{}}; try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const save=(quiet)=>{ if(!quiet) S._t=Date.now(); try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(!quiet&&window.onSaved) window.onSaved(); };
+const BOOKLIB={};   // the books Claude prepared: far too big for localStorage, so they live in IndexedDB (see idbGet/idbSet)
+const serS=()=>{ const bk={}; for(const k in (S.books||{})){ const b=S.books[k]; if(!BOOKLIB[k]&&k!=='umdat-ahkam'&&!(b&&b.lib)) bk[k]=b; } return JSON.stringify({...S,books:bk}); };
+window.serS=serS;
+const save=(quiet)=>{ if(!quiet) S._t=Date.now(); try{localStorage.setItem(KEY,serS())}catch(e){} if(!quiet&&window.onSaved) window.onSaved(); };
 // ---- account sync helpers (used by account.js) ----
 window.getS=()=>S;
 window.getSettings=()=>{ try{ return {theme:localStorage.getItem('arabic-theme')||'', font:localStorage.getItem('arabic-font')||''}; }catch(e){ return {}; } };
@@ -874,6 +877,7 @@ function mergeProgress(a,b){             // a = this device, b = the account; ke
   out.mine=byTime(a.mine,b.mine,'t');
   out.days={...(b.days||{})}; for(const k in (a.days||{})){ const x=a.days[k], y=out.days[k]; out.days[k]=y?{n:Math.max(x.n||0,y.n||0),ok:Math.max(x.ok||0,y.ok||0),learned:Math.max(x.learned||0,y.learned||0)}:x; }
   out.rcDone=[...new Set([...(a.rcDone||[]),...(b.rcDone||[])])];
+  out.books={...(b.books||{}),...(a.books||{})};
   out.fix={...(b.fix||{}),...(a.fix||{})};
   const rep={}; [...(b.reports||[]),...(a.reports||[])].forEach(r=>{ if(!rep[r.id]||r.t>=rep[r.id].t) rep[r.id]=r; }); out.reports=Object.values(rep);
   out.rc=((a.rc||{}).n||0)>=((b.rc||{}).n||0)?a.rc:b.rc;
@@ -886,6 +890,7 @@ window.mergeIn=(cloud,settings,cloudT)=>{
   if(settings && (cloudT||0)>(S._localSetT||0)){ try{ if(settings.theme){ localStorage.setItem('arabic-theme',settings.theme); if(settings.theme==='auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme=settings.theme; }
     if(settings.font){ localStorage.setItem('arabic-font',settings.font); document.documentElement.style.setProperty('--arfont',`"${settings.font}"`); document.documentElement.style.setProperty('--artitle',`"${settings.font}"`); } }catch(e){} }
   try{ loadMine(); }catch(e){}
+  S.books=Object.assign(S.books||{},BOOKLIB);
   save(true); if(!['study','sentence'].includes(view)) render();
 };
 S.r=S.r||{}; S.days=S.days||{};
@@ -1882,7 +1887,13 @@ pop.addEventListener('keydown',e=>{ if(e.target.matches('input,select')&&e.key!=
 // ---- My books: books the user adds from a file or by pasting chapters; kept on this device and in their account ----
 S.books=S.books||{}; S.bookPos=S.bookPos||{};
 let bk={book:null,ch:null,tash:true};
-function saveBook(b){ S.books[b.id]=b; save(); }
+function saveBook(b){ S.books[b.id]=b; if(BOOKLIB[b.id]){ BOOKLIB[b.id]=b; idbSet('books',Object.values(BOOKLIB)); } save(); }
+// IndexedDB: a small key–value store for the unlocked library (localStorage only holds about 5 MB)
+function idb(){ return new Promise((ok,no)=>{ const r=indexedDB.open('arabic-lib',1); r.onupgradeneeded=()=>r.result.createObjectStore('kv'); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); }); }
+async function idbGet(k){ try{ const d=await idb(); return await new Promise(ok=>{ const q=d.transaction('kv').objectStore('kv').get(k); q.onsuccess=()=>ok(q.result); q.onerror=()=>ok(null); }); }catch(e){ return null; } }
+async function idbSet(k,v){ try{ const d=await idb(); await new Promise(ok=>{ const t=d.transaction('kv','readwrite'); t.objectStore('kv').put(v,k); t.oncomplete=ok; t.onerror=ok; }); }catch(e){} }
+function useLib(list){ list.forEach(b=>{ b.lib=1; BOOKLIB[b.id]=b; S.books[b.id]=b; }); }
+const libReady=idbGet('books').then(list=>{ if(Array.isArray(list)&&list.length){ useLib(list); if(view==='reading'||view==='quran'||view==='hadith') render(); } });
 function importBookFile(file){
   const fr=new FileReader();
   fr.onload=()=>{ try{ const b=JSON.parse(fr.result); if(b.type!=='arabic-book'||!b.id||!b.chapters) throw 0;
@@ -1907,20 +1918,33 @@ function addChapterForm(id){
     saveBook(b); bg.remove(); renderBooks(); };
 }
 // books Claude prepared are kept in books/library.enc, locked with a password, so the public site doesn't expose them
-async function unlockLibrary(){
-  const pw=prompt('Type the password Claude gave you for your books:'); if(!pw) return;
+// the password is remembered on this device after it works once, so new chapters unlock by themselves
+async function unlockLibrary(saved){
+  let pw=saved||prompt('Type the password Claude gave you for your books:'); if(!pw) return false;
+  if(!saved) toast('Unlocking…');
   try{
-    const L=await (await fetch('books/library.enc?'+Date.now())).json();
+    const L=libInfo||await (await fetch('books/library.enc?'+Date.now())).json();
     const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
-    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw.trim()),'PBKDF2',false,['deriveKey']);
-    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(L.salt),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(L.iv)},key,b64(L.data));
+    const tryPw=async p=>{ const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+      const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(L.salt),iterations:200000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+      return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(L.iv)},key,b64(L.data)); };
+    const cands=[...new Set([pw.trim(),pw.trim().toLowerCase(),pw.replace(/\s+/g,'').toLowerCase()])];   // phones often capitalise the first letter
+    let plain=null; for(const c of cands){ try{ plain=await tryPw(c); pw=c; break; }catch(e){} }
+    if(!plain){ if(saved){ try{localStorage.removeItem('arabic-libpw')}catch(e){} } else toast('That password didn’t work — check it and try again'); return false; }
     const list=JSON.parse(new TextDecoder().decode(plain));
-    list.forEach(b=>{ const old=S.books[b.id]; if(old){ const ids=new Set(b.chapters.map(c=>c.id)); b.chapters=[...b.chapters,...old.chapters.filter(c=>!ids.has(c.id))]; b.gloss={...(old.gloss||{}),...(b.gloss||{})}; } S.books[b.id]=b; });
-    S.libSeen=L.data.length; save(); toast(`Unlocked ${list.length} book${list.length===1?'':'s'}`); renderBooks();
-  }catch(e){ toast('That password didn’t work — check it and try again'); }
+    list.forEach(b=>{ const old=S.books[b.id]; if(old){ const ids=new Set(b.chapters.map(c=>c.id)); b.chapters=[...b.chapters,...old.chapters.filter(c=>!ids.has(c.id))]; b.gloss={...(old.gloss||{}),...(b.gloss||{})}; } });
+    useLib(list); await idbSet('books',Object.values(BOOKLIB));
+    try{ localStorage.setItem('arabic-libpw',pw); }catch(e){}
+    const fresh=S.libSeen!==L.data.length; S.libSeen=L.data.length; save();
+    if(!saved) toast(`Unlocked ${list.length} book${list.length===1?'':'s'}`); else if(fresh) toast('New chapters from Claude added to your books');
+    if(view==='reading') renderBooks(); else if(view==='quran'||view==='hadith') render();
+    return true;
+  }catch(e){ if(!saved) toast('Couldn’t load the books — check your connection and try again'); return false; }
 }
-let libInfo=null; fetch('books/library.enc?'+Date.now()).then(r=>r.ok?r.json():null).then(x=>{ libInfo=x; if(view==='reading'&&rc.tab==='b') renderBooks(); }).catch(()=>{});
+// on opening the app: if there are new chapters and the password is remembered, unlock without asking
+async function autoUnlock(){ await libReady; if(!libInfo) return; let pw=null; try{ pw=localStorage.getItem('arabic-libpw'); }catch(e){}
+  const have=Object.keys(BOOKLIB).length>0; if(pw&&(S.libSeen!==libInfo.data.length||!have)) unlockLibrary(pw); }
+let libInfo=null; fetch('books/library.enc?'+Date.now()).then(r=>r.ok?r.json():null).then(x=>{ libInfo=x; if(view==='reading'&&rc.tab==='b') renderBooks(); autoUnlock(); }).catch(()=>{});
 function newBookForm(){
   const t=prompt('Name of the book (e.g. al-Qirāʾah al-Rāshidah, part 2):'); if(!t) return;
   const id='mine-'+Date.now(); saveBook({type:'arabic-book',v:1,id,title:{ar:'',en:t},author:'',chapters:[],gloss:{},mine:1}); bk.book=id; renderBooks();
@@ -1934,7 +1958,7 @@ function renderBooks(){
     curGloss=null;
     app.innerHTML=head+`<section class="panel"><div class="shelf">${books.map(b=>{ const pos=S.bookPos[b.id]; const ch=pos&&b.chapters.find(c=>c.id===pos);
         return `<button class="bookc grain" data-b="${esc(b.id)}"><span class="bk-ar ar">${esc(b.title.ar||'')}</span><span class="bk-en">${esc(b.title.en)}</span><span class="bk-n">${b.chapters.length} chapter${b.chapters.length===1?'':'s'}${ch?' · continue: '+esc(ch.en||stripT(ch.title)):''}</span></button>`; }).join('')}
-      ${libInfo&&S.libSeen!==libInfo.data.length?`<button class="bookc add lock" id="bkUnlock"><span class="bk-plus">🔒</span><span class="bk-en">${Object.keys(S.books).length?'New chapters from Claude':'Unlock your books'}</span><span class="bk-n">type your password once</span></button>`:''}
+      ${libInfo&&(S.libSeen!==libInfo.data.length||!Object.keys(BOOKLIB).length)?`<button class="bookc add lock" id="bkUnlock"><span class="bk-plus">🔒</span><span class="bk-en">${Object.keys(S.books).length?'New chapters from Claude':'Unlock your books'}</span><span class="bk-n">type your password once</span></button>`:''}
       <label class="bookc add"><input type="file" accept=".json,application/json" id="bkFile" hidden><span class="bk-plus">+</span><span class="bk-en">Add a book file</span><span class="bk-n">the .json files I make for you</span></label>
       <button class="bookc add" id="bkNew"><span class="bk-plus">✎</span><span class="bk-en">Start a book</span><span class="bk-n">and paste its chapters yourself</span></button></div>
       <p class="muted small" style="margin-top:14px">Your books are private: they’re kept on this device and in your account, not on the public website.</p></section>`;
@@ -1956,7 +1980,7 @@ function renderBooks(){
     $('#bkBack').onclick=()=>{ bk.book=null; renderBooks(); };
     app.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{ bk.ch=x.dataset.c; renderBooks(); scrollTo(0,0); });
     $('#bkAdd').onclick=()=>addChapterForm(b.id);
-    $('#bkDel').onclick=()=>{ if(confirm(`Remove “${b.title.en}” from your books?`)){ delete S.books[b.id]; save(); bk.book=null; renderBooks(); } };
+    $('#bkDel').onclick=()=>{ if(confirm(`Remove “${b.title.en}” from your books?`)){ delete S.books[b.id]; if(BOOKLIB[b.id]){ delete BOOKLIB[b.id]; idbSet('books',Object.values(BOOKLIB)); } save(); bk.book=null; renderBooks(); } };
     return;
   }
   const i=b.chapters.findIndex(c=>c.id===bk.ch), c=b.chapters[i];
@@ -2228,7 +2252,7 @@ go('home');
 <script src="dictionary.js?v=1796749817"></script>
 <script src="speak.js?v=1797288422"></script>
 <script src="listening.js?v=1796514527"></script>
-<script type="module" src="account.js?v=202611292351"></script>
-<script type="module" src="ai.js?v=1797288422"></script>
+<script type="module" src="account.js?v=1797326357"></script>
+<script type="module" src="ai.js?v=1797326357"></script>
 </body>
 </html>
