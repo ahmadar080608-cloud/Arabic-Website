@@ -10,11 +10,11 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 ʿUmdat al-Aḥkām is NOT locked: it is written to ../umdah.js (Ḥadīth tab).
 
 ## Where each book stands (next = where to continue)
-- al-Fawāʾid (fw): fw-1 to fw-22 (… fw-22 gathering with friends; no cause acts alone but Allah; tawḥīd the refuge). Next: “فائدة اللذة تابعة للمحبة” (JK000060 line 1024).
-- Ṣayd al-Khāṭir (sk): introduction + fuṣūl to sk-29 (… Jihād al-Hawā; Ḥujub al-ʿAysh; the faṣl “Dawr al-Marʾah” before sk-27’s second faṣl left out with a note). Next: the faṣl after “وتسلم له عبادته” (SaydKhatir JK010547 line 1101).
+- al-Fawāʾid (fw): fw-1 to fw-23 (… fw-23 pleasure follows love; the two confinements; taqwā sayings; the bridge in two steps). Next: “صاح بالصحابة واعظ: اقترب للناس حسابهم” (JK000060 line 1057).
+- Ṣayd al-Khāṭir (sk): introduction + fuṣūl to sk-30 (… Jihād al-Hawā; Ḥujub al-ʿAysh; Min Shaṭaḥāt al-Taṣawwuf). Left out with a note: “Dawr al-Marʾah” (before sk-27’s second faṣl) and “al-Shahawāt Muhlikah” (after sk-30). Next: the faṣl after al-Shahawāt Muhlikah (SaydKhatir JK010547, after line 1150 — find its end).
 - ʿUmdat al-Aḥkām (um): COMPLETE — all 423 ḥadīth (um-1 to um-70). SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
-- al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-12 (to Shaykh al-Islām: “… yūhimu annahu minhum wa laysa minhum”). Next: Bukhārī, Abū Hurayrah “من كانت عنده مظلمة لأخيه” (DaWaDawa JK000062 line 625).
-- ʿUddat al-Ṣābirīn (us): us-0 to us-12 (the other side’s reasons 1–7). Next: reason 8 “الثامن أن المأمور محبوب إلى الرب” (CuddatSabirin JK000057 line 720).
+- al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-13 (to “wa rubba maghrūrin bi-sitri Allāhi ʿalayhi wa huwa lā yaʿlam”). Next: faṣl “وأعظم الخلق غرورا من اغتر بالدنيا” (DaWaDawa JK000062 line 669).
+- ʿUddat al-Ṣābirīn (us): us-0 to us-13 (reasons 8–12, to “ḥattā yataṣaffā”). The OpenITI file has a missing page after line 757 and garbled line-ends to 825, so us-13 ends with a note. Next: Bāb 10 “في انقسام الصبر إلى محمود ومذموم” (CuddatSabirin JK000057 line 826).
 - Qurʾān: all 114 sūrahs; sūrahs 2–35 from Tanzil (verbatim). Every word form in 2–35 has its own glossary line (built from the Quranic Arabic Corpus + bookwork/quran/qlem meanings; see bookwork/quran).
 
 
