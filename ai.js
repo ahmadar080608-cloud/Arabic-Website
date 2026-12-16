@@ -235,15 +235,19 @@ Return ONLY JSON: {"heard":"…","tips":["…"]${mode === "ask" ? `,"better":"�
 }
 async function hear(audio, target, mode, en) {
   let last;
-  for (const name of MODELS) {
+  // fastest model first, no "thinking" — listening needs speed, not long reasoning
+  const tries = [["gemini-3.5-flash-lite", true], ["gemini-3.8-flash", true], ["gemini-3.8-flash", false], ...MODELS.map(m => [m, false])];
+  for (const [name, fast] of tries) {
     try {
-      const model = getGenerativeModel(ai, { model: name, generationConfig: { responseMimeType: "application/json", temperature: 0.2 } });
+      const gc = { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens: 600 };
+      if (fast) gc.thinkingConfig = { thinkingBudget: 0 };
+      const model = getGenerativeModel(ai, { model: name, generationConfig: gc });
       const res = await model.generateContent([hearPrompt(target || "", mode, en), { inlineData: { data: audio, mimeType: "audio/wav" } }]);
       const j = JSON.parse(res.response.text().trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, ""));
-      return { heard: String(j.heard || "").trim(), tips: (Array.isArray(j.tips) ? j.tips : []).map(String).filter(Boolean).slice(0, 3), better: j.better ? String(j.better) : "" };
+      return { heard: String(j.heard || "").trim(), model: name, tips: (Array.isArray(j.tips) ? j.tips : []).map(String).filter(Boolean).slice(0, 3), better: j.better ? String(j.better) : "" };
     } catch (e) {
       last = e;
-      if (!/not found|404|unsupported|is not available|model/i.test(String(e && e.message))) break;
+      if (/429|quota|exhausted|network|failed to fetch|offline|app.?check|permission|403/i.test(String(e && e.message))) break;   // no point trying other models
     }
   }
   throw new Error(friendly(last));

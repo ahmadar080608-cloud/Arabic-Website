@@ -75,7 +75,7 @@ function spListenBrowser(){
 }
 
 // ---- the listener: record → Gemini (best) → Whisper on this device (backup); “Browser” keeps the old live recogniser ----
-const SP_ENG={auto:'Gemini (best)',device:'On this device (private)',browser:'Browser (live)'};
+const SP_ENG={auto:'Gemini (best)',device:'Whisper (on this device)',browser:'Browser (live)'};
 function spEngine(){ return SP_ENG[S.spEng]?S.spEng:'auto'; }
 async function spListen(){
   if(spEngine()==='browser') return spListenBrowser();
@@ -108,6 +108,15 @@ async function spDecode(blob){
   src.buffer=ab; src.connect(off.destination); src.start(0);
   return (await off.startRendering()).getChannelData(0);
 }
+// cut the silence before and after speaking (keeps ¼ s either side)
+function spTrim(pcm){
+  const W=320, loud=[]; let peak=0;
+  for(let i=0;i<pcm.length;i+=W){ let e=0; for(let j=i;j<Math.min(i+W,pcm.length);j++) e+=pcm[j]*pcm[j]; e=Math.sqrt(e/W); loud.push(e); if(e>peak) peak=e; }
+  const th=Math.max(0.01,peak*0.08); let a=loud.findIndex(e=>e>th), b=loud.length-1-[...loud].reverse().findIndex(e=>e>th);
+  if(a<0) return pcm.subarray(0,0);
+  a=Math.max(0,a*W-4000); b=Math.min(pcm.length,(b+1)*W+4000);
+  return pcm.subarray(a,b);
+}
 function spWav64(pcm){
   const b=new ArrayBuffer(44+pcm.length*2), v=new DataView(b), w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
   w(0,'RIFF'); v.setUint32(4,36+pcm.length*2,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
@@ -117,7 +126,8 @@ function spWav64(pcm){
   return btoa(bin);
 }
 async function spHear(blob){
-  const pcm=await spDecode(blob);
+  let pcm=await spDecode(blob);
+  pcm=spTrim(pcm);
   if(pcm.length<16000*0.4) throw new Error('That was too short — hold the microphone and speak, then tap ■.');
   const it=spk.item||{}, target=it.ar||'', quran=spk.mode==='read'&&spk.src==='quran';
   if(spEngine()==='auto'&&navigator.onLine!==false){
@@ -216,7 +226,7 @@ function renderSpeak(){
     <li>Use headphones or a quiet room, hold the phone close and speak clearly at a normal speed.</li>
     <li>Pronounce the last vowel of each word — the app ignores vowels when it checks, but your teacher won’t!</li>
     <li>Every attempt is recorded — play it back to compare your ḥ / ʿ / q / ḍ with the model audio.</li>
-    <li><b>Gemini</b> listens best and gives tips. If it can’t be reached, the site uses <b>Whisper on this device</b> (a one-time download; reading Qurʾān uses a model trained on recitation). Allow the microphone when asked.</li></ul></section>`;
+    <li><b>Gemini</b> listens best and gives tips. If it can’t be reached, the site uses <b>Whisper on this device</b> (the “Whisper” button) (a one-time download; reading Qurʾān uses a model trained on recitation). Allow the microphone when asked.</li></ul></section>`;
   spBindTabs();
   document.querySelectorAll('[data-sps]').forEach(b=>b.onclick=()=>{ spk.src=b.dataset.sps; S.spSrc=spk.src; save(); spk.item=null; renderSpeak(); });
   $('#spMic').onclick=spListen; spBindEng();
