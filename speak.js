@@ -90,7 +90,7 @@ async function spListen(){
     spk.listening=false; spk.recOn=false;
     const blob=new Blob(spChunks,{type:spMR.mimeType||'audio/webm'}); spRecClear(); spk.recURL=URL.createObjectURL(blob);
     spk.busy=true; spk.status='Checking what you said…'; renderSpeak();
-    try{ const r=await spHear(blob); spk.heard=r.heard; spk.tips=r.tips; spk.better=r.better; spk.by=r.by; spk.alts=[]; spk.status=''; }
+    try{ const r=await spHear(blob); spk.heard=r.heard; spk.tips=r.tips; spk.better=r.better; spk.by=r.by; spk.secs=r.secs||0; spk.alts=[]; spk.status=''; }
     catch(e){ spk.busy=false; spk.heard=''; spk.status=(e&&e.message)||'Something went wrong — try again.'; renderSpeak(); return; }
     spk.busy=false;
     if(!spk.heard){ spk.status='I didn’t catch any Arabic — try again a little louder and closer to the microphone.'; renderSpeak(); return; }
@@ -158,7 +158,7 @@ function spHint(dlg){
   return dlg?'Tap the microphone, say your line, then tap ■':'Tap the microphone, speak, then tap ■';
 }
 function spExtras(){
-  const by={gemini:'Heard by Gemini',device:'Heard on this device (Whisper)','device-quran':'Heard on this device (Whisper, Qurʾān model)'}[spk.by]||'';
+  const by={gemini:'Heard by Gemini'+(spk.secs?` · ${spk.secs} s`:''),device:'Heard on this device (Whisper)','device-quran':'Heard on this device (Whisper, Qurʾān model)'}[spk.by]||'';
   return `${spk.tips&&spk.tips.length?`<ul class="sp-tips small">${spk.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${spk.better?`<div class="sp-better"><span class="small muted">A correct way to say it</span><div class="ar" dir="rtl">${tapAr(spk.better)}</div></div>`:''}${spk.recURL&&!spk.recOn?`<audio controls src="${spk.recURL}" class="sp-audio"></audio>`:''}${by?`<p class="small muted" style="text-align:center;margin:4px 0 0">${by}</p>`:''}`;
 }
 function spEngRow(){ return `<div class="sp-eng"><span class="small muted">Listener</span>${Object.entries(SP_ENG).map(([k,l])=>`<button class="pill ${spEngine()===k?'on':''}" data-speng="${k}">${l}</button>`).join('')}</div>`; }

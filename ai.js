@@ -234,23 +234,23 @@ ${task}
 Return ONLY JSON: {"heard":"…","tips":["…"]${mode === "ask" ? `,"better":"…"` : ""}}`;
 }
 async function hear(audio, target, mode, en) {
-  let last;
-  // fastest model first, no "thinking" — listening needs speed, not long reasoning
-  const tries = [["gemini-3.5-flash-lite", true], ["gemini-3.8-flash", true], ["gemini-3.8-flash", false], ...MODELS.map(m => [m, false])];
-  for (const [name, fast] of tries) {
-    try {
-      const gc = { responseMimeType: "application/json", temperature: 0.2, maxOutputTokens: 600 };
-      if (fast) gc.thinkingConfig = { thinkingBudget: 0 };
-      const model = getGenerativeModel(ai, { model: name, generationConfig: gc });
-      const res = await model.generateContent([hearPrompt(target || "", mode, en), { inlineData: { data: audio, mimeType: "audio/wav" } }]);
-      const j = JSON.parse(res.response.text().trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, ""));
-      return { heard: String(j.heard || "").trim(), model: name, tips: (Array.isArray(j.tips) ? j.tips : []).map(String).filter(Boolean).slice(0, 3), better: j.better ? String(j.better) : "" };
-    } catch (e) {
-      last = e;
-      if (/429|quota|exhausted|network|failed to fetch|offline|app.?check|permission|403/i.test(String(e && e.message))) break;   // no point trying other models
-    }
+  // Ask the fast model and the usual model at the same time and take whichever answers first.
+  const t0 = performance.now();
+  const one = async (name, gc) => {
+    const model = getGenerativeModel(ai, { model: name, generationConfig: { responseMimeType: "application/json", temperature: 0.2, ...gc } });
+    const res = await model.generateContent([hearPrompt(target || "", mode, en), { inlineData: { data: audio, mimeType: "audio/wav" } }]);
+    const j = JSON.parse(res.response.text().trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, ""));
+    return { heard: String(j.heard || "").trim(), model: name, secs: Math.round((performance.now() - t0) / 100) / 10,
+             tips: (Array.isArray(j.tips) ? j.tips : []).map(String).filter(Boolean).slice(0, 3), better: j.better ? String(j.better) : "" };
+  };
+  const racers = [one("gemini-3.5-flash-lite", {}), one(MODELS[0], {})];
+  try { return await Promise.any(racers); }
+  catch (agg) {
+    const errs = (agg && agg.errors) || [agg];
+    errs.forEach(e => console.warn("Gemini listener:", e));
+    for (const name of MODELS.slice(1)) { try { return await one(name, {}); } catch (e) { errs.push(e); } }
+    throw new Error(friendly(errs[errs.length - 1]));
   }
-  throw new Error(friendly(last));
 }
 
 window.AIPassage = { write, dialogue, talk, hear };
