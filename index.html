@@ -1443,7 +1443,7 @@ function showWord(el){
       :`<div class="wp-e"><div class="wp-m">Not in the dictionary yet</div><div class="wp-n">Let me know this word and I’ll add it.</div></div>`}
     ${rootHtml}
     ${card?`<div class="wp-deck"><span>In your deck · ${esc(card.cat)}${card.ln>=1&&card.ln<100?` · Lesson ${card.ln}`:''}</span>${card.aud?`<button class="wp-play" data-aud="${card.aud}">▶ Listen</button>`:''}</div>`
-      :(()=>{ const g=guessAdd(r,el), have=inDeck(g.kind==='v'?g.past:g.ar); return (have?`<div class="wp-deck"><span>✓ In your flashcards · ${esc(have.cat)}</span></div>`:`<button class="wp-add">＋ Add to my flashcards</button>`)+`<a class="wp-alm" href="${almaany(word)}" target="_blank" rel="noopener">Look it up in Almaany ↗</a>`; })()}`;
+      :(()=>{ const g=guessAdd(r,el), have=inDeck(g.kind==='v'?g.past:g.ar); return (have?`<div class="wp-deck"><span>✓ In your flashcards · ${esc(have.cat)}</span></div>`:`<button class="wp-add">＋ Add to my flashcards</button>`); })()}${dictLinks(word,rt)}`;
   pop.classList.add('on');
   const b=el.getBoundingClientRect(), W=innerWidth;
   if(W<600){ pop.style.left='';pop.style.top=''; pop.classList.add('sheet'); }
@@ -1778,6 +1778,14 @@ function guessAdd(r,el){
 const BW={'ا':'A','أ':'A','إ':'A','آ':'A','ء':'A','ؤ':'A','ئ':'A','ب':'b','ت':'t','ث':'v','ج':'j','ح':'H','خ':'x','د':'d','ذ':'*','ر':'r','ز':'z','س':'s','ش':'$','ص':'S','ض':'D','ط':'T','ظ':'Z','ع':'E','غ':'g','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'y','ة':'p'};
 // Almaany (almaany.com), the popular Arabic–English dictionary — opens the word on their site
 function almaany(w){ return 'https://www.almaany.com/ar/dict/ar-en/'+encodeURIComponent((w||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[،.:!؟?؛«»"()﴿﴾]/g,'').trim())+'/'; }
+// outside dictionaries for the tapped word: Almaany (modern), Hans Wehr & Lane (ejtaal, by root), and the Quranic Arabic Corpus (by root) inside the Qurʾān
+function dictLinks(word,rt){
+  const bw=s=>[...(s||'').replace(/[\u064B-\u0652\u0670\u0640\s]/g,'')].map(c=>BW[c]||'').join('');
+  const L=[`<a href="${almaany(word)}" target="_blank" rel="noopener">Almaany ↗</a>`];
+  if(rt) L.push(`<a href="https://ejtaal.net/aa/#q=${encodeURIComponent(bw(rt))}" target="_blank" rel="noopener">Hans Wehr &amp; Lane ↗</a>`);
+  if(rt&&window.QURAN_GLOSS&&curGloss===window.QURAN_GLOSS) L.push(`<a href="https://corpus.quran.com/qurandictionary.jsp?q=${encodeURIComponent(bw(rt))}" target="_blank" rel="noopener">Qurʾān Corpus ↗</a>`);
+  return `<div class="wp-alm">Look it up: ${L.join(' · ')}</div>`;
+}
 function aaLink(g,e){
   const src=(e&&e.r)||(g.kind==='v'&&g.past)||g.ar||'';
   const q=[...src.replace(/[\u064B-\u0652\u0670\u0640\s]/g,'')].map(c=>BW[c]||'').join('');
