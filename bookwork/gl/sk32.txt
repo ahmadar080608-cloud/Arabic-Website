@@ -1,0 +1,304 @@
+أَبْهَرِي|my aorta (main artery from the heart)|ب ه ر|noun + ـي
+أَحْتَاجُ|I need|ح و ج|verb (form VIII) · present
+أَخْيَارِ|the best (people) of|خ ي ر|noun · plural of خَيِّر
+أَدْعُوكَ|I call upon You|د ع و|verb · present + ـكَ
+أَرْضَاكَ|I accept you|ر ض ي|verb · present + ـكَ
+أَفَادَكِ|did it benefit you (f.)|ف ي د|verb (form IV) · past + ـكِ
+أَوْغَلَ|went deep|و غ ل|verb (form IV) · past
+أُسِرْتَ|you will be taken captive|أ س ر|verb · past passive
+أُكْلَةُ|the (single) meal of|أ ك ل|noun
+إِتْيَانًا|coming|أ ت ي|verbal noun
+إِذْهَابَهَا|removing it|ذ ه ب|verbal noun (form IV) + ـهَا
+إِعْطَائِهَا|giving it|ع ط و|verbal noun (form IV) + ـهَا
+إِقَامَتِهَا|its staying|ق و م|verbal noun (form IV) + ـهَا
+احْذَرِي|beware (f.)|ح ذ ر|verb · imperative (f.)
+اخْسَأْ|be gone (in disgrace)!|خ س أ|verb · imperative
+اخْضَرَّ|he turned green|خ ض ر|verb (form IX) · past
+اسْتَبْدَلَتْ|it took in exchange|ب د ل|verb (form X) · past
+اسْتِرْخَاءً|slackness|ر خ و|verbal noun (form X)
+اعْتِذَارٍ|apologising|ع ذ ر|verbal noun (form VIII)
+التَّأْخِيرُ|the delay|أ خ ر|verbal noun (form II)
+التَّأْدِيبِ|discipline|أ د ب|verbal noun (form II)
+التَّشَاغُلِ|being occupied|ش غ ل|verbal noun (form VI)
+التَّضْيِيقِ|restricting|ض ي ق|verbal noun (form II)
+الدُّجَى|the darkness (of night)|د ج و|noun
+الدُّمُوعِ|the tears|د م ع|noun · plural of دَمْع
+الرَّعِيلِ|the group (of riders)|ر ع ل|noun
+الرَّقَاشِيُّ|al-Raqāshī|ر ق ش|proper noun (nisba)
+الزَّلَّةِ|the slip|ز ل ل|noun
+السَّارِي|the night traveller|س ر ي|active participle
+النَّازِلَةُ|the calamity|ن ز ل|active participle used as noun
+النَّازِلَةِ|the calamity|ن ز ل|active participle used as noun
+النَّشِيجِ|sobbing|ن ش ج|noun
+النُّغَيْرُ|the little sparrow|ن غ ر|noun · diminutive of نُغَر
+الِاتِّجَاهِ|the direction|و ج ه|verbal noun (form VIII)
+الِاقْتِصَارِ|being limited|ق ص ر|verbal noun (form VIII)
+الْأَحْبَارِ|the scholars|ح ب ر|noun · plural of حَبْر
+الْأَرْبَابِ|the lords|ر ب ب|noun · plural of رَبّ
+الْأَعَاجِمِ|the non-Arabs|ع ج م|noun · plural
+الْأَعْجَمِيُّ|the non-Arab|ع ج م|adjective (nisba)
+الْأَكْلَةُ|the single meal|أ ك ل|noun
+الْإِبْطَاءِ|the slowness, delay|ب ط أ|verbal noun (form IV)
+الْإِخْلَادِ|clinging, settling down|خ ل د|verbal noun (form IV)
+الْبَيَاتِ|a night attack|ب ي ت|noun
+الْحَلَاوَةِ|sweetness|ح ل و|noun
+الْخَوْلَانِيُّ|al-Khawlānī|خ و ل|proper noun (nisba)
+الْعَابِدُونَ|the worshippers|ع ب د|active participle · plural
+الْعَاهَاتِ|chronic ailments|ع و ه|noun · plural of عَاهَة
+الْعُجَابِ|very strange|ع ج ب|adjective (intensive)
+الْعِثَارَ|the stumble|ع ث ر|noun
+الْقُدَمَاءِ|the early people|ق د م|noun · plural of قَدِيم
+الْكُسَالَى|the lazy|ك س ل|adjective · plural of كَسْلَان
+الْمَحَافِلِ|gatherings|ح ف ل|noun · plural of مَحْفِل
+الْمَحْشَرِ|the place of the Gathering|ح ش ر|noun of place
+الْمَسْؤُولِ|the One asked|س أ ل|passive participle
+الْمَوَالِي|the masters|و ل ي|noun · plural of مَوْلًى
+الْمُدَارَاةِ|gentle handling|د ر ي|verbal noun (form III)
+الْمُسَبِّبِ|the Causer (of causes)|س ب ب|active participle (form II)
+الْمُضِيفِ|the host|ض ي ف|active participle (form IV)
+الْمُعْتَمِرِ|al-Muʿtamir|ع م ر|proper noun
+الْمُلَاطَفَةِ|gentleness|ل ط ف|verbal noun (form III)
+الْوُرُودَ|arriving (at water)|و ر د|verbal noun
+الْوِزْرِ|the sin|و ز ر|noun
+بَقَّةٌ|a gnat|ب ق ق|noun
+بَلِيَّةٌ|an affliction|ب ل و|noun
+بِأَلَمٍ|with pain|أ ل م|بِ + noun
+بِالتَّعَبُّدِ|with devotion|ع ب د|بِ + verbal noun (form V)
+بِالدَّنَاءَةِ|with baseness|د ن أ|بِ + noun
+بِالدُّمُوعِ|with tears|د م ع|بِ + noun · plural
+بِالطَّعْنِ|with attacking|ط ع ن|بِ + verbal noun
+بِالطِّينِ|with clay|ط ي ن|بِ + noun
+بِاللُّطْفِ|with gentleness|ل ط ف|بِ + noun
+بِالْخِسَّةِ|with meanness|خ س س|بِ + noun
+بِالْكَرَمِ|with generosity|ك ر م|بِ + noun
+بِالْمَقْصُودِ|of the aim|ق ص د|بِ + passive participle
+بِالْمَنْعِ|by denying|م ن ع|بِ + verbal noun
+بِالْمُسَبِّبِ|to the Causer (of causes)|س ب ب|بِ + active participle (form II)
+بِالْوَعْظِ|with admonition|و ع ظ|بِ + verbal noun
+بِجَزِيلِ|about the abundant|ج ز ل|بِ + adjective
+بِعَوَارِضَ|with trials that befall|ع ر ض|بِ + noun · plural of عَارِض
+بِكَثِيرِ|with much|ك ث ر|بِ + adjective
+بِمَنْعِهِ|by his denying|م ن ع|بِ + verbal noun + ـهِ
+بِمِصْبَاحِ|with the lamp of|ص ب ح|بِ + noun
+تَتَكَبَّرُ|is arrogant|ك ب ر|verb (form V) · present
+تَحَسُّرٍ|regret|ح س ر|verbal noun (form V)
+تَخْضَلَّ|becomes wet|خ ض ل|verb (form IX) · present subjunctive
+تَدَارُكَهَا|putting it right|د ر ك|verbal noun (form VI) + ـهَا
+تَسَخُّطٌ|discontent|س خ ط|verbal noun (form V)
+تَسْتَقِمْ|she goes straight|ق و م|verb (form X) · present (jussive)
+تَسْكُنُ|settles, relies|س ك ن|verb · present
+تَشَاغَلُوا|busied themselves|ش غ ل|verb (form VI) · past
+تَصِرْ|it becomes|ص ي ر|verb · present (jussive)
+تَعَبُّدِهِمْ|their worship|ع ب د|verbal noun (form V) + ـهِمْ
+تَعَمَّقَ|went deep|ع م ق|verb (form V) · past
+تَعْفُو|pardons|ع ف و|verb · present
+تَعْلَمِينَ|you (f.) know|ع ل م|verb · present (f.)
+تَفُتْهُ|did he miss|ف و ت|verb · present (jussive) + ـهُ
+تَفْقِدِينَهُ|you (f.) lack|ف ق د|verb · present (f.) + ـهُ
+تَقَاضٍ|demanding payment|ق ض ي|verbal noun (form VI)
+تَقْتُلُكِ|kills you (f.)|ق ت ل|verb · present + ـكِ
+تَقْصِيرَهَا|its falling short|ق ص ر|verbal noun (form II) + ـهَا
+تَلَافِيهَا|retrieving it|ل ف ي|verbal noun (form VI) + ـهَا
+تَمْحِيقَهَا|wiping it out|م ح ق|verbal noun (form II) + ـهَا
+تَنَصَّرْتَ|you would become a Christian|ن ص ر|verb (form V) · past
+تَهُنْ|it becomes light|ه و ن|verb · present (jussive)
+تُجِيبُنِي|You answer me|ج و ب|verb (form IV) · present + ـنِي
+تُدَارَى|is handled gently|د ر ي|verb (form III) · present passive
+تُشَدُّ|is tied|ش د د|verb · present passive
+تُعَاوِدُنِي|keeps returning to me|ع و د|verb (form III) · present + ـنِي
+تُقَادُ|it is led|ق و د|verb · present passive
+تُقِيلُ|overlooks, forgives|ق ي ل|verb (form IV) · present
+تُقِيمُهَا|keep it upright|ق و م|verb (form IV) · present + ـهَا
+تُوقِنِينَ|you (f.) become certain|ي ق ن|verb (form IV) · present (f.)
+جَرَّ|brought on|ج ر ر|verb · past
+جَمَالُكِ|your (f.) beauty|ج م ل|noun + ـكِ
+حَاجَاتِهِ|his needs|ح و ج|noun · plural + ـهِ
+حَدَّثَهَا|he told it|ح د ث|verb (form II) · past + ـهَا
+حَشَرَةٌ|an insect|ح ش ر|noun
+حَلَبَاتِ|the racecourses of|ح ل ب|noun · plural of حَلْبَة
+حَلْبَةِ|the arena of|ح ل ب|noun
+حِمَايَةِ|protection of|ح م ي|verbal noun
+خَدِّ|the cheek of|خ د د|noun
+خَطَّانِ|two lines|خ ط ط|noun · dual
+خَلَقْتُكِ|I created you (f.)|خ ل ق|verb · past + ـكِ
+خُثَيْمٍ|Khuthaym|خ ث م|proper noun
+خِلَالِ|the midst of|خ ل ل|noun
+دَفَائِنُ|hidden things|د ف ن|noun · plural of دَفِينَة
+رَأَيْنَاكِ|we would have seen you (f.)|ر أ ي|verb · past + ـكِ
+رُجِيَتْ|would be hoped for|ر ج و|verb · past passive
+زُقَاقِ|the alley of|ز ق ق|noun
+زُهْدِهِمْ|their asceticism|ز ه د|noun + ـهِمْ
+سَأَصْرِفُ|I will turn away|ص ر ف|سَ + verb · present
+سَبَقَنِي|have outstripped me|س ب ق|verb · past + ـنِي
+شَجِيَّ|grief-stricken in|ش ج و|adjective
+شَرْقَةٌ|a choking (on water)|ش ر ق|noun
+صَوْتَكَ|your voice|ص و ت|noun + ـكَ
+صُهَيْبًا|Ṣuhayb|ص ه ب|proper noun
+طَلَاهُ|coated it|ط ل ي|verb · past + ـهُ
+طَيَّنَهُ|he had plastered with clay|ط ي ن|verb (form II) · past + ـهُ
+طَيِّ|the folds of|ط و ي|noun
+طِينًا|clay plaster|ط ي ن|noun
+عَيْشِكَ|your life|ع ي ش|noun + ـكَ
+عُقُوبَتُكِ|your (f.) punishment|ع ق ب|noun + ـكِ
+عِرْقًا|a vein|ع ر ق|noun
+عِلَاجُ|treating|ع ل ج|verbal noun (form III)
+غَرَضِهَا|its desire|غ ر ض|noun + ـهَا
+غَزَوْتَ|you go to battle|غ ز و|verb · past
+غُرِّي|deceive (f.)|غ ر ر|verb · imperative (f.)
+فَأَزِيلِي|so remove (f.)|ز و ل|فَ + verb (form IV) · imperative (f.)
+فَابْحَثِي|so search (f.)|ب ح ث|فَ + verb · imperative (f.)
+فَانْجَابَ|so (it) cleared away|ج و ب|فَ + verb (form VII) · past
+فَبَصْبَصَ|then (it) wagged its tail|ب ص ب ص|فَ + verb (quadriliteral) · past
+فَبِالْعُنْفِ|then with harshness|ع ن ف|فَ + بِ + noun
+فَسَلِّنِي|so console me|س ل و|فَ + verb (form II) · imperative + ـنِي
+فَقَلَعَ|and pulled off|ق ل ع|فَ + verb · past
+فَلَذَعَهُمْ|so He stung them|ل ذ ع|فَ + verb · past + ـهُمْ
+فَلْيَتَصَوَّرْهَا|let him picture it|ص و ر|فَ + لْ + verb (form V) · jussive + ـهَا
+فَمَنَعَنِي|and it stopped me|م ن ع|فَ + verb · past + ـنِي
+فَمَنْعُهَا|so denying it|م ن ع|فَ + verbal noun + ـهَا
+فَنَبَحَهُ|and (it) barked at him|ن ب ح|فَ + verb · past + ـهُ
+فَيُكَرِّرُ|so he repeats|ك ر ر|فَ + verb (form II) · present
+قَدَمَاهُ|his two feet|ق د م|noun · dual + ـهُ
+كَالزَّوْجَةِ|like the wife|ز و ج|كَ + noun
+كَالْوُكَلَاءِ|like agents, trustees|و ك ل|كَ + noun · plural of وَكِيل
+كَجِهَادِ|like the struggle of|ج ه د|كَ + verbal noun (form III)
+كَمُدَّةِ|like the length of|م د د|كَ + noun
+كَنَّى|gave a kunya|ك ن ي|verb (form II) · past
+لَعِينُ|accursed one|ل ع ن|adjective (vocative)
+لُقُمَاتٍ|many mouthfuls|ل ق م|noun · plural of لُقْمَة
+لِآفَةٍ|because of a defect|أ و ف|لِ + noun
+لِتُقَادَ|so that it is led|ق و د|لِ + verb · present passive (subjunctive)
+لِجَامَهَا|its bridle|ل ج م|noun + ـهَا
+لِخَالِقِ|to the Creator of|خ ل ق|لِ + active participle
+لِذَنْبٍ|because of a sin|ذ ن ب|لِ + noun
+لِعَيْبٍ|because of a flaw|ع ي ب|لِ + noun
+لِلزُّهْدِ|asceticism|ز ه د|لِ + noun
+لِلِاشْتِغَالِ|for being distracted|ش غ ل|لِ + verbal noun (form VIII)
+لِلْإِجَابَةِ|of an answer|ج و ب|لِ + verbal noun (form IV)
+لِلْخِلَافَةِ|for vicegerency|خ ل ف|لِ + noun
+لِلْمُسَبِّبِ|the Causer (of causes)|س ب ب|لِ + active participle (form II)
+لِلْوُقُوفِ|for standing|و ق ف|لِ + verbal noun
+مَأْكُولِكِ|your (f.) food|أ ك ل|passive participle + ـكِ
+مَبْنَى|the basis of|ب ن ي|noun of place
+مَدَائِحِهِ|his praises|م د ح|noun · plural of مَدِيح + ـهِ
+مَقْصُودِكِ|your (f.) aim|ق ص د|passive participle + ـكِ
+مَكْرُوهِهَا|what it dislikes|ك ر ه|passive participle + ـهَا
+مَلَائِكَتِي|My angels|م ل ك|noun · plural + ـي
+مَنَعَهَا|denied it|م ن ع|verb · past + ـهَا
+مَيَادِينِ|arenas of|م ي د|noun · plural of مَيْدَان
+مُتَّصِلًا|connected|و ص ل|active participle (form VIII)
+مُجَاهَدَةٌ|a struggle|ج ه د|verbal noun (form III)
+مُضَيِّقٍ|one who is strict|ض ي ق|active participle (form II)
+مُطَالَبَةٍ|demanding|ط ل ب|verbal noun (form III)
+مُقَامِهَا|its stay|ق و م|verbal noun (form IV)
+مِقْوَدَهَا|its lead rope|ق و د|noun of instrument + ـهَا
+مِنْقَاشِ|tweezers of|ن ق ش|noun of instrument
+نَصِيبَهَا|its share|ن ص ب|noun + ـهَا
+نَصْرَانِيًّا|a Christian|ن ص ر|noun (nisba)
+نَوَافِلُ|voluntary acts of|ن ف ل|noun · plural of نَافِلَة
+نَوَافِلِ|voluntary acts of|ن ف ل|noun · plural of نَافِلَة
+نُشُوزِهَا|her rebelliousness|ن ش ز|verbal noun + ـهَا
+هَاتِفٌ|an unseen caller|ه ت ف|active participle
+هَجْمَةً|a sudden attack|ه ج م|noun of single instance
+هَيِّنَةً|easy, light|ه و ن|adjective · feminine
+وَأَسْجَدْتُ|and I made (them) prostrate|س ج د|وَ + verb (form IV) · past
+وَإِصْلَاحَهَا|and putting it right|ص ل ح|وَ + verbal noun (form IV) + ـهَا
+وَارْتَضَاكِ|and He chose you (f.)|ر ض ي|وَ + verb (form VIII) · past + ـكِ
+وَاصْفَرَّ|and turned yellow|ص ف ر|وَ + verb (form IX) · past
+وَاقْتَرَضَ|and borrowed|ق ر ض|وَ + verb (form VIII) · past
+وَالَهْفَاهْ|alas, what regret!|ل ه ف|وَا (lament) + noun + ـاهْ
+وَبَالَغْتُ|and I persisted|ب ل غ|وَ + verb (form III) · past
+وَتَأْنِيبُهَا|and rebuking it|أ ن ب|وَ + verbal noun (form II) + ـهَا
+وَتَطْوِي|and folds|ط و ي|وَ + verb · present
+وَتَعَبُّدِهِمْ|and their worship|ع ب د|وَ + verbal noun (form V) + ـهِمْ
+وَتَعْتَقِدُ|and holds firmly to|ع ق د|وَ + verb (form VIII) · present
+وَتُؤْلِمُكِ|and hurts you (f.)|أ ل م|وَ + verb (form IV) · present + ـكِ
+وَرَاسَلَكِ|and sent messages to you (f.)|ر س ل|وَ + verb (form III) · past + ـكِ
+وَسْوَسَتِهِ|his whispering|و س و س|verbal noun (quadriliteral) + ـهِ
+وَطَلَاقَةِ|and brightness of|ط ل ق|وَ + noun
+وَعْظُهَا|admonishing it|و ع ظ|verbal noun + ـهَا
+وَفَتَرَتْ|and slackened|ف ت ر|وَ + verb · past
+وَكَنَّى|and gave a kunya to|ك ن ي|وَ + verb (form II) · past
+وَلَوْمُهَا|and blaming it|ل و م|وَ + verbal noun + ـهَا
+وَلِلْمَالِكِ|and the owner has|م ل ك|وَ + لِ + active participle
+وَلْيَتَخَيَّلْ|and let him imagine|خ ي ل|وَ + لْ + verb (form V) · jussive
+وَلْيَتَلَمَّحْ|and let him consider|ل م ح|وَ + لْ + verb (form V) · jussive
+وَلْيَتَوَهَّمْ|and let him imagine|و ه م|وَ + لْ + verb (form V) · jussive
+وَمُسَاكَنَةَ|and (beware of) settling into|س ك ن|وَ + verbal noun (form III)
+وَيَتَفَقَّدَ|and check on|ف ق د|وَ + verb (form V) · present subjunctive
+وَيَتَلَمَّحَ|and watch over|ل م ح|وَ + verb (form V) · present subjunctive
+وَيَحْبِسُهَا|and he keeps it|ح ب س|وَ + verb · present + ـهَا
+وَيَخْلِطُ|and mixes|خ ل ط|وَ + verb · present
+وَيُمِيعُ|and dissolves|م ي ع|وَ + verb (form IV) · present
+يَبْلُوَكِ|test you (f.)|ب ل و|verb · present subjunctive + ـكِ
+يَتَحَرَّجُ|feels it sinful|ح ر ج|verb (form V) · present
+يَتَفَقَّدُ|checks on|ف ق د|verb (form V) · present
+يَتَوَرَّعُ|scrupulously refrains|و ر ع|verb (form V) · present
+يَخْتَبِرَكِ|test you (f.)|خ ب ر|verb (form VIII) · present subjunctive + ـكِ
+يَسْتَغِيثُونَ|calling for help|غ و ث|verb (form X) · present
+يَشْغَلُكِ|distracts you (f.)|ش غ ل|verb · present + ـكِ
+يَضُرُّنِي|harms me|ض ر ر|verb · present + ـنِي
+يَضُمُّكَ|will gather you|ض م م|verb · present + ـكَ
+يُجَابُ|he is answered|ج و ب|verb (form IV) · present passive
+يُحَذِّرُهَا|he warns it|ح ذ ر|verb (form II) · present + ـهَا
+يُخَلِّصُهَا|to extract them|خ ل ص|verb (form II) · present + ـهَا
+يُرْخِي|slackens (the rein)|ر خ و|verb (form IV) · present
+يُضَايِقْهَا|he does not press it|ض ي ق|verb (form III) · present (jussive) + ـهَا
+يُقِيمُكِ|makes you (f.) stand|ق و م|verb (form IV) · present + ـكِ
+يُقِيمُهَا|keeps it upright|ق و م|verb (form IV) · present + ـهَا
+يُكَنِّيَهُ|to call him by a kunya|ك ن ي|verb (form II) · present subjunctive + ـهُ
+أَلَسْتِ|are you (f.) not|ل ي س|hamza (question) + verb لَيْسَ · 2nd f.
+حَرَمَتْ|deprived (one) of|ح ر م|verb · past
+حِفْظَهَا|preserving it|ح ف ظ|verbal noun + ـهَا
+حِفْظِهَا|preserving it|ح ف ظ|verbal noun + ـهَا
+خَوَّفَهَا|he makes it fear|خ و ف|verb (form II) · past + ـهَا
+رَدَّهَا|he brings it back|ر د د|verb · past + ـهَا
+شَدٍّ|tightening|ش د د|verbal noun
+عَزْمٍ|resolve|ع ز م|noun
+عَقْلِهَا|her intellect|ع ق ل|noun + ـهَا
+فَضَلَ|surpassed|ف ض ل|verb · past
+وَالطِّوَلُ|and the long tether|ط و ل|وَ + noun
+وَنَتْ|it flagged|و ن ي|verb · past
+وَيُذَوِّبُ|and dissolves|ذ و ب|وَ + verb (form II) · present
+وَيُلَيِّنُ|and makes soft|ل ي ن|وَ + verb (form II) · present
+يُطْلِقُ|lets loose|ط ل ق|verb (form IV) · present
+وَلِينًا|and softness|ل ي ن|وَ + noun
+فَيَشْتَهِرَ|so that he becomes known|ش ه ر|فَ + verb (form VIII) · present subjunctive
+غُصَّةٌ|choking|غ ص ص|noun
+إِيَّاكِ|beware (f.)|إ ي ي|pronoun of warning + ـكِ
+ابْتَعِدْ|go far away|ب ع د|verb (form VIII) · imperative
+السِّبَاقِ|racing|س ب ق|verbal noun (form III)
+الْبَكَّاءِ|al-Bakkāʾ (the much-weeping)|ب ك ي|proper noun (intensive adjective)
+الْكَرَمُ|generosity|ك ر م|noun
+تَدَبَّرْتِ|you (f.) reflect on|د ب ر|verb (form V) · past (f.)
+تَشَاغَلْتِ|you (f.) will busy yourself|ش غ ل|verb (form VI) · past (f.)
+حَاجَتِكِ|your (f.) need|ح و ج|noun + ـكِ
+صَدَقْتِ|you (f.) were sincere|ص د ق|verb · past (f.)
+فَاتَكِ|escaped you (f.)|ف و ت|verb · past + ـكِ
+قَلْبُكِ|your (f.) heart|ق ل ب|noun + ـكِ
+لَعَلَّكِ|perhaps you (f.)|ل ع ل|particle + ـكِ
+ذَنَبَهُ|its tail|ذ ن ب|noun + ـهُ
+كَلْبٌ|a dog|ك ل ب|noun
+أَبَاكِ|your (f.) father|أ ب و|noun + ـكِ
+تَأَنٍّ|unhurriedness|أ ن ي|verbal noun (form V)
+تُقَدِّمُهُ|puts it first|ق د م|verb (form II) · present + ـهُ
+رَأَيْتُهَا|I saw it|ر أ ي|verb · past + ـهَا
+فَرَأَيْتُهَا|I found it|ر أ ي|فَ + verb · past + ـهَا
+سَمِعْتِ|you (f.) heard|س م ع|verb · past (f.)
+فَجْرُ|the dawn of|ف ج ر|noun
+فَكَأَنْ|and it is as if|ك أ ن|فَ + كَأَنْ (lightened)
+كَرْبُ|the distress of|ك ر ب|noun
+مَنْزِلِ|the halting place of|ن ز ل|noun of place
+مُقَامِ|the stay of|ق و م|verbal noun (form IV)
+وَبِشْرِهِ|and his cheerfulness|ب ش ر|وَ + noun + ـهِ
+وَتُفَضِّلُ|and prefers|ف ض ل|وَ + verb (form II) · present
+وَخَفْ|and fear|خ و ف|وَ + verb · imperative
+وَرِمَتْ|swelled|و ر م|verb · past
+وَلْيَعْلَمْ|and let him know|ع ل م|وَ + لْ + verb · jussive
+وَلْيَنْظُرْ|and let him look|ن ظ ر|وَ + لْ + verb · jussive
+وَمُدِحَ|and was praised|م د ح|وَ + verb · past passive
+وَمُقْبِلُ|while the coming part of|ق ب ل|وَ + active participle (form IV)
+يُؤَدِّبُ|he would discipline|أ د ب|verb (form II) · present
+يُدْبِرِ|has not turned back|د ب ر|verb (form IV) · jussive
+أَشْرَكْتُ|I associated (partners)|ش ر ك|verb (form IV) · past
+الْمُطْعِمِ|al-Muṭʿim|ط ع م|proper noun
