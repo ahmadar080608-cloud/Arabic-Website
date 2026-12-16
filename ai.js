@@ -217,5 +217,37 @@ async function talk(topic, lv) {
   throw new Error(friendly(last));
 }
 
-window.AIPassage = { write, dialogue, talk };
+
+// ---------- speaking: Gemini listens to the student's recording ----------
+// audio: base64 WAV (16 kHz mono). target: the Arabic the student was meant to say (empty when answering freely).
+function hearPrompt(target, mode, en) {
+  const task = mode === "ask"
+    ? `The student was asked: """${target}""" (${en || ""}) and answered out loud. Check the Arabic of the answer.`
+    : target ? `The student was trying to say: """${target}"""${en ? ` (${en})` : ""}.` : "The student spoke freely.";
+  return `You are a patient Arabic teacher listening to a UK student of Modern Standard / Qur'anic Arabic.
+${task}
+
+1. "heard": write EXACTLY what the student said in Arabic script, with the tashkīl you actually heard (including the endings they pronounced). Do NOT correct their mistakes and do NOT fill in words they skipped. If there is no speech, or it is not Arabic, give "".
+2. "tips": up to 3 short, kind tips in English on the most important mistakes — wrong or missing words, wrong vowels or case endings, and sounds that came out wrong (e.g. ح said as ه, ع missing, ق said as ك, ض/ظ/ص/ط too soft, short vs long vowels). Name the word. If it was good, one short line of praise.${mode === "ask" ? `
+3. "better": the student's answer rewritten in correct, fully vowelled Arabic (keep their meaning).` : ""}
+
+Return ONLY JSON: {"heard":"…","tips":["…"]${mode === "ask" ? `,"better":"…"` : ""}}`;
+}
+async function hear(audio, target, mode, en) {
+  let last;
+  for (const name of MODELS) {
+    try {
+      const model = getGenerativeModel(ai, { model: name, generationConfig: { responseMimeType: "application/json", temperature: 0.2 } });
+      const res = await model.generateContent([hearPrompt(target || "", mode, en), { inlineData: { data: audio, mimeType: "audio/wav" } }]);
+      const j = JSON.parse(res.response.text().trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, ""));
+      return { heard: String(j.heard || "").trim(), tips: (Array.isArray(j.tips) ? j.tips : []).map(String).filter(Boolean).slice(0, 3), better: j.better ? String(j.better) : "" };
+    } catch (e) {
+      last = e;
+      if (!/not found|404|unsupported|is not available|model/i.test(String(e && e.message))) break;
+    }
+  }
+  throw new Error(friendly(last));
+}
+
+window.AIPassage = { write, dialogue, talk, hear };
 window.dispatchEvent(new Event("aiready"));

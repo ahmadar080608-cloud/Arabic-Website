@@ -49,7 +49,7 @@ function spPool(){
   return [];
 }
 function spNew(){
-  spk.result=null; spk.heard=''; spk.alts=[]; spk.showAns=false; spRecClear();
+  spk.result=null; spk.heard=''; spk.alts=[]; spk.showAns=false; spk.tips=null; spk.better=''; spk.by=''; spk.status=''; spRecClear();
   if(spk.mode==='ask'){ const q=SP_QUESTIONS[Math.floor(Math.random()*SP_QUESTIONS.length)]; spk.item={ar:q[0],en:q[1],model:q[2]}; return; }
   spk.recent=spk.recent||[];
   let it=null;
@@ -61,7 +61,7 @@ function spNew(){
   if(!it){ const P=spPool().filter(x=>!spk.recent.includes(x.ar)), Q=P.length?P:spPool(); it=Q.length?Q[Math.floor(Math.random()*Q.length)]:null; }
   spk.item=it; if(it){ spk.recent.push(it.ar); if(spk.recent.length>40) spk.recent.shift(); }
 }
-function spListen(){
+function spListenBrowser(){
   if(!SR){ toast('Your browser can’t hear speech — use “Record myself” instead (or open the site in Chrome or Safari).'); return; }
   if(spk.listening){ try{spk.rec&&spk.rec.stop();}catch(e){} return; }
   TTS.stop&&TTS.stop();
@@ -73,6 +73,86 @@ function spListen(){
   r.onend=()=>{ spk.listening=false; spGrade(); renderSpeak(); };
   try{ r.start(); }catch(e){ spk.listening=false; renderSpeak(); }
 }
+
+// ---- the listener: record → Gemini (best) → Whisper on this device (backup); “Browser” keeps the old live recogniser ----
+const SP_ENG={auto:'Gemini (best)',device:'On this device (private)',browser:'Browser (live)'};
+function spEngine(){ return SP_ENG[S.spEng]?S.spEng:'auto'; }
+async function spListen(){
+  if(spEngine()==='browser') return spListenBrowser();
+  if(spk.recOn&&spMR){ if(spMR.state==='recording') spMR.stop(); return; }   // second tap = finished
+  if(spk.busy) return;
+  TTS.stop&&TTS.stop();
+  let st; try{ st=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ toast('Allow the microphone for this site to practise speaking'); return; }
+  spChunks=[]; spMR=new MediaRecorder(st); spMR.ondataavailable=e=>{ if(e.data&&e.data.size) spChunks.push(e.data); };
+  const auto=setTimeout(()=>{ if(spMR&&spMR.state==='recording') spMR.stop(); },25000);
+  spMR.onstop=async()=>{
+    clearTimeout(auto); st.getTracks().forEach(t=>t.stop());
+    spk.listening=false; spk.recOn=false;
+    const blob=new Blob(spChunks,{type:spMR.mimeType||'audio/webm'}); spRecClear(); spk.recURL=URL.createObjectURL(blob);
+    spk.busy=true; spk.status='Checking what you said…'; renderSpeak();
+    try{ const r=await spHear(blob); spk.heard=r.heard; spk.tips=r.tips; spk.better=r.better; spk.by=r.by; spk.alts=[]; spk.status=''; }
+    catch(e){ spk.busy=false; spk.heard=''; spk.status=(e&&e.message)||'Something went wrong — try again.'; renderSpeak(); return; }
+    spk.busy=false;
+    if(!spk.heard){ spk.status='I didn’t catch any Arabic — try again a little louder and closer to the microphone.'; renderSpeak(); return; }
+    spGrade(); renderSpeak();
+  };
+  spk.heard=''; spk.tips=null; spk.better=''; spk.by=''; spk.result=null;
+  spk.listening=true; spk.recOn=true; spk.status='Listening… tap ■ when you’ve finished'; spMR.start(); renderSpeak();
+}
+// recording → 16 kHz mono samples
+async function spDecode(blob){
+  const buf=await blob.arrayBuffer(), AC=window.AudioContext||window.webkitAudioContext, ctx=new AC();
+  const ab=await new Promise((ok,no)=>{ const p=ctx.decodeAudioData(buf,ok,no); if(p&&p.then) p.then(ok,no); });
+  try{ ctx.close(); }catch(_){}
+  const n=Math.max(1,Math.round(ab.duration*16000)), off=new OfflineAudioContext(1,n,16000), src=off.createBufferSource();
+  src.buffer=ab; src.connect(off.destination); src.start(0);
+  return (await off.startRendering()).getChannelData(0);
+}
+function spWav64(pcm){
+  const b=new ArrayBuffer(44+pcm.length*2), v=new DataView(b), w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF'); v.setUint32(4,36+pcm.length*2,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,16000,true); v.setUint32(28,32000,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,pcm.length*2,true);
+  for(let i=0;i<pcm.length;i++){ const x=Math.max(-1,Math.min(1,pcm[i])); v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true); }
+  let bin=''; const u=new Uint8Array(b); for(let i=0;i<u.length;i+=0x8000) bin+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));
+  return btoa(bin);
+}
+async function spHear(blob){
+  const pcm=await spDecode(blob);
+  if(pcm.length<16000*0.4) throw new Error('That was too short — hold the microphone and speak, then tap ■.');
+  const it=spk.item||{}, target=it.ar||'', quran=spk.mode==='read'&&spk.src==='quran';
+  if(spEngine()==='auto'&&navigator.onLine!==false){
+    if(!window.AIPassage) await new Promise(r=>{ addEventListener('aiready',r,{once:true}); setTimeout(r,4000); });
+    if(window.AIPassage&&AIPassage.hear){
+      try{ const r=await AIPassage.hear(spWav64(pcm),target,spk.mode,it.en||''); return {...r,by:'gemini'}; }
+      catch(e){ console.warn('Gemini listener failed, using Whisper on this device',e); }
+    }
+  }
+  return {heard:await spWhisper(pcm,quran?'quran':'general'),tips:[],better:'',by:quran?'device-quran':'device'};
+}
+let spW=null, spWid=0; const spWjobs={};
+function spWhisper(pcm,kind){
+  if(!spW){
+    spW=new Worker('whisper-worker.js?v=1',{type:'module'});
+    spW.onmessage=e=>{ const m=e.data||{};
+      if(m.type==='progress'){ if(m.ready) return; const h=$('#spHeard'); spk.status=`Downloading the on-device listener (once only)… ${m.pct||0}%`; if(h) h.innerHTML=`<span class="muted small" dir="ltr">${esc(spk.status)}</span>`; return; }
+      const j=spWjobs[m.id]; if(!j) return; delete spWjobs[m.id];
+      if(m.type==='done') j.ok(m.text); else j.no(new Error('The on-device listener couldn’t run here ('+String(m.message||'').slice(0,80)+'). Try “Browser (live)” below.'));
+    };
+    spW.onerror=e=>{ Object.values(spWjobs).forEach(j=>j.no(new Error('The on-device listener couldn’t start in this browser. Try “Browser (live)” below.'))); for(const k in spWjobs) delete spWjobs[k]; spW=null; };
+  }
+  return new Promise((ok,no)=>{ const id=++spWid; spWjobs[id]={ok,no}; spW.postMessage({id,kind,audio:pcm}); });
+}
+function spHint(dlg){
+  if(spk.status) return spk.status;
+  if(spEngine()==='browser') return SR?(spk.listening?'Listening… speak now':dlg?'Tap the microphone and say your line':'Tap the microphone and speak'):'This browser can’t recognise speech live — choose another listener below.';
+  return dlg?'Tap the microphone, say your line, then tap ■':'Tap the microphone, speak, then tap ■';
+}
+function spExtras(){
+  const by={gemini:'Heard by Gemini',device:'Heard on this device (Whisper)','device-quran':'Heard on this device (Whisper, Qurʾān model)'}[spk.by]||'';
+  return `${spk.tips&&spk.tips.length?`<ul class="sp-tips small">${spk.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${spk.better?`<div class="sp-better"><span class="small muted">A correct way to say it</span><div class="ar" dir="rtl">${tapAr(spk.better)}</div></div>`:''}${spk.recURL&&!spk.recOn?`<audio controls src="${spk.recURL}" class="sp-audio"></audio>`:''}${by?`<p class="small muted" style="text-align:center;margin:4px 0 0">${by}</p>`:''}`;
+}
+function spEngRow(){ return `<div class="sp-eng"><span class="small muted">Listener</span>${Object.entries(SP_ENG).map(([k,l])=>`<button class="pill ${spEngine()===k?'on':''}" data-speng="${k}">${l}</button>`).join('')}</div>`; }
+function spBindEng(){ document.querySelectorAll('[data-speng]').forEach(b=>b.onclick=()=>{ S.spEng=b.dataset.speng; save(); spk.status=''; renderSpeak(); }); }
 function spGrade(){
   if(!spk.heard||spk.mode==='ask'){ if(spk.heard&&spk.mode==='ask'){ spk.score.n++; S.spScore=spk.score; save(); } return; }
   const target=spk.item.ar; let best=spCompare(target,spk.heard);
@@ -121,32 +201,30 @@ function renderSpeak(){
     <div class="qz-top"><span class="muted small">${{say:'Say this in Arabic',read:'Read this out loud',ask:'Answer this question'}[spk.mode]}</span><span class="muted small">${spk.score.good} / ${spk.score.n} spoken well</span></div>
     ${prompt}
     <div class="sp-mic-row"><button class="sp-mic ${spk.listening?'on':''}" id="spMic" ${!it?'disabled':''} title="Tap and speak">${spk.listening?'■':'🎤'}</button></div>
-    <p class="sp-heard" id="spHeard" dir="rtl">${esc(spk.heard)||`<span class="muted small" dir="ltr">${SR?(spk.listening?'Listening… speak now':'Tap the microphone and speak'):'This browser can’t recognise speech — use “Record myself” below, or open the site in Chrome or Safari.'}</span>`}</p>
-    ${marks}
+    <p class="sp-heard" id="spHeard" dir="rtl">${esc(spk.heard)||`<span class="muted small" dir="ltr">${esc(spHint(false))}</span>`}</p>
+    ${marks}${spExtras()}
     <div class="sp-btns">
       ${it?`<button class="ghost" id="spHear">🔊 ${spk.mode==='ask'?'Hear the question':'Hear it'}</button>`:''}
       ${spk.mode==='say'&&!R&&!spk.showAns&&it?`<button class="ghost" id="spReveal">Show the Arabic</button>`:''}
-      <button class="ghost ${spk.recOn?'on':''}" id="spRec">${spk.recOn?'■ Stop recording':'⏺ Record myself'}</button>
-      ${spk.recURL?`<audio controls src="${spk.recURL}" class="sp-audio"></audio>`:''}
       <span style="flex:1"></span>
       ${R&&R.pct<80?`<button class="ghost" id="spAgain">Try again</button>`:''}
       <button class="cta" id="spNext">Next ›</button>
     </div>
   </section>
+  <section class="panel">${spEngRow()}</section>
   <section class="panel"><div class="panel-h"><h2>Tips</h2></div><ul class="ir-key small">
     <li>Use headphones or a quiet room, hold the phone close and speak clearly at a normal speed.</li>
     <li>Pronounce the last vowel of each word — the app ignores vowels when it checks, but your teacher won’t!</li>
-    <li>Use <b>Record myself</b> to hear your own ḥ / ʿ / q / ḍ against the model audio.</li>
-    <li>Speech recognition works best in Chrome (Android, computer) and Safari (iPhone). Allow the microphone when asked.</li></ul></section>`;
+    <li>Every attempt is recorded — play it back to compare your ḥ / ʿ / q / ḍ with the model audio.</li>
+    <li><b>Gemini</b> listens best and gives tips. If it can’t be reached, the site uses <b>Whisper on this device</b> (a one-time download; reading Qurʾān uses a model trained on recitation). Allow the microphone when asked.</li></ul></section>`;
   spBindTabs();
   document.querySelectorAll('[data-sps]').forEach(b=>b.onclick=()=>{ spk.src=b.dataset.sps; S.spSrc=spk.src; save(); spk.item=null; renderSpeak(); });
-  $('#spMic').onclick=spListen;
+  $('#spMic').onclick=spListen; spBindEng();
   $('#spNext').onclick=()=>{ spNew(); renderSpeak(); };
-  $('#spRec').onclick=spRecord;
   if($('#spHear')) $('#spHear').onclick=spPlayModel;
   if($('#spReveal')) $('#spReveal').onclick=()=>{ spk.showAns=true; renderSpeak(); };
   if($('#spModel')) $('#spModel').onclick=()=>{ spk.showAns=true; renderSpeak(); };
-  if($('#spAgain')) $('#spAgain').onclick=()=>{ spk.result=null; spk.heard=''; renderSpeak(); };
+  if($('#spAgain')) $('#spAgain').onclick=()=>{ spk.result=null; spk.heard=''; spk.tips=null; spk.better=''; spk.status=''; renderSpeak(); };
 }
 
 // ---------- Dialogues: act out a conversation — the site says the other person's lines, you say yours ----------
@@ -287,7 +365,7 @@ function renderDialogue(head,tabs){
     ${done?`<div class="dl-end"><div class="sp-score ${avg>=80?'ok':avg>=50?'mid':'no'}">${scores.length?avg+'%':'✓'}</div><p class="muted" style="text-align:center">${scores.length?'Conversation finished — your average for your lines.':'Conversation finished.'} ${avg>=80?'Try it again with “Hide my lines”, or swap roles.':'Listen to the lines you missed, then try again.'}</p>
       <div class="rpt-b" style="justify-content:center"><button class="ghost" id="dlAgain">Again</button><button class="cta" id="dlBack2">Another conversation</button></div></div>`
     :mine?`<div class="sp-mic-row"><button class="sp-mic ${spk.listening?'on':''}" id="spMic" title="Tap and speak">${spk.listening?'■':'🎤'}</button></div>
-      <p class="sp-heard" id="spHeard" dir="rtl">${esc(spk.heard)||`<span class="muted small" dir="ltr">${SR?(spk.listening?'Listening… speak now':'Tap the microphone and say your line'):'This browser can’t recognise speech — say your line out loud, then tap Continue.'}</span>`}</p>
+      <p class="sp-heard" id="spHeard" dir="rtl">${esc(spk.heard)||`<span class="muted small" dir="ltr">${esc(spHint(true))}</span>`}</p>${spExtras()}
       <div class="sp-btns"><button class="ghost" id="dlHear">🔊 Hear my line</button>${g.hide&&!spk.showAns&&!R?`<button class="ghost" id="dlShow">Show the Arabic</button>`:''}${R&&R.pct<80?`<button class="ghost" id="spAgain">Try again</button>`:''}<span style="flex:1"></span><button class="${R?'cta':'ghost'}" id="dlNext">${R?'Continue ›':'Skip ›'}</button></div>`
     :`<div class="sp-btns"><span class="muted small">Listen, then continue.</span><span style="flex:1"></span><button class="cta" id="dlNext">Continue ›</button></div>`}
   </section>`;
@@ -301,7 +379,7 @@ function renderDialogue(head,tabs){
   if($('#spMic')) $('#spMic').onclick=spListen;
   if($('#dlHear')) $('#dlHear').onclick=()=>TTS.say(cur[1]);
   if($('#dlShow')) $('#dlShow').onclick=()=>{ spk.showAns=true; renderSpeak(); };
-  if($('#spAgain')) $('#spAgain').onclick=()=>{ spk.result=null; spk.heard=''; renderSpeak(); };
+  if($('#spAgain')) $('#spAgain').onclick=()=>{ spk.result=null; spk.heard=''; spk.tips=null; spk.better=''; spk.status=''; renderSpeak(); };
   if($('#dlNext')) $('#dlNext').onclick=()=>{ if(spk.result) g.res[g.i]=spk.result; g.i++; spk.showAns=false; dlgStep(); };
   const n=document.querySelector('.dl-row.now'); if(n) n.scrollIntoView({block:'nearest'});
 }
