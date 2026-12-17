@@ -1102,6 +1102,8 @@ function startSession(preset, quick){
   sess={queue:pool, quick:!!quick, i:0, flipped:false, again:0, good:0, total:pool.length, answered:null, counts:[0,0,0,0,0], skipped:0, tries:{}, hist:[]};
   go('study');
 }
+// when a card is turned over, read the Arabic aloud (the card's own recording if it has one) – Settings can turn it off
+function flipSay(c){ if(S.flipSay===false) return; if(c.aud) play(c.aud); else if(typeof TTS!=='undefined') TTS.say(c.ar); }
 function renderStudy(){
   if(!sess){go('home');return}
   if(sess.i>=sess.queue.length){
@@ -1140,7 +1142,7 @@ function renderStudy(){
   h+=`</div>`;
   $('#app').innerHTML=h;
   if(sess.justFlipped){ $('#flash').classList.add('flipin'); sess.justFlipped=false; }
-  if(!isG) $('#flash').onclick=()=>{sess.flipped=!sess.flipped; sess.justFlipped=true; renderStudy(); if(sess.flipped&&c.aud&&c.cat==='Common Phrases')play(c.aud);};
+  if(!isG) $('#flash').onclick=()=>{sess.flipped=!sess.flipped; sess.justFlipped=true; renderStudy(); if(sess.flipped) flipSay(c);};
   document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>rate(+b.dataset.r));
   const rv=$('#reveal'); if(rv) rv.onclick=()=>$('#flash').click();
   const sk=$('#skip'); if(sk) sk.onclick=skip;
@@ -2217,7 +2219,7 @@ function openSettings(){
     <h3>Colour theme</h3><div class="themes">${THEMES.map(([id,name,[a,b,c]])=>`<button class="theme ${cur===id?'on':''}" data-t="${id}">
       <div class="sw" style="background:${a};color:${c}"><i style="background:${b};border:1px solid rgba(0,0,0,.1)"></i><i style="background:${c}"></i><span>${id==='autumn'?'🍂':'ع'}</span></div><div class="nm">${name}</div></button>`).join('')}</div>
     <h3>Arabic font</h3><div class="fonts">${FONTS.map(([f,n,d])=>`<button class="fontopt ${curFont()===f?'on':''}" data-f="${f}"><span class="fs" style="font-family:'${f}',serif">العَرَبِيَّةُ لُغَةُ القُرْآنِ</span><span class="fn">${n}</span><span class="fd">${d}</span></button>`).join('')}</div>
-    <h3>Flashcards</h3><label><input type="checkbox" id="trS" ${opts.tr?'checked':''}> Show transliteration</label>
+    <h3>Flashcards</h3><label><input type="checkbox" id="trS" ${opts.tr?'checked':''}> Show transliteration</label><label style="display:block"><input type="checkbox" id="fsS" ${S.flipSay!==false?'checked':''}> Read the Arabic aloud when you turn a card over</label>
     <h3>Read aloud</h3><div>${[['auto','This device’s Arabic voice (online voice if none)'],['online','Always the online voice']].map(([k,l])=>`<label style="display:block"><input type="radio" name="ttsM" value="${k}" ${(S.ttsMode||'auto')===k?'checked':''}> ${l}</label>`).join('')}
       <label style="display:block;margin-top:6px">Speed <input type="range" id="ttsR" min="0.5" max="1.1" step="0.05" value="${S.ttsRate||0.85}"></label>
       ${(typeof TTS!=='undefined'&&TTS.voices&&TTS.voices().length)?`<label style="display:block;margin-top:6px">Voice <select id="ttsV">${TTS.voices().map(v=>`<option value="${esc(v.name)}" ${v.on?'selected':''}>${esc(v.name)}${v.g?' — '+v.g:''}</option>`).join('')}</select></label>`:''}
@@ -2233,9 +2235,10 @@ function openSettings(){
   bg.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setTheme(b.dataset.t));
   bg.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>setFont(b.dataset.f));
   bg.querySelector('#trS').onchange=e=>{opts.tr=e.target.checked; render();};
+  bg.querySelector('#fsS').onchange=e=>{S.flipSay=e.target.checked; save();};
   bg.querySelectorAll('[name=ttsM]').forEach(r=>r.onchange=()=>{S.ttsMode=r.value; save();});
   bg.querySelector('#ttsR').onchange=e=>{S.ttsRate=+e.target.value; save();};
-  const tv=bg.querySelector('#ttsV'); if(tv) tv.onchange=()=>{S.ttsVoice=tv.value; save(); TTS.say('بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ'); openSettings();};
+  const tv=bg.querySelector('#ttsV'); if(tv) tv.onchange=()=>{S.ttsVoice=tv.value; try{localStorage.setItem('arabic-voice',tv.value)}catch(e){} save(); TTS.say('بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ'); openSettings();};
   bg.querySelector('#ttsT').onclick=()=>TTS.say('بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ');
   bg.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>openReport(+b.dataset.ed));
   const cp=bg.querySelector('#copyR'); if(cp) cp.onclick=()=>{ const t=S.reports.map(r=>{const c=CARD_BY_ID[r.id], o=ORIG[r.id]||c; return `Card #${r.id}: ${o.ar} — ${o.en} | problem: ${r.probs.join(', ')||'-'}${Object.keys(r.ch).length?' | should be: '+Object.entries(r.ch).map(([k,v])=>k+'='+(v||'none')).join(', '):''}${r.note?' | note: '+r.note:''}`}).join('\n');
@@ -2258,7 +2261,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelect
 
 go('home');
 </script>
-<script src="features.js?v=202612062200"></script>
+<script src="features.js?v=1797500088"></script>
 <script src="roots.js?v=202612051105"></script>
 <script src="dictionary.js?v=1796749817"></script>
 <script src="speak.js?v=1797415956"></script>

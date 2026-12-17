@@ -11,7 +11,8 @@ const TTS = (()=>{
   const arVoices = ()=> ok ? speechSynthesis.getVoices().filter(x=>/^ar/i.test(x.lang)) : [];
   const gender = v => MALE.test(v.name)?'male':FEMALE.test(v.name)?'female':'';
   const pick = ()=>{ if(!ok) return; const v = arVoices();
-    voice = (S.ttsVoice && v.find(x=>x.name===S.ttsVoice)) || v.find(x=>gender(x)==='male' && /^ar[-_]SA/i.test(x.lang)) || v.find(x=>gender(x)==='male') || v.find(x=>/^ar[-_]SA/i.test(x.lang)) || v[0] || null; };
+    let mine=null; try{ mine=localStorage.getItem('arabic-voice'); }catch(e){}
+    voice = (mine && v.find(x=>x.name===mine)) || (S.ttsVoice && v.find(x=>x.name===S.ttsVoice)) || v.find(x=>gender(x)==='male' && /^ar[-_]SA/i.test(x.lang)) || v.find(x=>gender(x)==='male') || v.find(x=>/^ar[-_]SA/i.test(x.lang)) || v[0] || null; };
   if(ok){ pick(); speechSynthesis.onvoiceschanged = pick; }
   const clean = t => String(t).replace(/ﷺ/g,' صلى الله عليه وسلم ').replace(/[«»﴿﴾()*]/g,' ').replace(/۝/g,'، ').replace(/\s+/g,' ').trim();
   // short pieces: Chrome cuts off long utterances and the online voice takes ~200 characters at a time
@@ -42,6 +43,10 @@ const TTS = (()=>{
       last=text; stop(); const my=gen; rate = rate || S.ttsRate || 0.85;
       const parts = chunks(clean(text)); if(!parts.length){ done&&done(); return; }
       pick();
+      // the device's voice list loads a moment after the page; don't switch to the online voice just because it isn't ready yet
+      if(ok && !voice && S.ttsMode!=='online' && !speechSynthesis.getVoices().length && !this._waited){
+        this._waited=true; let fired=false; const go=()=>{ if(fired) return; fired=true; if(my===gen){ last=null; this.say(text, rate, done); } };
+        speechSynthesis.addEventListener('voiceschanged', go, {once:true}); setTimeout(go, 900); return; }
       if(ok && voice && S.ttsMode!=='online'){
         setTimeout(()=>{ if(my!==gen) return; parts.forEach((p,k)=>{ const u=new SpeechSynthesisUtterance(p); u.voice=voice; u.lang=voice.lang; u.rate=rate; if(k===parts.length-1&&done) u.onend=()=>{ if(my===gen) done(); }; speechSynthesis.speak(u); }); }, 60);
       } else online(parts, rate, my, done);
