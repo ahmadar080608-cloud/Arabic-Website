@@ -259,15 +259,45 @@ async function qPlay(s,from,all){
     for(const k in T){ if(t>=T[k][0]&&t<T[k][1]){ qMark(+k); break; } } },200);
 }
 function renderQuranBtn(){ const b=$('#qPlay'); if(b) b.textContent=qr.playing&&qr.playing.all?'⏸ Stop':'▶ Play the sūrah'; }
+
+// ---- Qurʾān vocabulary meter: how much of the Qurʾān your flashcards cover, and the next most useful words ----
+// dict/qfreq.json: every dictionary word (lemma) of the Qurʾān with how often it occurs, overall and per sūrah
+// (from the Quranic Arabic Corpus morphology, GNU GPL). A word counts as "known" when its flashcard is known
+// (interval 4+ days), "learning" when it has been studied, or when you mark it "I know it".
+let QF=null;
+function qfLoad(){ if(QF) return QF; QF=fetch('dict/qfreq.json?v=2').then(r=>r.json()).then(d=>{ QF=d; if(!qr.n) renderQuran(); return d; }).catch(()=>{ QF=null; }); return QF; }
+const qfNorm=w=>(w||'').split(/\s*\/\s*/)[0].replace(/[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة$/,'ه').replace(/[،.:!؟?«»()]/g,'').trim().replace(/^ال(?=..)/,'');
+function qfStatus(){
+  const deck={};
+  for(const c of CARDS.concat(Object.values(S.mine||{}).filter(c=>!c.del))){
+    const k=qfNorm(c.ar); if(!k) continue; const r=(S.r||{})[c.id], v=r&&!r.del?(r.ivl>=4?2:1):0; if(v>(deck[k]||0)) deck[k]=v; }
+  const mk=new Set(S.qKnown||[]);
+  return QF.lem.map((x,i)=>mk.has(i)?2:(deck[qfNorm(x[0])]||0));
+}
+function qfCover(st,list){ let k=0,l=0,t=0; for(const [i,n] of list){ t+=n; if(st[i]===2) k+=n; else if(st[i]===1) l+=n; } return {k:t?100*k/t:0,l:t?100*l/t:0}; }
+function qfPanel(){
+  if(!QF||QF.then){ qfLoad(); return `<section class="panel qf"><p class="muted small" style="margin:0">Loading your Qurʾān vocabulary…</p></section>`; }
+  const st=qfStatus(), all=QF.lem.map((x,i)=>[i,x[3]]), c=qfCover(st,all), nk=st.filter(v=>v===2).length;
+  const next=[]; for(let i=0;i<QF.lem.length&&next.length<8;i++) if(!st[i]) next.push(i);
+  return `<section class="panel qf"><div class="panel-h"><h2>Your Qurʾān vocabulary</h2></div>
+    <div class="qf-big"><b>${c.k.toFixed(1)}%</b> <span class="muted small">of the Qurʾān’s words are ones you know${c.l>=0.1?` · <span class="qf-l">+${c.l.toFixed(1)}% learning</span>`:''}</span></div>
+    <div class="qf-bar"><i style="width:${c.k}%"></i><u style="width:${c.l}%"></u></div>
+    <p class="muted small">${nk} of ${QF.lem.length.toLocaleString()} different words known. The 500 most common words make up 81% of the Qurʾān, and the top 1,000 make up 89%.</p>
+    <div class="wp-rl" style="margin-top:10px">Next most useful words — tap one for its meaning, then add it to your flashcards</div>
+    <ul class="qf-next">${next.map(i=>{ const x=QF.lem[i]; return `<li><span class="tw ar" data-o="${esc(x[4])}">${esc(x[0])}</span><span class="qf-m">${esc(x[5]||'')}</span><span class="muted small">${x[3].toLocaleString()}×</span><button class="ghost small" data-qk="${i}" title="I already know this word">I know it</button></li>`; }).join('')}</ul>
+  </section>`;
+}
+function qfBind(){ document.querySelectorAll('[data-qk]').forEach(b=>b.onclick=()=>{ S.qKnown=S.qKnown||[]; S.qKnown.push(+b.dataset.qk); save(); renderQuran(); }); }
+function qfSura(n){ if(!QF||QF.then||!QF.sura[n]) return ''; const c=qfCover(qfStatus(),QF.sura[n]); return `<p class="small muted qf-s">You know <b>${c.k.toFixed(0)}%</b> of the words in this sūrah${c.l>=0.5?` (+${c.l.toFixed(0)}% learning)`:''}.</p>`; }
 function renderQuran(){
-  const Q=window.QURAN||[]; curGloss=window.QURAN_GLOSS||null; S.qRead=S.qRead||[];
+  const Q=window.QURAN||[]; curGloss=window.QURAN_GLOSS||null; S.qRead=S.qRead||[]; qfLoad();
   const head=`<div class="pagehead grain g1"><i class="bgl">قرآن</i><span class="otag">Qurʾān</span><div class="ph-ar">الْقُرْآنُ الْكَرِيمُ</div><div class="ph-en">Tap any word for its meaning, root and form</div></div>${readTabs('q')}`;
   if(!qr.n){
     qStop();
-    $('#app').innerHTML=head+`<section class="panel"><p class="muted small" style="margin-top:0">${S.qRead.length} of ${Q.length} sūrahs read.${S.qPos?' Last read: '+esc((Q.find(x=>x.n===S.qPos)||{}).en||''):''}</p>
+    $('#app').innerHTML=head+qfPanel()+`<section class="panel"><p class="muted small" style="margin-top:0">${S.qRead.length} of ${Q.length} sūrahs read.${S.qPos?' Last read: '+esc((Q.find(x=>x.n===S.qPos)||{}).en||''):''}</p>
       <ol class="chlist qlist">${Q.map(x=>`<li><button data-q="${x.n}"><span class="hn">${x.n}</span><span class="ar">سُورَةُ ${esc(x.ar)}</span><span class="muted small">${esc(x.en)} · ${x.a.length} āyāt${S.qRead.includes(x.n)?' · ✓':''}</span></button></li>`).join('')}</ol></section>`;
     document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ qr.n=+b.dataset.q; renderQuran(); scrollTo(0,0); });
-    return;
+    qfBind(); return;
   }
   const i=Q.findIndex(x=>x.n===qr.n), q=Q[i], prev=Q[i-1], next=Q[i+1];
   if(S.qPos!==q.n||!S.qRead.includes(q.n)){ S.qPos=q.n; if(!S.qRead.includes(q.n)) S.qRead.push(q.n); save(); }
@@ -278,7 +308,7 @@ function renderQuran(){
   const ayat=q.a.map((t,k)=>`<div class="qa" data-a="${k+1}"><p class="ar" dir="rtl">${tapAr(t)} <button class="qn" data-p="${k+1}" title="Play this āyah">${AR_N(k+1)}</button></p>${qr.en&&tr?`<p class="q-en">${k+1}. ${esc(tr[k]||'')}</p>`:''}</div>${TG&&TG[k+1]?`<div class="q-taf"><div class="q-taf-h">تَفْسِيرُ السَّعْدِيِّ <span>· āyāt ${TG[k+1].a}–${k+1}</span></div>${TG[k+1].ps.map(x=>`<p class="ar" dir="rtl">${tapAr(x)}</p>`).join('')}</div>`:''}`).join('');
   $('#app').innerHTML=head+`<section class="panel bk-read"><div class="bk-top"><button class="ghost" id="qBack">← All sūrahs</button><span style="flex:1"></span>
       <button class="pill" id="qPlay">▶ Play the sūrah</button><button class="pill ${qr.en?'on':''}" id="qE">${qr.en?'✓ ':''}English</button>${taf?`<button class="pill ${qr.tf?'on':''}" id="qTf">${qr.tf?'✓ ':''}Saʿdī under each āyah</button><button class="pill" id="qTaf">Tafsīr al-Saʿdī</button>`:''}<button class="pill" id="qQz">🎯 Test this sūrah’s words</button></div>
-    <div class="bk-h ar">سُورَةُ ${esc(q.ar)}</div><div class="muted small" style="text-align:center;margin:-6px 0 10px">${q.n}. ${esc(q.en)} · ${q.a.length} āyāt</div>
+    <div class="bk-h ar">سُورَةُ ${esc(q.ar)}</div><div class="muted small" style="text-align:center;margin:-6px 0 10px">${q.n}. ${esc(q.en)} · ${q.a.length} āyāt</div>${qfSura(q.n)}
     ${q.n!==1&&q.n!==9?`<div class="q-bas ar">${tapAr('بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ')}</div>`:''}
     <div class="q-text">${ayat}</div>
     ${qr.en&&qTr[q.n]==='loading'?'<p class="muted small">Loading the translation…</p>':''}${qr.en&&qTr[q.n]==='err'?'<p class="muted small">Couldn’t load the translation — check your internet connection.</p>':''}
