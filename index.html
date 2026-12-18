@@ -918,36 +918,55 @@ const isDue=c=>{const r=st(c); return !!r && r.due<=now();};
 const weak=c=>{const r=st(c); return !!r && r.last<=1;};
 // a card due in n days becomes due at 4 a.m. that day, so "tomorrow" means tomorrow morning, not this time tomorrow
 function dueAt(n){ const d=new Date(); if(d.getHours()<4) d.setDate(d.getDate()-1); d.setHours(4,0,0,0); d.setDate(d.getDate()+n); return d.getTime(); }
-// The scheduler (works out the next review without saving):
-//  • ease (how easy the card is) changes at most once a day, so seeing a card several times in one session doesn't wreck it
+// The scheduler: FSRS-5 (Free Spaced Repetition Scheduler, open-source; default parameters).
+// Each card keeps stability (fs.s, in days: how long until recall falls to 90%) and difficulty (fs.d, 1–10).
+// The next review is set for when the chance of remembering falls to your target (Settings, 90% by default).
+//  • a lapse relearns in short steps the same day, as before
 //  • a second pass of a card in the same day keeps the interval it already earned
-//  • reviewing a card early only counts the days that have actually passed
-//  • after a lapse the card relearns in short steps instead of jumping straight back to days
+//  • cards from the old scheduler are converted from their interval and ease the first time they are reviewed
+const FW=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+const F_DECAY=-0.5, F_FACTOR=19/81, clampD=d=>Math.min(10,Math.max(1,d));
+const fRet=()=>{ const v=+S.fsrsR; return v>=0.75&&v<=0.97?v:0.9; };
+const fR=(t,s)=>Math.pow(1+F_FACTOR*t/s,F_DECAY);
+const fIvl=s=>Math.max(1,Math.min(365,Math.round(s/F_FACTOR*(Math.pow(fRet(),1/F_DECAY)-1))));
+const fD0=g=>clampD(FW[4]-Math.exp(FW[5]*(g-1))+1);
+function fsrsNext(fs,g,elapsed){          // g: 1 again · 2 hard · 3 good · 4 easy; elapsed in days since the last review
+  if(!fs) return {s:FW[g-1], d:fD0(g)};
+  let {s,d}=fs;
+  if(elapsed<1){ s=s*Math.exp(FW[17]*(g-3+FW[18])); }                       // seen again the same day
+  else {
+    const r=fR(elapsed,s);
+    if(g===1) s=Math.min(s,FW[11]*Math.pow(d,-FW[12])*(Math.pow(s+1,FW[13])-1)*Math.exp(FW[14]*(1-r)));
+    else s=s*(Math.exp(FW[8])*(11-d)*Math.pow(s,-FW[9])*(Math.exp(FW[10]*(1-r))-1)*(g===2?FW[15]:1)*(g===4?FW[16]:1)+1);
+  }
+  const dp=d+(-FW[6]*(g-3))*(10-d)/9; d=clampD(FW[7]*fD0(4)+(1-FW[7])*dp);   // difficulty: linear damping + mean reversion
+  return {s:Math.max(0.1,Math.min(36500,s)), d};
+}
 function calcSched(prev,q){
   const r={ease:2.5,ivl:0,due:0,last:null,reps:0,lapses:0,...(prev&&!prev.del?prev:{})}; delete r.del;
-  const t=now(), tk=dayKey(), first=r.eday!==tk;
-  if(q<=1){
-    if(first){ r.ease=Math.max(1.3,r.ease-(q===0?0.2:0.15)); r.lapses++; }
+  const t=now(), tk=dayKey(), first=r.eday!==tk, g=q<=1?1:q;
+  if(!r.fs&&r.reps>0) r.fs={s:Math.max(0.5,r.ivl||0.5), d:clampD(11-((r.ease||2.5)-1.3)/1.9*8)};   // convert an old card
+  const lastT=r.lr||r.seen||t, elapsed=r.fs?(t-lastT)/DAY:0;
+  if(first||g===1||r.ivl===0) r.fs=fsrsNext(r.fs,g,first?elapsed:0);
+  r.lr=t;
+  if(g===1){
+    if(first) r.lapses++;
     r.ivl=0; r.due=t+(q===0?60e3:5*60e3);
   } else if(!first && r.ivl>0){
     // already passed today: keep what it earned
   } else {
-    if(first&&q===2) r.ease=Math.max(1.3,r.ease-0.1);
-    if(first&&q===4) r.ease=Math.min(3.2,r.ease+0.15);
-    let n;
-    if(r.ivl===0) n=(r.lapses>0&&r.reps>0)?{2:1,3:2,4:4}[q]:{2:1,3:3,4:7}[q];
-    else {
-      const early=r.due>t, elapsed=r.seen?(t-r.seen)/DAY:r.ivl;
-      const base=early?Math.max(1,Math.min(r.ivl,Math.round(elapsed))):r.ivl;
-      if(q===2) n=Math.max(1,Math.round(base*1.2));
-      else if(q===3) n=Math.max(base+1,Math.round(base*r.ease));
-      else n=Math.max(base+2,Math.round(base*r.ease*1.3));
-      if(early&&q>=3) n=Math.max(r.ivl,n);              // an early "knew it" never shortens the interval
-    }
-    r.ivl=Math.min(n,365); r.due=dueAt(r.ivl);
+    let n=fIvl(r.fs.s);
+    if(r.ivl===0&&r.lapses>0&&r.reps>0) n=Math.min(n,{2:1,3:2,4:4}[q]);   // just relearned: come back soon
+    const early=r.due>t; if(early&&q>=3) n=Math.max(r.ivl,n);             // an early "knew it" never shortens the interval
+    r.ivl=n; r.due=dueAt(n);
   }
-  r.eday=tk; r.last=q; r.reps++; r.seen=t; return r;
+  r.ease=Math.round((1.3+(11-r.fs.d)/8*1.9)*100)/100;                      // kept for older screens that show "ease"
+  r.eday=tk; r.last=q; r.reps++; r.seen=t;
+  fLog(prev,r,q); return r;
 }
+// review log (for tuning FSRS to you later): kept on this device only, last 20,000 reviews
+let REVLOG=null; const fLogQ=[];
+function fLog(prev,r,q){ if(!calcSched.saving) return; fLogQ.push([calcSched.saving,Date.now(),q,r.ivl,Math.round(r.fs.s*100)/100,Math.round(r.fs.d*100)/100]); clearTimeout(fLog.t); fLog.t=setTimeout(async()=>{ try{ if(!REVLOG) REVLOG=(await idbGet('revlog'))||[]; REVLOG.push(...fLogQ.splice(0)); if(REVLOG.length>20000) REVLOG=REVLOG.slice(-20000); idbSet('revlog',REVLOG); }catch(_){} },1500); }
 // when would this card come back if rated q? (same maths as schedule)
 function nextIn(c,q){ const r=calcSched(S.r[c.id],q); return r.ivl>0?r.ivl*DAY:Math.max(60e3,r.due-now()); }
 function fmtIn(ms){ const m=Math.round(ms/60e3); if(m<60) return m+' min'; const d=Math.round(ms/DAY); if(d<30) return d+(d===1?' day':' days'); const mo=Math.round(d/30); if(mo<12) return mo+(mo===1?' month':' months'); return Math.round(d/365)+' yr'; }
@@ -958,7 +977,7 @@ const R_ICON=[
   '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   '<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>'];
 const SKIP_ICON='<svg viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg>';
-function schedule(c,q){ S.r[c.id]=calcSched(S.r[c.id],q); save(); }
+function schedule(c,q){ calcSched.saving=c.id; S.r[c.id]=calcSched(S.r[c.id],q); calcSched.saving=null; save(); }
 // priority: lower = shown earlier
 function priority(c){
   const r=st(c);
@@ -2258,7 +2277,7 @@ function openSettings(){
     <h3>Colour theme</h3><div class="themes">${THEMES.map(([id,name,[a,b,c]])=>`<button class="theme ${cur===id?'on':''}" data-t="${id}">
       <div class="sw" style="background:${a};color:${c}"><i style="background:${b};border:1px solid rgba(0,0,0,.1)"></i><i style="background:${c}"></i><span>${id==='autumn'?'🍂':'ع'}</span></div><div class="nm">${name}</div></button>`).join('')}</div>
     <h3>Arabic font</h3><div class="fonts">${FONTS.map(([f,n,d])=>`<button class="fontopt ${curFont()===f?'on':''}" data-f="${f}"><span class="fs" style="font-family:'${f}',serif">العَرَبِيَّةُ لُغَةُ القُرْآنِ</span><span class="fn">${n}</span><span class="fd">${d}</span></button>`).join('')}</div>
-    <h3>Flashcards</h3><label><input type="checkbox" id="trS" ${opts.tr?'checked':''}> Show transliteration</label><label style="display:block"><input type="checkbox" id="fsS" ${S.flipSay!==false?'checked':''}> Read the Arabic aloud when you turn a card over</label>
+    <h3>Flashcards</h3><label><input type="checkbox" id="trS" ${opts.tr?'checked':''}> Show transliteration</label><label style="display:block"><input type="checkbox" id="fsS" ${S.flipSay!==false?'checked':''}> Read the Arabic aloud when you turn a card over</label><label style="display:block">Remember about <select id="fsR">${[0.85,0.9,0.95].map(v=>`<option value="${v}" ${fRet()===v?'selected':''}>${Math.round(v*100)}%</option>`).join('')}</select> of my cards <span class="small muted">(FSRS scheduling — higher means more reviews)</span></label>
     <h3>Read aloud</h3><div>${[['auto','This device’s Arabic voice (online voice if none)'],['online','Always the online voice']].map(([k,l])=>`<label style="display:block"><input type="radio" name="ttsM" value="${k}" ${(S.ttsMode||'auto')===k?'checked':''}> ${l}</label>`).join('')}
       <label style="display:block;margin-top:6px">Speed <input type="range" id="ttsR" min="0.5" max="1.1" step="0.05" value="${S.ttsRate||0.85}"></label>
       ${(typeof TTS!=='undefined'&&TTS.voices&&TTS.voices().length)?`<label style="display:block;margin-top:6px">Voice <select id="ttsV">${TTS.voices().map(v=>`<option value="${esc(v.name)}" ${v.on?'selected':''}>${esc(v.name)}${v.g?' — '+v.g:''}</option>`).join('')}</select></label>`:''}
@@ -2275,6 +2294,7 @@ function openSettings(){
   bg.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>setFont(b.dataset.f));
   bg.querySelector('#trS').onchange=e=>{opts.tr=e.target.checked; render();};
   bg.querySelector('#fsS').onchange=e=>{S.flipSay=e.target.checked; save();};
+  bg.querySelector('#fsR').onchange=e=>{S.fsrsR=+e.target.value; save();};
   bg.querySelectorAll('[name=ttsM]').forEach(r=>r.onchange=()=>{S.ttsMode=r.value; save();});
   bg.querySelector('#ttsR').onchange=e=>{S.ttsRate=+e.target.value; save();};
   const tv=bg.querySelector('#ttsV'); if(tv) tv.onchange=()=>{S.ttsVoice=tv.value; try{localStorage.setItem('arabic-voice',tv.value)}catch(e){} save(); TTS.say('بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ'); openSettings();};
