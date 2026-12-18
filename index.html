@@ -787,6 +787,9 @@ html,body{overflow-x:hidden}
 .sp-tips{margin:10px auto 0;max-width:560px;padding-left:20px;line-height:1.5}
 .sp-better{margin:10px auto 0;max-width:560px;text-align:center}.sp-better .ar{font-size:1.25em;margin-top:2px}
 .sp-eng{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.sp-eng .small{margin-right:4px}
+.gq{display:grid;gap:6px}.gq-o{text-align:left;white-space:normal}.gq-ok{border-color:#2e9b57!important;background:rgba(46,155,87,.15)!important}.gq-no{border-color:#c0392b!important;background:rgba(192,57,43,.15)!important}.gq-skip{text-align:right;margin-top:6px}
+.bk-opts{display:flex;gap:6px;flex-wrap:wrap}
+.sp-task{font-size:1.05em;text-align:center;margin:8px 0 10px}.sp-words{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}.sp-wd{border:1px solid var(--line,#ccc);border-radius:16px;padding:3px 10px}.sp-wd.ok{border-color:#2e9b57;background:rgba(46,155,87,.12)}.sp-wd.no{border-color:#c0392b;background:rgba(192,57,43,.1)}.sp-hold{text-align:center;margin:10px auto 0;max-width:520px}
 .wp-alm{display:block;text-align:center;margin-top:8px;font-size:13px;font-weight:600;color:var(--accent,#b9822b)}
 .dq-alm{display:inline-block;margin-top:10px;padding:9px 14px;border-radius:999px;background:var(--accent,#b9822b);color:#fff!important;font-weight:700;text-decoration:none}
 /* Mobile: compact sticky top header with 5 tabs + More dropdown (no sideways scrolling) */
@@ -1409,6 +1412,10 @@ document.addEventListener('keydown',e=>{
 });
 
 // ---- tap a word ----
+// tashkīl level: 2 full · 1 no case endings · 0 none. The word keeps its full vowels in data-o, so tapping still shows them.
+const dropEnd=w=>w.replace(/[\u064B-\u0650\u0652]+(?=ا?[^\u0621-\u064A\u064B-\u0652]*$)/,'');
+function tapArL(t,lv){ if(lv>=2) return tapAr(t); return t.split(/(\s+)/).map(w=>{ if(!/[\u0621-\u064A]/.test(w)) return w.includes('\n')?'<br>':esc(w);
+  const v=lv===1?dropEnd(w):w.replace(/[\u064B-\u0652\u0670]/g,''); return v===w?`<span class="tw">${esc(w)}</span>`:`<span class="tw" data-o="${esc(w)}">${esc(v)}</span>`; }).join(''); }
 function tapAr(t){ return t.split(/(\s+)/).map(w=>/[\u0621-\u064A\u0660-\u0669\uFDFA0-9]/.test(w)?`<span class="tw">${esc(w)}</span>`:w.includes('\n')?'<br>':esc(w)).join(''); }
 const pop=document.createElement('div'); pop.id='wpop'; pop.setAttribute('role','dialog'); document.body.appendChild(pop);
 let popFor=null;
@@ -1426,10 +1433,41 @@ function bookLookup(raw){
 // keep the word popup inside the screen when it grows (e.g. when the add-card form opens); it scrolls if it's taller than the screen
 if(window.ResizeObserver) new ResizeObserver(()=>{ const p=document.getElementById('wpop'); if(!p||p.classList.contains('sheet')||!p.classList.contains('on')) return;
   const t=parseFloat(p.style.top)||0, h=p.offsetHeight; if(t+h>innerHeight-10) p.style.top=Math.max(10,innerHeight-h-10)+'px'; }).observe(document.getElementById('wpop')||document.body);
+
+// "Guess first": pick the meaning from four before it is shown (the most effective kind of gloss in the research)
+function guessPop(el,wt){
+  const r=bookLookup(wt)||lookupWord(wt); if(!r||!r.entries||!r.entries.length) return false;
+  const right=r.entries[0].e, rk=right.toLowerCase().split(/[,;(]/)[0].trim();
+  const pool=[]; const add=m=>{ if(!m) return; const k=String(m).toLowerCase().split(/[,;(]/)[0].trim(); if(k&&k!==rk&&!pool.some(p=>p.k===k)) pool.push({m:String(m),k}); };
+  const G=curGloss&&typeof curGloss==='object'?Object.values(curGloss):[];
+  for(let n=0;n<60&&pool.length<12&&G.length;n++){ const x=G[Math.floor(Math.random()*G.length)]; add(Array.isArray(x)?x[0]:x&&x.e); }
+  const A=allEntries(); for(let n=0;n<60&&pool.length<12;n++){ const x=A[Math.floor(Math.random()*A.length)]; add(x&&x.e); }
+  if(pool.length<3) return false;
+  const opts=[right,...pool.sort(()=>Math.random()-.5).slice(0,3).map(p=>p.m)].sort(()=>Math.random()-.5);
+  closePop(); popFor=el; el.classList.add('tw-on');
+  pop.innerHTML=`<div class="wp-w ar">${esc(wt.replace(/[،.:!؟?«»]/g,''))}</div><div class="wp-rl" style="margin:6px 0">What does it mean here?</div>
+    <div class="gq">${opts.map((o,i)=>`<button class="ghost gq-o" data-i="${i}">${esc(o.length>60?o.slice(0,58)+'…':o)}</button>`).join('')}</div>
+    <div class="gq-skip"><button class="ghost small" id="gqSkip">Just show me</button></div>`;
+  const reveal=()=>{ el._guessed=1; popFor=null; el.classList.remove('tw-on'); showWord(el); };
+  pop.querySelectorAll('.gq-o').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const ok=opts[+b.dataset.i]===right;
+    S.guessStats=S.guessStats||{n:0,ok:0}; S.guessStats.n++; if(ok) S.guessStats.ok++; save();
+    b.classList.add(ok?'gq-ok':'gq-no'); if(!ok) pop.querySelectorAll('.gq-o').forEach(x=>{ if(opts[+x.dataset.i]===right) x.classList.add('gq-ok'); });
+    setTimeout(reveal,ok?500:1100); });
+  $('#gqSkip').onclick=e=>{ e.stopPropagation(); reveal(); };
+  pop.classList.add('on');
+  const b=el.getBoundingClientRect(), W=innerWidth;
+  if(W<600){ pop.style.left='';pop.style.top=''; pop.classList.add('sheet'); }
+  else { pop.classList.remove('sheet'); const pw=Math.min(340,W-24); pop.style.width=pw+'px';
+    let x=b.left+b.width/2-pw/2; x=Math.max(12,Math.min(W-pw-12,x)); pop.style.left=x+'px';
+    const below=b.bottom+10, h=pop.offsetHeight; pop.style.top=(below+h>innerHeight-10? Math.max(10,b.top-h-10):below)+'px'; }
+  return true;
+}
 function showWord(el){
   if(popFor===el){ closePop(); return; }
   closePop(); popFor=el; el.classList.add('tw-on');
-  const r=bookLookup(el.textContent)||lookupWord(el.textContent), word=r?r.word:el.textContent;
+  const wt=el.dataset.o||el.textContent;
+  if(S.guessGl&&!el._guessed&&(el.closest('.bk-read')||(document.querySelector('#qPlay')&&el.closest('#app')))&&guessPop(el,wt)) return;
+  const r=bookLookup(wt)||lookupWord(wt), word=r?r.word:wt;
   const parts=r?r.parts:[], fem=parts.some(p=>/feminine/.test(p[1]));
   const exact=r&&!parts.length&&!r.loose;
   const seenE=new Set(), ents=(r?r.entries:[]).filter(e=>{const k=e.e.toLowerCase(); if(seenE.has(k)) return false; seenE.add(k); return true;}).slice(0,3);
@@ -1963,7 +2001,7 @@ function newBookForm(){
   const id='mine-'+Date.now(); saveBook({type:'arabic-book',v:1,id,title:{ar:'',en:t},author:'',chapters:[],gloss:{},mine:1}); bk.book=id; renderBooks();
 }
 function renderBooks(){
-  const app=$('#app'), T=t=>bk.tash?t:stripT(t);
+  const app=$('#app'), LV=[2,1,0].includes(S.bkTl)?S.bkTl:2, tapBk=t=>tapArL(t,LV);
   const head=bk.h?hadithHead():`<div class="pagehead grain g1"><i class="bgl">كتب</i><span class="otag">My books</span><div class="ph-ar">مَكْتَبَتِي</div><div class="ph-en">Read your books — tap any word for its meaning and root</div></div>${readTabs('b')}`;
   const books=Object.values(S.books).filter(b=>!['jawami-akhbar','tafsir-saadi','umdat-ahkam'].includes(b.id));  // these open from the Ḥadīth and Qurʾān tabs
   if(bk.book&&!S.books[bk.book]) bk.book=null;
@@ -2000,16 +2038,17 @@ function renderBooks(){
   if(!c){ bk.ch=null; return renderBooks(); }
   curGloss=b.gloss||{}; if(S.bookPos[b.id]!==c.id){ S.bookPos[b.id]=c.id; save(); }
   const prev=b.chapters[i-1], next=b.chapters[i+1];
-  app.innerHTML=head+`<section class="panel bk-read"><div class="bk-top"><button class="ghost" id="bkBack">← ${esc(b.title.en)}</button><button class="pill ${bk.tash?'on':''}" id="bkT">${bk.tash?'✓ ':''}Tashkīl</button></div>
-    <div class="bk-h ar">${tapAr(T(c.title))}</div>
-    <div class="bk-text ar" dir="rtl">${c.blocks.map(x=>x.h?`<h3 class="ar">${tapAr(T(x.h))}</h3>`:x.l?`<p class="ln">${tapAr(T(x.l))}</p>`:x.v?`<p class="vs"><span>${tapAr(T(x.v[0]))}</span><span>${tapAr(T(x.v[1]))}</span></p>`:x.s?`<p class="src">${tapAr(T(x.s))}</p>`:`<p>${tapAr(T(x.p))}</p>`).join('')}</div>
-    ${c.notes&&c.notes.length?`<div class="bk-notes"><div class="wp-rl">Notes from the book</div>${c.notes.map(n=>`<div class="ar" dir="rtl"><b>${tapAr(T(n[0]))}</b>: ${tapAr(T(n[1]))}</div>`).join('')}</div>`:''}
+  app.innerHTML=head+`<section class="panel bk-read"><div class="bk-top"><button class="ghost" id="bkBack">← ${esc(b.title.en)}</button><span class="bk-opts"><button class="pill ${LV<2?'on':''}" id="bkT" title="Change how much tashkīl is shown — tap any word to see it fully vowelled">Tashkīl: ${['none','no endings','full'][LV]}</button><button class="pill ${S.guessGl?'on':''}" id="bkG" title="Guess the meaning before it is shown">${S.guessGl?'✓ ':''}Guess first</button></span></div>
+    <div class="bk-h ar">${tapBk((c.title))}</div>
+    <div class="bk-text ar" dir="rtl">${c.blocks.map(x=>x.h?`<h3 class="ar">${tapBk((x.h))}</h3>`:x.l?`<p class="ln">${tapBk((x.l))}</p>`:x.v?`<p class="vs"><span>${tapBk((x.v[0]))}</span><span>${tapBk((x.v[1]))}</span></p>`:x.s?`<p class="src">${tapBk((x.s))}</p>`:`<p>${tapBk((x.p))}</p>`).join('')}</div>
+    ${c.notes&&c.notes.length?`<div class="bk-notes"><div class="wp-rl">Notes from the book</div>${c.notes.map(n=>`<div class="ar" dir="rtl"><b>${tapBk((n[0]))}</b>: ${tapBk((n[1]))}</div>`).join('')}</div>`:''}
     <p class="muted small">Tap any word for its meaning, root and form. To translate several words together, tap the first word → <b>Translate a phrase</b> → tap the last word (or drag across the words with the mouse).</p>
     <div class="rpt-b">${prev?`<button class="ghost" id="bkP">‹ Previous</button>`:''}<span style="flex:1"></span>${next?`<button class="cta" id="bkN">Next chapter ›</button>`:''}</div></section>`;
   hadithSwitch();
   if(bk.q){ $('#bkBack').textContent='← Back to the sūrah'; $('#bkBack').onclick=()=>{ bk.q=null; bk.book=null; bk.ch=null; rc.tab='q'; renderReading(); scrollTo(0,0); }; } else
   $('#bkBack').onclick=()=>{ bk.ch=null; renderBooks(); };
-  $('#bkT').onclick=()=>{ bk.tash=!bk.tash; const y=scrollY; renderBooks(); scrollTo(0,y); };
+  $('#bkT').onclick=()=>{ S.bkTl=(LV+2)%3; save(); const y=scrollY; renderBooks(); scrollTo(0,y); };
+  $('#bkG').onclick=()=>{ S.guessGl=!S.guessGl; save(); const y=scrollY; renderBooks(); scrollTo(0,y); };
   if(prev) $('#bkP').onclick=()=>{ bk.ch=prev.id; renderBooks(); scrollTo(0,0); };
   if(next) $('#bkN').onclick=()=>{ bk.ch=next.id; renderBooks(); scrollTo(0,0); };
 }
@@ -2264,9 +2303,9 @@ go('home');
 <script src="features.js?v=1797500088"></script>
 <script src="roots.js?v=202612051105"></script>
 <script src="dictionary.js?v=1796749817"></script>
-<script src="speak.js?v=1797415956"></script>
+<script src="speak.js?v=1797584975"></script>
 <script src="listening.js?v=1796514527"></script>
 <script type="module" src="account.js?v=1797326357"></script>
-<script type="module" src="ai.js?v=1797415956"></script>
+<script type="module" src="ai.js?v=1797584975"></script>
 </body>
 </html>

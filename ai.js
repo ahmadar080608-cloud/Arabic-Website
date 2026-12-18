@@ -221,6 +221,14 @@ async function talk(topic, lv) {
 // ---------- speaking: Gemini listens to the student's recording ----------
 // audio: base64 WAV (16 kHz mono). target: the Arabic the student was meant to say (empty when answering freely).
 function hearPrompt(target, mode, en) {
+  if (mode === "task") return `You are a patient Arabic teacher listening to a UK student of Modern Standard / Qur'anic Arabic doing a speaking task.
+TASK: """${en || ""}"""
+
+1. "heard": write EXACTLY what the student said in Arabic script, with the tashkīl you actually heard. Do NOT correct mistakes. If there is no speech or it is not Arabic, give "".
+2. "tips": up to 3 short, kind tips in English on the most important mistakes (grammar, word choice, case endings, sounds), naming the word; mention if they did not do the task. If it was good, one line of praise.
+3. "better": the student's answer rewritten as correct, natural, fully vowelled fuṣḥā (keep their ideas, a little richer if natural).
+
+Return ONLY JSON: {"heard":"…","tips":["…"],"better":"…"}`;
   const task = mode === "ask"
     ? `The student was asked: """${target}""" (${en || ""}) and answered out loud. Check the Arabic of the answer.`
     : target ? `The student was trying to say: """${target}"""${en ? ` (${en})` : ""}.` : "The student spoke freely.";

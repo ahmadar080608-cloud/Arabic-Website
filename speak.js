@@ -49,7 +49,7 @@ function spPool(){
   return [];
 }
 function spNew(){
-  spk.result=null; spk.heard=''; spk.alts=[]; spk.showAns=false; spk.tips=null; spk.better=''; spk.by=''; spk.status=''; spRecClear();
+  spk.result=null; spk.heard=''; spk.alts=[]; spk.showAns=false; spk.tips=null; spk.better=''; spk.by=''; spk.status=''; spRecClear(); spk.tries=0; spk.fixShown=false;
   if(spk.mode==='ask'){ const q=SP_QUESTIONS[Math.floor(Math.random()*SP_QUESTIONS.length)]; spk.item={ar:q[0],en:q[1],model:q[2]}; return; }
   spk.recent=spk.recent||[];
   let it=null;
@@ -157,16 +157,73 @@ function spHint(dlg){
   if(spEngine()==='browser') return SR?(spk.listening?'Listening… speak now':dlg?'Tap the microphone and say your line':'Tap the microphone and speak'):'This browser can’t recognise speech live — choose another listener below.';
   return dlg?'Tap the microphone, say your line, then tap ■':'Tap the microphone, speak, then tap ■';
 }
+// first try under 80%: show which words were wrong, but hold back the fix so the learner corrects themselves first
+function spHold(){ return !!(spk.result&&spk.result.pct<80&&spk.tries===1&&!spk.fixShown); }
 function spExtras(){
   const by={gemini:'Heard by Gemini'+(spk.secs?` · ${spk.secs} s`:''),device:'Heard on this device (Whisper)','device-quran':'Heard on this device (Whisper, Qurʾān model)'}[spk.by]||'';
+  if(spHold()) return `<div class="sp-hold small">Not quite — the red words need fixing. Have another go before you see the correction.<div class="rpt-b" style="justify-content:center;margin-top:6px"><button class="ghost" id="spFix">Show the fix</button></div></div>${spk.recURL&&!spk.recOn?`<audio controls src="${spk.recURL}" class="sp-audio"></audio>`:''}`;
   return `${spk.tips&&spk.tips.length?`<ul class="sp-tips small">${spk.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${spk.better?`<div class="sp-better"><span class="small muted">A correct way to say it</span><div class="ar" dir="rtl">${tapAr(spk.better)}</div></div>`:''}${spk.recURL&&!spk.recOn?`<audio controls src="${spk.recURL}" class="sp-audio"></audio>`:''}${by?`<p class="small muted" style="text-align:center;margin:4px 0 0">${by}</p>`:''}`;
 }
 function spEngRow(){ return `<div class="sp-eng"><span class="small muted">Listener</span>${Object.entries(SP_ENG).map(([k,l])=>`<button class="pill ${spEngine()===k?'on':''}" data-speng="${k}">${l}</button>`).join('')}</div>`; }
 function spBindEng(){ document.querySelectorAll('[data-speng]').forEach(b=>b.onclick=()=>{ S.spEng=b.dataset.speng; save(); spk.status=''; renderSpeak(); }); }
+
+// ---- 🎯 Speaking tasks: a goal and target words, spoken freely; Gemini checks it and gives a better version ----
+const TASKS=[
+  'Describe what you did yesterday, from fajr until you slept, in 4–5 sentences.',
+  'Retell the story of a prophet you know (for example Yūsuf, Mūsā or Ibrāhīm, ʿalayhim al-salām) in 5 sentences.',
+  'Explain to a friend why seeking knowledge is important, in 4 sentences.',
+  'Describe your family: who they are, what they do and what you love about them, in 4–5 sentences.',
+  'Describe your local masjid and what happens there in a week, in 4–5 sentences.',
+  'Tell me about a book you have read: what it is about and what you learned, in 4 sentences.',
+  'Describe your plans for next week and why, using the future tense (سَـ / سَوْفَ), in 4–5 sentences.',
+  'Give advice to a new student of Arabic: what to do every day, using commands, in 4 sentences.',
+  'Describe a journey you made: where you went, how, with whom and what happened, in 5 sentences.',
+  'Explain how you prepare for and pray ṣalāh, step by step, in 5 sentences.'
+];
+function taskNew(){
+  const pool=Object.values(S.mine||{}).concat(CARDS.filter(c=>c.cat!=='Common Phrases'&&!/phrase/i.test(c.cat||''))).filter(c=>c.ar&&!/\s/.test(c.ar.split(/\s*\/\s*/)[0].trim()));
+  const studied=pool.filter(c=>(S.r||{})[c.id]), src=studied.length>=8?studied:pool;
+  const words=[], seen=new Set();
+  for(let n=0;n<200&&words.length<4;n++){ const c=src[Math.floor(Math.random()*src.length)]; if(!c) break; const ar=c.ar.split(/\s*\/\s*/)[0].trim(); if(seen.has(ar)) continue; seen.add(ar); words.push({ar,en:c.en}); }
+  let t; do{ t=TASKS[Math.floor(Math.random()*TASKS.length)]; }while(spk.task&&t===spk.task.en&&TASKS.length>1);
+  spk.task={en:t,words,used:null};
+  spk.item={ar:'',en:`${t} Try to use: ${words.map(w=>w.ar+' ('+w.en+')').join(', ')}`};
+  spk.heard=''; spk.tips=null; spk.better=''; spk.by=''; spk.status=''; spk.result=null; spk.tries=0; spk.fixShown=false; spRecClear();
+}
+const tNorm=w=>(w||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[،.:!؟?«»]/g,'');
+function taskUsed(ar,heard){
+  let core=tNorm(ar).replace(/^ال/,'').replace(/[هاي]$/,''); if(core.length<2) core=tNorm(ar);
+  return heard.split(/\s+/).some(h=>{ const x=tNorm(h).replace(/^(وال|فال|بال|لل|ال|و|ف|ب|ل)/,''); return x.includes(core)||(core.length>=3&&x.length>=3&&core.includes(x)); });
+}
+function renderTask(head,tabs){
+  if(!spk.task) taskNew();
+  const T=spk.task, U=T.used;
+  $('#app').innerHTML=head+tabs+`<section class="panel sp">
+    <div class="qz-top"><span class="muted small">Speaking task</span><span class="muted small">${spk.score.n} attempts</span></div>
+    <p class="sp-task">${esc(T.en)}</p>
+    <div class="sp-words"><span class="small muted">Use these words</span>${T.words.map((w,i)=>`<span class="sp-wd ${U?(U[i]?'ok':'no'):''}"><b class="ar">${esc(w.ar)}</b> <span class="small">${esc(w.en)}</span>${U?(U[i]?' ✓':' ✗'):''}</span>`).join('')}</div>
+    <div class="sp-mic-row"><button class="sp-mic ${spk.listening?'on':''}" id="spMic" title="Tap and speak">${spk.listening?'■':'🎤'}</button></div>
+    <p class="sp-heard" id="spHeard" dir="rtl">${esc(spk.heard)||`<span class="muted small" dir="ltr">${esc(spk.status||(spEngine()==='browser'?'Tap the microphone and speak':'Tap the microphone, speak for as long as you need, then tap ■'))}</span>`}</p>
+    ${U?`<p class="small muted" style="text-align:center">You used ${U.filter(Boolean).length} of ${U.length} target words.</p>`:''}
+    ${spExtras()}
+    <div class="sp-btns"><button class="ghost" id="tkNew">↻ Another task</button><span style="flex:1"></span>${spk.heard?`<button class="cta" id="tkAgain">Try it again</button>`:''}</div>
+  </section>
+  <section class="panel">${spEngRow()}</section>
+  <section class="panel"><div class="panel-h"><h2>How to use it</h2></div><ul class="ir-key small">
+    <li>Plan for a few seconds, then speak in full sentences — it doesn’t have to be perfect.</li>
+    <li>Read Gemini’s better version out loud, then do the same task again: repeating a task is what builds fluency.</li>
+    <li>Free tasks need Gemini for the tips and the better version; Whisper only writes down what you said.</li></ul></section>`;
+  spBindTabs(); spBindEng();
+  $('#spMic').onclick=spListen;
+  $('#tkNew').onclick=()=>{ taskNew(); renderSpeak(); };
+  if($('#tkAgain')) $('#tkAgain').onclick=()=>{ spk.heard=''; spk.tips=null; spk.better=''; spk.by=''; spk.status=''; T.used=null; renderSpeak(); };
+}
 function spGrade(){
+  if(spk.mode==='task'){ if(spk.heard&&spk.task){ spk.task.used=spk.task.words.map(w=>taskUsed(w.ar,spk.heard)); spk.score.n++; S.spScore=spk.score; save(); } return; }
   if(!spk.heard||spk.mode==='ask'){ if(spk.heard&&spk.mode==='ask'){ spk.score.n++; S.spScore=spk.score; save(); } return; }
   const target=spk.item.ar; let best=spCompare(target,spk.heard);
   (spk.alts||[]).forEach(a=>{ const c=spCompare(target,a); if(c.pct>best.pct){ best=c; spk.heard=a; } });
+  spk.tries=(spk.tries||0)+1;
   spk.result=best; spk.score.n++; if(best.pct>=80) spk.score.good++; S.spScore=spk.score; save(); logReview(best.pct>=80);
 }
 // ---- record yourself (works in every browser with a microphone) ----
@@ -184,7 +241,7 @@ async function spRecord(){
 function spPlayModel(){ const it=spk.item; if(!it) return;
   if(it.aud){ new Audio(it.aud).play().catch(()=>TTS.say(it.ar)); } else TTS.say(spk.mode==='ask'&&spk.showAns?it.model:it.ar); }
 
-function spBindTabs(){ document.querySelectorAll('[data-spm]').forEach(b=>b.onclick=()=>{ TTS.stop&&TTS.stop(); if(typeof lsStop==='function') lsStop(); spk.mode=b.dataset.spm; S.spMode=spk.mode; if(spk.mode!=='read'&&spk.src==='quran') spk.src='phrases'; S.spSrc=spk.src; save(); spk.item=null; spk.dlg=null; spk.result=null; spk.heard=''; renderSpeak(); }); }
+function spBindTabs(){ document.querySelectorAll('[data-spm]').forEach(b=>b.onclick=()=>{ TTS.stop&&TTS.stop(); if(typeof lsStop==='function') lsStop(); spk.mode=b.dataset.spm; S.spMode=spk.mode; if(spk.mode!=='read'&&spk.src==='quran') spk.src='phrases'; S.spSrc=spk.src; save(); spk.item=null; spk.dlg=null; spk.result=null; spk.tries=0; spk.fixShown=false; spk.heard=''; renderSpeak(); }); }
 function renderSpeak(){
   { const _D=(spk.mode==='dlg'&&spk.dlg&&typeof dlgFind==='function')?dlgFind(spk.dlg.id):null; curGloss=(_D&&_D.g&&Object.keys(_D.g).length)?_D.g:null; }
   if(!spk.item&&spk.mode!=='dlg'&&spk.mode!=='listen') spNew();
@@ -192,19 +249,20 @@ function renderSpeak(){
   const head=`<div class="pagehead grain g2"><i class="bgl">كلام</i><span class="otag">Speaking &amp; Listening</span><div class="ph-ar">${spk.mode==='listen'?'اسْتَمِعْ وَافْهَمْ':'تَكَلَّمْ بِالْعَرَبِيَّةِ'}</div><div class="ph-en">${spk.mode==='listen'?'Someone speaks — you answer questions about it':'Say it out loud — the site listens and checks every word'}</div></div>`;
   const M=(k,l)=>`<button class="${spk.mode===k?'on':''}" data-spm="${k}">${l}</button>`;
   const Sx=(k,l)=>`<button class="pill ${spk.src===k?'on':''}" data-sps="${k}">${l}</button>`;
-  const hide=spk.mode==='say'&&!R&&!spk.showAns;   // in “Say it in Arabic” the Arabic stays hidden until you’ve tried
+  const hide=spk.mode==='say'&&(!R||spHold())&&!spk.showAns;   // in “Say it in Arabic” the Arabic stays hidden until you’ve tried
   let prompt;
   if(!it) prompt=`<p class="muted">Nothing to practise here yet — choose another set.</p>`;
   else if(spk.mode==='ask') prompt=`<div class="sp-p ar">${tapAr(it.ar)}</div><div class="muted sp-en">${esc(it.en)}</div><p class="muted small sp-tip">Answer out loud in a full sentence. ${spk.showAns?`Model answer: <span class="ar sp-model">${esc(it.model)}</span>`:'<button class="ghost small" id="spModel">Show a model answer</button>'}</p>`;
   else if(spk.mode==='say') prompt=`<div class="sp-en big">${esc(it.en)}</div><div class="sp-p ar ${hide?'sp-hide':''}">${hide?'••• say it in Arabic •••':tapAr(it.ar)}</div>`;
   else prompt=`<div class="sp-p ar">${tapAr(it.ar)}</div><div class="muted sp-en">${esc(it.en)}</div>`;
-  const marks=R?`<div class="sp-res ar" dir="rtl">${R.T.map((w,i)=>`<span class="sp-${R.marks[i]}">${esc(w)}</span>`).join(' ')}</div>
+  const marks=R?`<div class="sp-res ar" dir="rtl">${R.T.map((w,i)=>`<span class="sp-${R.marks[i]}">${spHold()&&spk.mode==='say'&&R.marks[i]!=='ok'?'＿＿＿':esc(w)}</span>`).join(' ')}</div>
     <div class="sp-score ${R.pct>=80?'ok':R.pct>=50?'mid':'no'}">${R.pct}%</div>
     <p class="small muted" style="text-align:center">${R.pct>=90?'Excellent — mā shāʾ Allāh!':R.pct>=80?'Very good. Listen once more and repeat it.':R.pct>=50?'Getting there — listen to the red words and try again.':'Listen to it first, then say it slowly, word by word.'}
      <br><span class="sp-ok">green</span> = said · <span class="sp-near">orange</span> = nearly · <span class="sp-miss">red</span> = missed</p>`:'';
-  const tabs=`<div class="rtabs">${M('say','Say it in Arabic')}${M('read','Read aloud')}${M('ask','Answer questions')}${M('dlg','Dialogues')}${M('listen','👂 Listening')}</div>`;
+  const tabs=`<div class="rtabs">${M('say','Say it in Arabic')}${M('read','Read aloud')}${M('ask','Answer questions')}${M('task','🎯 Tasks')}${M('dlg','Dialogues')}${M('listen','👂 Listening')}</div>`;
   if(spk.mode==='dlg') return renderDialogue(head,tabs);
   if(spk.mode==='listen') return renderListen(head,tabs);
+  if(spk.mode==='task') return renderTask(head,tabs);
   $('#app').innerHTML=head+tabs+`
   ${spk.mode!=='ask'?`<section class="panel sp-set"><label class="small muted">Practise with</label><div>${Sx('phrases','Everyday phrases')}${Sx('sentences','Sentences (endless)')}${Sx('mine','Words I’ve studied')}${spk.mode==='read'?Sx('quran','Short āyāt'):''}</div></section>`:''}
   <section class="panel sp">
@@ -215,7 +273,7 @@ function renderSpeak(){
     ${marks}${spExtras()}
     <div class="sp-btns">
       ${it?`<button class="ghost" id="spHear">🔊 ${spk.mode==='ask'?'Hear the question':'Hear it'}</button>`:''}
-      ${spk.mode==='say'&&!R&&!spk.showAns&&it?`<button class="ghost" id="spReveal">Show the Arabic</button>`:''}
+      ${spk.mode==='say'&&(!R||spHold())&&!spk.showAns&&it?`<button class="ghost" id="spReveal">Show the Arabic</button>`:''}
       <span style="flex:1"></span>
       ${R&&R.pct<80?`<button class="ghost" id="spAgain">Try again</button>`:''}
       <button class="cta" id="spNext">Next ›</button>
@@ -230,6 +288,7 @@ function renderSpeak(){
   spBindTabs();
   document.querySelectorAll('[data-sps]').forEach(b=>b.onclick=()=>{ spk.src=b.dataset.sps; S.spSrc=spk.src; save(); spk.item=null; renderSpeak(); });
   $('#spMic').onclick=spListen; spBindEng();
+  if($('#spFix')) $('#spFix').onclick=()=>{ spk.fixShown=true; renderSpeak(); };
   $('#spNext').onclick=()=>{ spNew(); renderSpeak(); };
   if($('#spHear')) $('#spHear').onclick=spPlayModel;
   if($('#spReveal')) $('#spReveal').onclick=()=>{ spk.showAns=true; renderSpeak(); };
@@ -317,11 +376,11 @@ const DIALOGUES=[
 const dlgAll=()=>DIALOGUES.concat(S.myDlg||[]);
 const dlgFind=id=>dlgAll().find(d=>d.id===id);
 const DLG_IDEAS=['buying a new phone','at the airport','Eid morning','a visit to the dentist','planning a trip to Makkah for ʿUmrah','at the library','renting a flat','a football match with friends','helping in the masjid kitchen','meeting a new student at the academy','at the barber','asking a shaykh about a book to read','shopping at the market','a phone call with a cousin','at the doctor’s','Ramadan iftar at home','getting lost in a new city','at the bank','a job interview','cooking with your mother'];
-function dlgStart(id){ spk.dlg={id, i:0, me:spk.dlgMe||'b', res:{}, hide:!!S.dlgHide}; spk.heard=''; spk.result=null; dlgStep(); }
+function dlgStart(id){ spk.dlg={id, i:0, me:spk.dlgMe||'b', res:{}, hide:!!S.dlgHide}; spk.heard=''; spk.result=null; spk.tries=0; spk.fixShown=false; dlgStep(); }
 // advance: say the other person's lines aloud until it is your turn (or the end)
 function dlgStep(){
   const g=spk.dlg, D=dlgFind(g.id), L=D.l[g.i];
-  spk.heard=''; spk.result=null; spk.alts=[];
+  spk.heard=''; spk.result=null; spk.tries=0; spk.fixShown=false; spk.alts=[];
   if(!L){ spk.item=null; renderSpeak(); return; }
   spk.item={ar:L[1],en:L[2]};
   renderSpeak();
@@ -368,7 +427,7 @@ function renderDialogue(head,tabs){
     <div class="dl-title"><span class="ar">${esc(D.ar)}</span> · ${esc(D.en)}</div>
     <div class="dl-chat">${D.l.slice(0,g.i).map(bubble).join('')}
     ${cur?(mine?`<div class="dl-row me now"><div class="dl-who small muted">You — your turn</div><div class="dl-b">
-        ${R?`<div class="ar dl-ar" dir="rtl">${R.T.map((w,i)=>`<span class="sp-${R.marks[i]}">${esc(w)}</span>`).join(' ')}</div>`:(g.hide&&!spk.showAns?`<div class="dl-hidden">Say: <b>${esc(cur[2])}</b></div>`:`<div class="ar dl-ar" dir="rtl">${tapAr(cur[1])}</div>`)}
+        ${R?`<div class="ar dl-ar" dir="rtl">${R.T.map((w,i)=>`<span class="sp-${R.marks[i]}">${spHold()&&spk.mode==='say'&&R.marks[i]!=='ok'?'＿＿＿':esc(w)}</span>`).join(' ')}</div>`:(g.hide&&!spk.showAns?`<div class="dl-hidden">Say: <b>${esc(cur[2])}</b></div>`:`<div class="ar dl-ar" dir="rtl">${tapAr(cur[1])}</div>`)}
         ${!(g.hide&&!spk.showAns&&!R)?`<div class="small muted">${esc(cur[2])}</div>`:''}</div></div>`
       :`<div class="dl-row them now"><div class="dl-who small muted">${esc(who(cur[0]))}</div><div class="dl-b"><div class="ar dl-ar" dir="rtl">${tapAr(cur[1])}</div><div class="small muted">${esc(cur[2])}</div><button class="dl-say" data-say="${g.i}" title="Listen again">🔊</button></div></div>`):''}
     </div>
@@ -387,6 +446,7 @@ function renderDialogue(head,tabs){
   $('#dlSwap').onclick=()=>{ spk.dlgMe=g.me==='a'?'b':'a'; dlgStart(D.id); };
   document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>TTS.say(D.l[+b.dataset.say][1]));
   if($('#spMic')) $('#spMic').onclick=spListen;
+  if($('#spFix')) $('#spFix').onclick=()=>{ spk.fixShown=true; renderSpeak(); };
   if($('#dlHear')) $('#dlHear').onclick=()=>TTS.say(cur[1]);
   if($('#dlShow')) $('#dlShow').onclick=()=>{ spk.showAns=true; renderSpeak(); };
   if($('#spAgain')) $('#spAgain').onclick=()=>{ spk.result=null; spk.heard=''; spk.tips=null; spk.better=''; spk.status=''; renderSpeak(); };
