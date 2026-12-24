@@ -1,0 +1,28 @@
+أَذْكُرْكُمْ|I will remember you|ذ ك ر|verb · present · I · jussive + ـكُمْ
+فَاذْكُرُونِي|so remember Me|ذ ك ر|فَ + verb · command · you (pl) + ـنِي
+إِنَابَةً|in turning (to Him)|ن و ب|maṣdar · form IV
+رُجُوعًا|returning|ر ج ع|maṣdar
+الْقَلَائِدَ|the garlands|ق ل د|noun · plural
+وَالْقَلَائِدَ|and the garlands|ق ل د|وَ + noun · plural
+الْقَلْبِيُّ|of the heart|ق ل ب|adjective
+وَاللِّسَانِيُّ|and of the tongue|ل س ن|وَ + adjective
+تَنْسَ|forget|ن س ي|verb · present · jussive
+ذَاكِرٌ|remembering|ذ ك ر|active participle
+عِبَادَتِكَ|worshipping You|ع ب د|noun + ـكَ
+قَاعِدَتَيْنِ|two foundations|ق ع د|noun · dual
+قِوَامًا|a support|ق و م|noun
+لَأُحِبُّكَ|I love you|ح ب ب|لَ + verb · present · I · form IV + ـكَ
+لِزِيَادَتِهِ|for His increasing|ز ي د|لِ + maṣdar + ـهِ
+مَحَابِّهِ|what He loves|ح ب ب|noun · plural + ـهِ
+يَتَقَدَّسُ|is holy above|ق د س|verb · present · form V
+تُرْجَعُونَ|you will be returned|ر ج ع|verb · present · passive · you (pl)
+سَاعِدْنِي|help me|س ع د|verb · command · form III + ـنِي
+شَكَرَهُ|thanked Him|ش ك ر|verb · past + ـهُ
+وَأُرْسِلَتِ|and were sent|ر س ل|وَ + verb · past · passive · form IV
+وَأُنْزِلَتِ|and were sent down|ن ز ل|وَ + verb · past · passive · form IV
+وَيُشْكَرُ|and He is thanked|ش ك ر|وَ + verb · present · passive
+يُذْكَرُ|He is remembered|ذ ك ر|verb · present · passive
+يُذْكَرَ|He is remembered|ذ ك ر|verb · present · passive · subjunctive
+يُشْكَرَ|He is thanked|ش ك ر|verb · present · passive · subjunctive
+يُكْفَرُ|is denied|ك ف ر|verb · present · passive
+يُنْسَى|is forgotten|ن س ي|verb · present · passive
