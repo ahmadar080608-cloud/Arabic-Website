@@ -1,0 +1,110 @@
+أَحَبَّهَا|loved it|ح ب ب|verb · past · form IV + ـهَا
+أَخَذُوهُ|they took it|أ خ ذ|verb · past · they + ـهُ
+أَشْنَعُهُ|the ugliest of it|ش ن ع|elative + ـهُ
+أَقْبَحُهُ|the ugliest of it|ق ب ح|elative + ـهُ
+أَغْرَاضِ|the aims (of)|غ ر ض|noun · plural
+أَوْرَثَهُمْ|gave them as a result|و ر ث|verb · past · form IV + ـهُمْ
+إِخْلَادٍ|clinging|خ ل د|maṣdar · form IV
+بِإِخْلَادِهِ|by his clinging|خ ل د|بِ + maṣdar · form IV + ـهِ
+إِلْزَامِهِ|what he makes binding|ل ز م|maṣdar · form IV + ـهِ
+وَإِلْزَامِهِ|and what he makes binding|ل ز م|وَ + maṣdar · form IV + ـهِ
+اسْتَحَبَّهَا|preferred it|ح ب ب|verb · past · form X + ـهَا
+وَاسْتَحَبَّهَا|and preferred it|ح ب ب|وَ + verb · past · form X + ـهَا
+افْتَرَسَهُ|seized him as prey|ف ر س|verb · past · form VIII + ـهُ
+وَافْتَرَسَهُ|and seized him as prey|ف ر س|وَ + verb · past · form VIII + ـهُ
+اقْتَرَنَا|the two come together|ق ر ن|verb · past · dual · form VIII
+التَّمْثِيلُ|the comparison|م ث ل|maṣdar · form II
+الرِّيَاسَاتِ|positions of leadership|ر أ س|noun · plural
+لِلرِّيَاسَةِ|for leadership|ر أ س|لِ + noun
+اللَّاهِثِ|panting|ل ه ث|active participle
+الْأَشْرَفِ|the nobler|ش ر ف|elative
+الْكَلَالِ|weariness|ك ل ل|noun
+الْمُرْتَكِبِ|who commits|ر ك ب|active participle · form VIII
+بِأَبْنَاءِ|with the sons (of)|ب ن و|بِ + noun · plural
+بِالطَّرْدِ|by chasing away|ط ر د|بِ + maṣdar
+بِالْجُمْلَةِ|completely|ج م ل|بِ + noun
+بِالْكَلْبِ|to the dog|ك ل ب|بِ + noun
+بِتَحْرِيمِهِ|of its being forbidden|ح ر م|بِ + maṣdar · form II + ـهِ
+بِشُعُورِهِ|by his feeling|ش ع ر|بِ + maṣdar + ـهِ
+بِلَهْثِ|with the panting (of)|ل ه ث|بِ + maṣdar
+بِمُخَالَفَةِ|by opposing|خ ل ف|بِ + maṣdar · form III
+تَتْرُكْهُ|leave him|ت ر ك|verb · present · jussive + ـهُ
+تَرَكْتَهُ|you leave him|ت ر ك|verb · past · you + ـهُ
+تَعَاسَتِهِ|his misery|ت ع س|noun + ـهِ
+تَنْسَلِخُ|sheds|س ل خ|verb · present · form VII
+يَنْسَلِخْ|have shed|س ل خ|verb · present · form VII · jussive
+جَزَعَهُ|his anguish|ج ز ع|maṣdar + ـهُ
+وَجَزَعَهُ|and his anguish|ج ز ع|وَ + maṣdar + ـهُ
+جِلْدِهَا|its skin|ج ل د|noun + ـهَا
+خَيَالِهِ|his imagination|خ ي ل|noun + ـهِ
+دَرَسُوا|they studied|د ر س|verb · past · they
+ذَوْقِهِ|his taste|ذ و ق|noun + ـهِ
+وَذَوْقِهِ|and his taste|ذ و ق|وَ + noun + ـهِ
+رَسَخَ|were firm|ر س خ|verb · past
+شَقَائِهِ|his wretchedness|ش ق و|noun + ـهِ
+طَرَدْتَهُ|you chase it away|ط ر د|verb · past · you + ـهُ
+عَلَاقَةَ|connection|ع ل ق|noun
+عَمْدًا|deliberately|ع م د|maṣdar
+فَأَخْلَدُوا|and stayed for good|خ ل د|فَ + verb · past · they · form IV
+فَاللَّهْثُ|so the panting|ل ه ث|فَ + maṣdar
+كَلَهْثِ|like the panting (of)|ل ه ث|كَ + maṣdar
+لَهْثَهُ|his panting|ل ه ث|maṣdar + ـهُ
+لَهَثَ|it pants|ل ه ث|verb · past
+لَهْثَانُ|panting|ل ه ث|adjective
+يَلْهَثُ|pants|ل ه ث|verb · present
+يَلْهَثْ|it pants|ل ه ث|verb · present · jussive
+يَلْهَث|it pants|ل ه ث|verb · present · jussive
+فَتَتَّفِقُ|so (they) agree|و ف ق|فَ + verb · present · form VIII
+فَتْوَاهُ|his fatwa|ف ت و|noun + ـهُ
+فِتْنَتَهُمَا|the trial of the two|ف ت ن|noun + ـهُمَا
+قَرَءُوا|they read|ق ر أ|verb · past · they
+قِشْرِهَا|its skin|ق ش ر|noun + ـهَا
+لِفَقْدِهَا|at losing it|ف ق د|لِ + maṣdar + ـهَا
+لِلْأَدْنَى|for the lower|د ن و|لِ + elative
+لِلْمَعَاصِي|sins|ع ص ي|لِ + noun · plural
+مَصِيرَهُمْ|their end|ص ي ر|noun + ـهُمْ
+مَوَارِيثُ|fruits (of)|و ر ث|noun · plural
+مُتَبَرِّئٌ|disowning|ب ر أ|active participle · form V
+مُحِبَّيْنِ|loving|ح ب ب|active participle · form IV · dual
+مُصِرُّونَ|persisting|ص ر ر|active participle · form IV · plural
+نَتَائِجُ|results (of)|ن ت ج|noun · plural
+نُوَيْرَةَ|Nuwayrah|ن و ر|name
+وَأَبْخَلُهَا|and the meanest of them|ب خ ل|وَ + elative + ـهَا
+وَأَسْقَطُهَا|and the lowest of them|س ق ط|وَ + elative + ـهَا
+وَأَشْبَاهِهِمْ|and those like them|ش ب ه|وَ + noun · plural + ـهِمْ
+وَحِرْصَهُ|and his greed|ح ر ص|وَ + noun + ـهُ
+وَرَابِعُهَا|and the fourth of them|ر ب ع|وَ + noun + ـهَا
+وَخَامِسُهَا|and the fifth of them|خ م س|وَ + noun + ـهَا
+وَسَادِسُهَا|and the sixth of them|س د س|وَ + noun + ـهَا
+وَسَابِعُهَا|and the seventh of them|س ب ع|وَ + noun + ـهَا
+وَثَامِنُهَا|and the eighth of them|ث م ن|وَ + noun + ـهَا
+وَتَاسِعُهَا|and the ninth of them|ت س ع|وَ + noun + ـهَا
+وَعَاشِرُهَا|and the tenth of them|ع ش ر|وَ + noun + ـهَا
+وَعَظْتَهُ|you admonish him|و ع ظ|verb · past · you + ـهُ
+وَمُعَمِّرُو|and the builders (of)|ع م ر|وَ + active participle · form II · plural
+وَمُوجَبِهِ|and what it requires|و ج ب|وَ + passive participle · form IV + ـهِ
+وَيَسْتَعِينُوا|and seek help|ع و ن|وَ + verb · present · they · form X
+يَبْتَدِعُوا|they innovate|ب د ع|verb · present · they · form VIII
+يَتَمَسَّكُوا|they hold fast|م س ك|verb · present · they · form V
+يَرْبُوعٍ|Yarbūʿ|ر ب ع|name
+يَسْتَحْسِنُهُ|he finds good|ح س ن|verb · present · form X + ـهُ
+أُفْرِدَ|is mentioned alone|ف ر د|verb · past · passive · form IV
+الْعَرَضَ|the passing goods|ع ر ض|noun
+الْمُؤْثِرُ|who prefers|أ ث ر|active participle · form IV
+الْمُؤْثِرِ|who prefers|أ ث ر|active participle · form IV
+بِغَيِّهِ|by his deviance|غ و ي|بِ + noun + ـهِ
+تَحْمِلْ|attack|ح م ل|verb · present · jussive
+سُنَّةً|Sunnah|س ن ن|noun
+عُمَّارُ|the builders (of)|ع م ر|noun · plural
+كَلَبًا|ravenous greed|ك ل ب|noun
+مِّثْلُهُ|like it|م ث ل|noun + ـهُ
+مِّنكَ|of you|م ن|مِنْ + ـكَ
+هُدَاهُ|his guidance|ه د ي|noun + ـهُ
+وَزُجِرَ|and is rebuked|ز ج ر|وَ + verb · past · passive
+وَفَضَّلَهَا|and favoured it|ف ض ل|وَ + verb · past · form II + ـهَا
+وَقِصَّتُهُ|and his story|ق ص ص|وَ + noun + ـهُ
+وَكَفَّرَهُ|and made him disbelieve|ك ف ر|وَ + verb · past · form II + ـهُ
+وَوَجْدِهِ|and his inner feeling|و ج د|وَ + noun + ـهِ
+يُرْفَعْ|was raised|ر ف ع|verb · present · passive · jussive
+يُلْزِمُ|imposes|ل ز م|verb · present · form IV
+يَتِمَّ|be complete|ت م م|verb · present · jussive
