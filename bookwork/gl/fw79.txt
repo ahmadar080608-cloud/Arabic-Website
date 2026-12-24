@@ -1,0 +1,99 @@
+أَبْخَسُهُمْ|the one with the least|ب خ س|elative + ـهُمْ
+وَأَبْخَسُهُمْ|and the one with the least|ب خ س|وَ + elative + ـهُمْ
+أَقَلُّهُمْ|the least of them|ق ل ل|elative + ـهُمْ
+وَأَنْقَصُهُمْ|and the most lacking of them|ن ق ص|وَ + elative + ـهُمْ
+وَأَرْفَعُهُمْ|and the highest of them|ر ف ع|وَ + elative + ـهُمْ
+اسْتَقْبَلَتْهُ|received him|ق ب ل|verb · past · form X + ـهُ
+تَلَقَّتْهُ|receive him|ل ق ي|verb · past · form V + ـهُ
+اسْتِيفَاءِ|taking in full|و ف ي|maṣdar · form X
+لِيَسْتَوْفِيَهَا|to take it in full|و ف ي|لِ + verb · present · form X + ـهَا
+اغْتَابَهُ|backbites him|غ ي ب|verb · past · form VIII + ـهُ
+مُغْتَابٌ|a backbiter|غ ي ب|active participle · form VIII
+الزَّيْنِ|adornment|ز ي ن|noun
+النَّازِعُ|that pulls away|ن ز ع|active participle
+النُّفْرَةِ|aversion|ن ف ر|noun
+الْأَعْرَابِيُّ|the Bedouin|ع ر ب|adjective
+الْجَفَا|estrangement|ج ف و|noun
+لِلْجَفَا|estrangement|ج ف و|لِ + noun
+جَفَا|estrangement|ج ف و|noun
+الْوَفَا|faithfulness|و ف ي|noun
+الْقَاذُورَاتِ|filthy things|ق ذ ر|noun · plural
+الْمَخْرَجِ|a way out|خ ر ج|noun of place
+الْمَهَابَةُ|awe|ه ي ب|noun
+وَالْمَهَابَةُ|and awe|ه ي ب|وَ + noun
+الْمُبَاحَةَ|permitted|ب و ح|passive participle · form IV
+الْمُبْتَعِدُ|moving away|ب ع د|active participle · form VIII
+الْمُنْصَرِفُ|turning away|ص ر ف|active participle · form VII
+الْمُتَعَلِّقِينَ|those attached|ع ل ق|active participle · form V · plural
+بِالطَّيِّبَاتِ|good things|ط ي ب|بِ + noun · plural
+بِالْبُشْرَى|with good news|ب ش ر|بِ + noun
+بِتَوْبَتِهِ|at his repentance|ت و ب|بِ + noun + ـهِ
+بِفَرَحٍ|with joy|ف ر ح|بِ + noun
+بِقَبُولِهِ|to accept it|ق ب ل|بِ + maṣdar + ـهِ
+تَأَلَّمَتْ|it is pained|أ ل م|verb · past · form V
+تَلْتَفِتْ|turn to|ل ف ت|verb · present · form VIII · jussive
+تُطْفِئَهُ|put it out|ط ف أ|verb · present · form IV · subjunctive + ـهُ
+حَدَّثَتْكَ|tells you|ح د ث|verb · past · form II + ـكَ
+حَمِيَّتُهُمْ|their zeal|ح م ي|noun + ـهُمْ
+وَحَمِيَّتُهُمْ|and their zeal|ح م ي|وَ + noun + ـهُمْ
+غَضَبُهُمْ|their anger|غ ض ب|noun + ـهُمْ
+دِفَاعُهُمْ|their defending|د ف ع|maṣdar · form III + ـهُمْ
+وَدِفَاعُهُمْ|and their defending|د ف ع|وَ + maṣdar · form III + ـهُمْ
+ذَبُّهُمْ|their defending|ذ ب ب|maṣdar + ـهُمْ
+وَذَبُّهُمْ|and their defending|ذ ب ب|وَ + maṣdar + ـهُمْ
+خَسِرَهُمَا|he loses both|خ س ر|verb · past + ـهُمَا
+خِطْبَتُهُمْ|their seeking|خ ط ب|noun + ـهُمْ
+وَخِطْبَتُهُمْ|and their seeking|خ ط ب|وَ + noun + ـهُمْ
+زُوِيَتْ|have been withheld|ز و ي|verb · past · passive
+صَوْنُ|guarding|ص و ن|maṣdar
+وَصَوْنُ|and guarding|ص و ن|وَ + maṣdar
+وَصِيَانَةُ|and protecting|ص و ن|وَ + maṣdar
+عُشَّاقِ|the lovers (of)|ع ش ق|noun · plural
+فَازْهَدْ|then renounce|ز ه د|فَ + verb · command
+وَارْغَبْ|and desire|ر غ ب|وَ + verb · command
+فَيَتَنَاوَلَهَا|and takes them|ن و ل|فَ + verb · present · form VI + ـهَا
+لِطَالِبِ|for the seeker (of)|ط ل ب|لِ + active participle
+لِقُدُومِهِ|for his coming|ق د م|لِ + maṣdar + ـهِ
+لِمَوَدَّتِهِ|his friendship|و د د|لِ + noun + ـهِ
+مَخَازِنُهُ|its stores|خ ز ن|noun · plural + ـهُ
+مَخَاوِفِ|the fears (of)|خ و ف|noun · plural
+مَدْحِي|my praise|م د ح|maṣdar + ـي
+وَذَمِّي|and my blame|ذ م م|وَ + maṣdar + ـي
+مَهْ|stop!|م ه|interjection
+نَقَلَنِي|He moved me|ن ق ل|verb · past + ـنِي
+وَالسُّمْعَةِ|and reputation|س م ع|وَ + noun
+وَانْتِصَارُهُمْ|and their taking his side|ن ص ر|وَ + maṣdar · form VIII + ـهُمْ
+وَضِيقِهَا|and its narrowness|ض ي ق|وَ + noun + ـهَا
+وَفَاتَتْهُمْ|and they missed|ف و ت|وَ + verb · past + ـهُمْ
+وَيَتَوَقَّعُ|and expects|و ق ع|وَ + verb · present · form V
+يَشِينُ|disgraces|ش ي ن|verb · present
+وَيَشِينُ|and disgraces|ش ي ن|وَ + verb · present
+يَشِينُكَ|disgraces you|ش ي ن|verb · present + ـكَ
+يَزِينُكَ|adorns you|ز ي ن|verb · present + ـكَ
+يَحْمِلَنَّكَ|let (them not) move you|ح م ل|verb · present · emphatic + ـكَ
+يَكْتَسِبُهَا|gains|ك س ب|verb · present · form VIII + ـهَا
+يُجِمَّ|rest|ج م م|verb · present · form IV · subjunctive
+وَيُجِمَّ|and rest|ج م م|وَ + verb · present · form IV · subjunctive
+يُدَنْدِنُ|he hums|د ن د ن|verb · present
+يُرِيحَ|give rest|ر و ح|verb · present · form IV · subjunctive
+زَيْنٌ|an adornment|ز ي ن|noun
+سَهُلَ|becomes easy|س ه ل|verb · past
+سِجْنِ|the prison (of)|س ج ن|noun
+صُرِفَتْ|were turned away|ص ر ف|verb · past · passive
+عَرَضْتَ|you offered|ع ر ض|verb · past · you
+عِلْمُكَ|your knowing|ع ل م|noun + ـكَ
+فَقَدْتَ|you lose|ف ق د|verb · past · you
+كُفَّ|stop|ك ف ف|verb · command
+مَدْحُهُ|his praise|م د ح|maṣdar + ـهُ
+مَدْحِ|the praise (of)|م د ح|maṣdar
+مَدْحِهِ|his praise|م د ح|maṣdar + ـهِ
+تَنْصِبَ|set up|ن ص ب|verb · present · subjunctive
+تُلْقَى|is placed|ل ق ي|verb · present · passive · form IV
+وَكِبَرُ|and the greatness (of)|ك ب ر|وَ + noun
+وَوَجْدُ|and finding|و ج د|وَ + maṣdar
+وَالْفِعَالِ|and deeds|ف ع ل|وَ + noun
+وَتَيَسُّرُ|and the easing (of)|ي س ر|وَ + maṣdar · form V
+يُطْمَعُ|is hoped for|ط م ع|verb · present · passive
+يُقْدَرَ|be achieved|ق د ر|verb · present · passive · subjunctive
+وَتَوَقَّفْ|and stop|و ق ف|وَ + verb · command · form V
+الطَّيِّبَ|good|ط ي ب|adjective
