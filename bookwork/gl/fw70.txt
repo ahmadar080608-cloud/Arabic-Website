@@ -1,0 +1,89 @@
+آوَىٰ|He gave shelter|أ و ي|verb · past · form IV
+أَعَادَ|repeated|ع و د|verb · past · form IV
+إِرَادِيٍّ|voluntary|ر و د|adjective
+اقْتِرَانُ|the pairing (of)|ق ر ن|maṣdar · form VIII
+يَقْرِنُ|pairs|ق ر ن|verb · present
+الرَّاكِنِ|who relies|ر ك ن|active participle
+الصُّلْبَةِ|hard|ص ل ب|adjective
+لِلْغَلِيظَةِ|for those hard|غ ل ظ|لِ + adjective
+الضَّيِّقَةِ|narrow|ض ي ق|adjective
+الِانْحِلَالِ|coming apart|ح ل ل|maṣdar · form VII
+الْخُيَلَاءِ|arrogance|خ ي ل|noun
+الْغَافِلُونَ|the heedless|غ ف ل|active participle · plural
+الْفَارِغَةَ|empty|ف ر غ|active participle
+الْكَهْفِ|the cave|ك ه ف|noun
+الْمَائِلِ|inclining|م ي ل|active participle
+الْمَادَّةَ|the root cause|م د د|noun
+الْمَخْدُوعِ|deceived|خ د ع|passive participle
+الْمَعْدُومَ|the non-existent|ع د م|passive participle
+مَعْدُومًا|non-existent|ع د م|passive participle
+الْمَعْلُومَاتِ|things known|ع ل م|passive participle · plural
+الْمَهَانَةِ|abjectness|ه و ن|noun
+وَالْمَهَانَةِ|and abjectness|ه و ن|وَ + noun
+الْمُبْطِلَةَ|false|ب ط ل|active participle · form IV
+الْمُطْمَئِنِّ|at ease|ط م ن|active participle
+الْمُعَذِّرُونَ|those making excuses|ع ذ ر|active participle · form II · plural
+الْمُعْتَذِرُونَ|those excusing themselves|ع ذ ر|active participle · form VIII · plural
+بِإِيوَائِهِ|by sheltering him|أ و ي|بِ + maṣdar · form IV + ـهِ
+وَإِغْنَائِهِ|and making him rich|غ ن ي|وَ + maṣdar · form IV + ـهِ
+بِالْمَطْلَبِ|with the aim|ط ل ب|بِ + noun
+تَحْسُدْ|envy|ح س د|verb · present · jussive
+وَتَبْخَلْ|and begrudge|ب خ ل|وَ + verb · present · jussive
+تَرْكِيبِهَا|their make-up|ر ك ب|maṣdar · form II + ـهَا
+تَشَبَّثَتْ|have clung|ش ب ث|verb · past · form V
+تَشَبُّثُهَا|their clinging|ش ب ث|maṣdar · form V + ـهَا
+تَصْوِيرَهَا|picturing them|ص و ر|maṣdar · form II + ـهَا
+وَتَعْلِيمَهَا|and teaching them|ع ل م|وَ + maṣdar · form II + ـهَا
+تَنَوَّعَتْ|varied|ن و ع|verb · past · form V
+تُزِغْ|cause to swerve|ز ي غ|verb · present · form IV · jussive
+تِبْيَانًا|as an explanation|ب ي ن|maṣdar
+ذَرَأْنَا|We have created|ذ ر أ|verb · past · we
+ذِكْرَهُمَا|mentioning them both|ذ ك ر|maṣdar + ـهُمَا
+زَكَىٰ|would have been purified|ز ك و|verb · past
+سَعِيرٍ|a blazing fire|س ع ر|noun
+سُعُرٍ|blazing fires|س ع ر|noun · plural
+وَالسُّعُرُ|and al-suʿur|س ع ر|وَ + noun · plural
+سَيُصِيبُ|will strike|ص و ب|سَ + verb · present · form IV
+شَهْوَتُهَا|its desire|ش ه و|noun + ـهَا
+شَهْوَتِهَا|its desire|ش ه و|noun + ـهَا
+صُدُورُهَا|their issuing|ص د ر|maṣdar + ـهَا
+كَصُدُورِ|like the issuing (of)|ص د ر|كَ + maṣdar
+عَطَائِهِ|His giving|ع ط و|noun + ـهِ
+فَكِلْهَا|then leave them|و ك ل|فَ + verb · command + ـهَا
+فَاتْرُكْهَا|then leave them|ت ر ك|فَ + verb · command + ـهَا
+لَبَادَرَ|he would hurry|ب د ر|لَ + verb · past · form III
+لَّدُنَّا|Our presence|ل د ن|noun + ـنَا
+لِتُبَيِّنَ|so that you explain|ب ي ن|لِ + verb · present · form II
+لِفَسَادِ|because of the corruption (of)|ف س د|لِ + noun
+لِيُؤْذَنَ|to be given leave|أ ذ ن|لِ + verb · present · passive · form II
+مَفَاسِدُهُمَا|their harms|ف س د|noun · plural + ـهُمَا
+وَمَضَارُّهُمَا|and their injuries|ض ر ر|وَ + noun · plural + ـهُمَا
+مَنَعَتْهُ|kept him|م ن ع|verb · past + ـهُ
+مُتَلَازِمَاتٌ|inseparable|ل ز م|active participle · form VI · plural
+هَدَيْتَنَا|You guided us|ه د ي|verb · past · you + ـنَا
+وَيُخْتَلَقُ|and is invented|خ ل ق|وَ + verb · present · passive · form VIII
+يَئِسَتْ|it despaired|ي أ س|verb · past
+يَتَدَارَكْهُ|rescue him|د ر ك|verb · present · form VI · jussive + ـهُ
+يُنْقِذْهُ|save him|ن ق ذ|verb · present · form IV · jussive + ـهُ
+يَتَرَامَى|extends|ر م ي|verb · present · form VI
+وَيَتَرَامَى|and extends|ر م ي|وَ + verb · present · form VI
+يَقْلَعُ|uproots|ق ل ع|verb · present
+يُثَبِّطَهُ|holds him back|ث ب ط|verb · present · form II · subjunctive + ـهُ
+وَيُثَبِّطَهُ|and holds him back|ث ب ط|وَ + verb · present · form II · subjunctive + ـهُ
+يُصَوِّرُ|pictures|ص و ر|verb · present · form II
+يُضِلَّهُ|lead him astray|ض ل ل|verb · present · form IV · subjunctive + ـهُ
+يُقْعِدَهُ|keeps him sitting|ق ع د|verb · present · form IV · subjunctive + ـهُ
+الْخَضِرِ|al-Khaḍir|خ ض ر|name
+تَنْفَسْ|begrudge|ن ف س|verb · present · jussive
+تُمِلْ|make swerve|م ي ل|verb · present · form IV · jussive
+صَدَقُوا|they were true to|ص د ق|verb · past · they
+طَهُرَ|became pure|ط ه ر|verb · past
+فَهَدَىٰ|and He guided|ه د ي|فَ + verb · past
+لِّمَا|for what|م ا|لِ + مَا
+مَوَادِّ|the sources (of)|م د د|noun · plural
+مُؤْثِرَةٌ|preferring|أ ث ر|active participle · form IV
+وَحَمْدٍ|and praise|ح م د|وَ + maṣdar
+وَأَسْكَنَ|and housed|س ك ن|وَ + verb · past · form IV
+وَهَيِّئْ|and provide|ه ي أ|وَ + verb · command · form II
+الْأَشَرِ|insolence|أ ش ر|noun
+وَالْأَشَرِ|and insolence|أ ش ر|وَ + noun
