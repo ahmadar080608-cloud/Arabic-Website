@@ -1,0 +1,170 @@
+آبَاءَهُ|his fathers|أ ب و|noun · plural + ـهُ
+أَجَاعَ|he kept hungry|ج و ع|verb · past · form IV
+أَرْضِيَّةً|earthly|أ ر ض|adjective
+أَزْكَاهُنَّ|the purest of them|ز ك و|elative + ـهُنَّ
+أَسْهَرَهُ|kept it awake|س ه ر|verb · past · form IV + ـهُ
+وَأَسْهَرَهُ|and kept it awake|س ه ر|وَ + verb · past · form IV + ـهُ
+أَشْبَعَهُ|he filled it|ش ب ع|verb · past · form IV + ـهُ
+أَقَرَّتْ|affirmed|ق ر ر|verb · past · form IV
+أُسِّسَتْ|was founded|أ س س|verb · past · passive · form II
+أُصُولِهَا|their roots|أ ص ل|noun · plural + ـهَا
+أُهِّلْتُ|I have been made worthy|أ ه ل|verb · past · passive · I · form II
+إِحَاطَتِهِ|His encompassing|ح و ط|maṣdar · form IV + ـهِ
+وَإِحَاطَتَهَا|and its encompassing|ح و ط|وَ + maṣdar · form IV + ـهَا
+إِقَامَتِهِمْ|their remaining|ق و م|maṣdar · form IV + ـهِمْ
+إِمْضَاءِ|carrying out|م ض ي|maṣdar · form IV
+إِنْسِهَا|its humans|أ ن س|noun + ـهَا
+وَجِنِّهَا|and its jinn|ج ن ن|وَ + noun + ـهَا
+مُؤْمِنِهَا|its believers|أ م ن|active participle · form IV + ـهَا
+وَكَافِرِهَا|and its disbelievers|ك ف ر|وَ + active participle + ـهَا
+اخْتَبَرَهُ|tested him|خ ب ر|verb · past · form VIII + ـهُ
+اخْتَرْ|choose|خ ي ر|verb · command · form VIII
+وَاخْتَرْ|and choose|خ ي ر|وَ + verb · command · form VIII
+تَخَيَّرْ|choose|خ ي ر|verb · command · form V
+اصْطِحَابُ|accompanying|ص ح ب|maṣdar · form VIII
+اعْمَلْ|act|ع م ل|verb · command
+اقْتَضَيَا|they both required|ق ض ي|verb · past · dual · form VIII
+التَّوْسِيعِ|making ample|و س ع|maṣdar · form II
+التُّخَمَةِ|indigestion|و خ م|noun
+الْبَشَمِ|surfeit|ب ش م|noun
+الثَّدْيِ|the breast|ث د ي|noun
+الرُّوحِيِّ|spiritual|ر و ح|adjective
+الزَّائِغُونَ|those who deviate|ز ي غ|active participle · plural
+الْمُنْقَطِعُونَ|those cut off|ق ط ع|active participle · form VII · plural
+النَّجْدَةَ|rescue|ن ج د|noun
+الْبِيئَةِ|the surroundings|ب و أ|noun
+الْحَمْقَاءِ|the foolish|ح م ق|adjective · feminine
+بِحُمْقِ|with foolishness|ح م ق|بِ + noun
+الْعَصَبِيَّةِ|partisanship|ع ص ب|noun
+بِالْعَصَبِيَّةِ|with partisanship|ع ص ب|بِ + noun
+الْعَلَامَاتِ|the signs|ع ل م|noun · plural
+الْفِطَامَ|weaning|ف ط م|maṣdar
+الْفِطَامِ|weaning|ف ط م|maṣdar
+الْكَائِنَاتِ|created things|ك و ن|active participle · plural
+الْمَعِيشَتَيْنِ|the two ways of living|ع ي ش|noun · dual
+مَعِيشَةً|a life|ع ي ش|noun
+وَمَعِيشَةٍ|and a life|ع ي ش|وَ + noun
+الْمُرْتَضِعِ|the nursling|ر ض ع|active participle · form VIII
+الْمُرْضِعَاتِ|the wet-nurses|ر ض ع|active participle · form IV · plural
+وَرَضَاعُ|and the nursing (of)|ر ض ع|وَ + maṣdar
+فَارْتَضِعْ|then suckle|ر ض ع|فَ + verb · command · form VIII
+لِلَّبَنِ|milk|ل ب ن|لِ + noun
+الْمُوفُونَ|those who fulfil|و ف ي|active participle · form IV · plural
+يُتِمُّونَ|they complete|ت م م|verb · present · they · form IV
+انْبِعَاثُهُمَا|their springing forth|ب ع ث|maṣdar · form VII + ـهُمَا
+صُدُورُهُمَا|their issuing|ص د ر|maṣdar + ـهُمَا
+انْتَحَاهَا|he made for it|ن ح و|verb · past · form VIII + ـهَا
+وَانْتَحَاهَا|and made for it|ن ح و|وَ + verb · past · form VIII + ـهَا
+قَصَدَهَا|aimed at it|ق ص د|verb · past + ـهَا
+انْحِرَافِهِمْ|their turning aside|ح ر ف|maṣdar · form VII + ـهِمْ
+مُنْحَرِفِينَ|turning aside|ح ر ف|active participle · form VII · plural
+يَنْحَرِفْ|turn aside|ح ر ف|verb · present · form VII · jussive
+انْعِطَافُ|the bending back|ع ط ف|maṣdar · form VII
+وَانْعِطَافُ|and the bending back|ع ط ف|وَ + maṣdar · form VII
+بَطْشِهِ|His severe seizing|ب ط ش|maṣdar + ـهِ
+بِأَسْرِهِ|in its entirety|أ س ر|بِ + noun + ـهِ
+بِالْفَضِيلَةِ|with the virtuous act|ف ض ل|بِ + noun
+بِحُبِّهِ|with love of Him|ح ب ب|بِ + maṣdar + ـهِ
+بِرَفِيقِهَا|its companion|ر ف ق|بِ + noun + ـهَا
+بِعُهُودِهِمْ|their covenants|ع ه د|بِ + noun · plural + ـهِمْ
+بِكُرْهٍ|reluctantly|ك ر ه|بِ + noun
+بِمُوجَبِهِ|by what it requires|و ج ب|بِ + passive participle · form IV + ـهِ
+تَعِيهِ|retains|و ع ي|verb · present + ـهُ
+حَافِظَةٌ|retaining|ح ف ظ|active participle
+تَفْسُدُ|would be ruined|ف س د|verb · present
+لَفَسَدَ|would be ruined|ف س د|لَ + verb · past
+جَرَيَانَ|flowing|ج ر ي|maṣdar
+حَدَّثُوا|they spoke (to themselves)|ح د ث|verb · past · they · form II
+حَسْبَمَا|according to what|ح س ب|particle
+سَلَفُهُ|his forebears|س ل ف|noun + ـهُ
+وَسَلَفَهُ|and his forebears|س ل ف|وَ + noun + ـهُ
+وَسَلَفِهِ|and his forebears|س ل ف|وَ + noun + ـهِ
+سُفْلِيَّةً|low|س ف ل|adjective
+مُنْحَطَّةً|debased|ح ط ط|passive participle · form VII
+شَاقَّةٍ|hard|ش ق ق|active participle
+نَكِدَةٍ|miserable|ن ك د|adjective
+شَامَّهُ|sniffed him out|ش م م|verb · past · form III + ـهُ
+شُمُولَ|the comprehensiveness (of)|ش م ل|maṣdar
+صَاحِبَيْهِ|its two companions|ص ح ب|noun · dual + ـهِ
+ضَرَاوَةُ|the habit (of)|ض ر و|noun
+ضَنْكُهَا|its narrowness|ض ن ك|noun + ـهَا
+ضَيِّقَةٍ|narrow|ض ي ق|adjective
+عَالَمَهَا|its world|ع ل م|noun + ـهَا
+عَالَمِهَا|its world|ع ل م|noun + ـهَا
+فَاسْتَحْدَثَ|so he brought forth anew|ح د ث|فَ + verb · past · form X
+فَاسْتَقَالَ|so he withdrew|ق ي ل|فَ + verb · past · form X
+فَانْجَذَبَتِ|so it was drawn|ج ذ ب|فَ + verb · past · form VII
+فَلَزِمَهَا|he kept to it|ل ز م|فَ + verb · past + ـهَا
+قَبِلُوهُ|they accepted it|ق ب ل|verb · past · they + ـهُ
+قَبِيلَتِهِ|his tribe|ق ب ل|noun + ـهِ
+كَالْفَرْقِ|like the difference|ف ر ق|كَ + noun
+كَشَأْنِ|like the affair (of)|ش أ ن|كَ + noun
+لَاسْتَغَاثَتْ|it would cry for help|غ و ث|لَ + verb · past · form X
+لَطَلَبَتِ|it would seek|ط ل ب|لَ + verb · past
+لَتَدَكْدَكَ|would collapse|د ك ك|لَ + verb · past · quadriliteral
+لَتَهَدَّمَ|would be demolished|ه د م|لَ + verb · past · form V
+وَتَسَاقَطَ|and fall apart|س ق ط|وَ + verb · past · form VI
+لَطُفَتِ|became subtle|ل ط ف|verb · past
+لِعَدْلِهِ|to His justice|ع د ل|لِ + maṣdar + ـهِ
+لِعَهْدِ|for the covenant (of)|ع ه د|لِ + noun
+لِلْآبَاءِ|for the fathers|أ ب و|لِ + noun · plural
+مَرْفُوعٌ|attributed to the Prophet|ر ف ع|passive participle
+مَنْسُوبٌ|attributed|ن س ب|passive participle
+مَفْطُورَةٌ|created by nature|ف ط ر|passive participle
+مُتَكَلِّمًا|speaking|ك ل م|active participle · form V
+مُضَادَّةٍ|contrary|ض د د|active participle · form III
+مُضِيِّ|the carrying out|م ض ي|maṣdar
+مُفَارَقَتِهَا|its separation|ف ر ق|maṣdar · form III + ـهَا
+مُكَافِئٍ|repaying|ك ف أ|active participle · form III
+مُكْتَفٍ|content|ك ف ي|active participle · form VIII
+نَائِمًا|asleep|ن و م|active participle
+وَأَبْعَدَتْ|and kept far|ب ع د|وَ + verb · past · form IV
+وَخَصَّتْ|and singled out|خ ص ص|وَ + verb · past
+وَأَدْوَمَهُمَا|and the more lasting of the two|د و م|وَ + elative + ـهُمَا
+وَأَطْيَبَهُمَا|and the better of the two|ط ي ب|وَ + elative + ـهُمَا
+وَأَفْضَلَهُنَّ|and the best of them|ف ض ل|وَ + elative + ـهُنَّ
+وَارْتِبَاطَهُمَا|and their connection|ر ب ط|وَ + maṣdar · form VIII + ـهُمَا
+وَانْفِصَالِ|and the settling|ف ص ل|وَ + maṣdar · form VII
+وَانْقِطَاعِهَا|and its being cut off|ق ط ع|وَ + maṣdar · form VII + ـهَا
+وَتَوَافُقُهَا|and their agreement|و ف ق|وَ + maṣdar · form VI + ـهَا
+وَشَقَاءَهُ|and its misery|ش ق و|وَ + noun + ـهُ
+وَصَايَاهُ|its instructions|و ص ي|noun · plural + ـهُ
+وَعَزِيمَتِهِ|and his resolve|ع ز م|وَ + noun + ـهِ
+وَمُشَاهَدَتِهِمَا|and seeing them|ش ه د|وَ + maṣdar · form III + ـهِمَا
+وَيَنْفَرِدُ|and stands apart|ف ر د|وَ + verb · present · form VII
+يَتَلَقَّ|receive|ل ق ي|verb · present · form V · jussive
+يَشِذُّ|escapes|ش ذ ذ|verb · present
+يَنْشَرِحَ|expands|ش ر ح|verb · present · form VII · subjunctive
+يُحْسِنُهُ|he was able to (say)|ح س ن|verb · present · form IV + ـهُ
+أَقْصَرُ|shorter|ق ص ر|elative
+الْحَمِيَّةِ|zealous loyalty|ح م ي|noun
+وَالْحَمِيَّةِ|and zealous loyalty|ح م ي|وَ + noun
+تَعَبَّدَ|obliged to worship|ع ب د|verb · past · form V
+تَعَرَّفَ|He made Himself known|ع ر ف|verb · past · form V
+وَتَعَرُّفِ|and learning|ع ر ف|وَ + maṣdar · form V
+وَعَرَّفَهُ|and made known to him|ع ر ف|وَ + verb · past · form II + ـهُ
+تُحَبِّبَ|you make beloved|ح ب ب|verb · present · you · form II · subjunctive
+تُشْقِ|make wretched|ش ق و|verb · present · you · form IV · jussive
+وَأَشْقِ|and make wretched|ش ق و|وَ + verb · command · form IV
+جُعِلْتُ|I was made|ج ع ل|verb · past · passive · I
+شَقِّ|tearing|ش ق ق|maṣdar
+ضُيِّقَ|is narrowed|ض ي ق|verb · past · passive · form II
+وُسِّعَ|is widened|و س ع|verb · past · passive · form II
+فَارَقَتِ|it left|ف ر ق|verb · past · form III
+فَرَضَاهُ|so his contentment|ر ض ي|فَ + maṣdar + ـهُ
+فَشَاهَدَ|so he witnessed|ش ه د|فَ + verb · past · form III
+قَوِيتَ|you are strong enough|ق و ي|verb · past · you
+مُتْعِبَةٍ|tiring|ت ع ب|active participle · form IV
+مُخَالِفَةٍ|contrary|خ ل ف|active participle · form III
+مُشَاهِدٌ|witnessing|ش ه د|active participle · form III
+هَتْكِ|tearing|ه ت ك|maṣdar
+وَهَتْكِ|and tearing|ه ت ك|وَ + maṣdar
+وَحَقَّقَ|and established|ح ق ق|وَ + verb · past · form II
+وَمَثَّلَ|and depicted|م ث ل|وَ + verb · past · form II
+وَنَشَّطَ|and energised|ن ش ط|وَ + verb · past · form II
+وَنَوَّمَهُ|and let it sleep much|ن و م|وَ + verb · past · form II + ـهُ
+وَهَبَطَتْ|and it sank|ه ب ط|وَ + verb · past
+يُسْمِعُهُ|He makes heard|س م ع|verb · present · form IV + ـهُ
+يُقِمِ|establish|ق و م|verb · present · form IV · jussive
+فَآثِرْ|so prefer|أ ث ر|فَ + verb · command · form IV
+بِقَدْرٍ|in measure|ق د ر|بِ + noun
