@@ -1,0 +1,162 @@
+آذَنَتْكَ|has told you|أ ذ ن|verb · past · form IV + ـكَ
+أَعْلَمَتْكَ|has informed you|ع ل م|verb · past · form IV + ـكَ
+آرَائِهِمْ|their opinions|ر أ ي|noun · plural + ـهِمْ
+أَحِطْهُ|surround it|ح و ط|verb · command · form IV + ـهُ
+حُطْهُ|surround it|ح و ط|verb · command + ـهُ
+أَدْبَرَتْ|turned away|د ب ر|verb · past · form IV
+أَرَتْهُ|they show him|ر أ ي|verb · past · form IV + ـهُ
+أَرْخِ|let down|ر خ و|verb · command · form IV
+أَسْدِلْ|let hang|س د ل|verb · command · form IV
+أَسَاسِهِ|its foundation|أ س س|noun + ـهِ
+الْأَسَاسَ|the foundation|أ س س|noun
+الْأَسَاسُ|the foundation|أ س س|noun
+الْأَسَاسِ|the foundation|أ س س|noun
+فَالْأَسَاسُ|so the foundation|أ س س|فَ + noun
+أَشْعَلَهَا|lit it|ش ع ل|verb · past · form IV + ـهَا
+أَضْرَمَهَا|kindles it|ض ر م|verb · past · form IV + ـهَا
+أَعَالِي|the upper parts (of)|ع ل و|noun · plural
+أَغْلَقَهَا|closed them|غ ل ق|verb · past · form IV + ـهَا
+أَغْلَقْتَ|you close|غ ل ق|verb · past · you · form IV
+أَغْلَقْتَهُ|you close it|غ ل ق|verb · past · you · form IV + ـهُ
+وَتُغْلِقُهُ|and close it|غ ل ق|وَ + verb · present · form IV + ـهُ
+أَفْلَتَهُ|let it loose|ف ل ت|verb · past · form IV + ـهُ
+أَقْفِلِ|lock|ق ف ل|verb · command · form IV
+إِعْطَاءَهَا|giving it|ع ط و|maṣdar · form IV + ـهَا
+إِيصَالِهَا|bringing it|و ص ل|maṣdar · form IV + ـهَا
+اسْتَحْكَمَتْ|become firmly rooted|ح ك م|verb · past · form X
+اسْتَفْرِغْ|purge|ف ر غ|verb · command · form X
+اطْلِهِ|paint it|ط ل ي|verb · command + ـهِ
+التَّفَرُّغَ|devoting oneself|ف ر غ|maṣdar · form V
+التَّوْدِيعِ|farewell|و د ع|maṣdar · form II
+الصِّفَتَيْنِ|the two traits|و ص ف|noun · dual
+النَّقْبُ|the tunnel|ن ق ب|noun
+النَّقْبِ|the tunnel|ن ق ب|noun
+نَقْبُهُ|his tunnel|ن ق ب|noun + ـهُ
+النُّقُوبَ|tunnels|ن ق ب|noun · plural
+نَقَبَ|dug|ن ق ب|verb · past
+الْبُنْيَانَ|the building|ب ن ي|noun
+الْبُنْيَانُ|the building|ب ن ي|noun
+الْبُنْيَانِ|the building|ب ن ي|noun
+بُنْيَانَكَ|your building|ب ن ي|noun + ـكَ
+الْحِصْنُ|the fortress|ح ص ن|noun
+الْحِصْنِ|the fortress|ح ص ن|noun
+حِصْنِهِ|his fortress|ح ص ن|noun + ـهِ
+تَحَصَّنْتَ|you took shelter|ح ص ن|verb · past · you · form V
+الْعَوْرَةُ|the weak spot|ع و ر|noun
+عَوْرَتِهِ|its weak spot|ع و ر|noun + ـهِ
+انْهَدَمَ|collapsed|ه د م|verb · past · form VII
+تَهَدَّمَ|collapses|ه د م|verb · past · form V
+وَتَخَرَّبَ|and fell into ruin|خ ر ب|وَ + verb · past · form V
+بَيِّضْهُ|whitewash it|ب ي ض|verb · command · form II + ـهُ
+فَبَيِّضْهُ|then whitewash it|ب ي ض|فَ + verb · command · form II + ـهُ
+بِالْبَيَاضِ|with white|ب ي ض|بِ + noun
+بِأَكْلِهِ|by eating him|أ ك ل|بِ + maṣdar + ـهِ
+بِالدِّرْهَمِ|with the dirham|د ر ه م|بِ + noun
+بِالنَّقَائِصِ|with deficiencies|ن ق ص|بِ + noun · plural
+بِالْمِفْتَاحِ|with the key|ف ت ح|بِ + noun
+مِفْتَاحًا|a key|ف ت ح|noun
+تَفْتَحُهُ|you open it|ف ت ح|verb · present + ـهُ
+بِتَوْثِيقِ|with strengthening|و ث ق|بِ + maṣdar · form II
+تَوْثِيقِ|the strengthening (of)|و ث ق|maṣdar · form II
+وَإِحْكَامُهُ|and its firm making|ح ك م|وَ + maṣdar · form IV + ـهُ
+وَإِحْكَامِ|and firmness|ح ك م|وَ + maṣdar · form IV
+وَإِحْكَامِهِ|and its firm making|ح ك م|وَ + maṣdar · form IV + ـهِ
+بِحَرَامِهِمْ|with their unlawful|ح ر م|بِ + noun + ـهِمْ
+حَلَالَهُمْ|their lawful|ح ل ل|noun + ـهُمْ
+بِضَلَالِهِمْ|with their misguidance|ض ل ل|بِ + noun + ـهِمْ
+بِظُنُونِهِمْ|with their suspicions|ظ ن ن|بِ + noun · plural + ـهِمْ
+بِغَارَةٍ|by a raid|غ و ر|بِ + noun
+غَارَةٍ|a raid|غ و ر|noun
+وَالْإِغَارَةُ|and raiding|غ و ر|وَ + maṣdar · form IV
+بِكَسْبِ|by earning|ك س ب|بِ + maṣdar
+بِمَعَاوِلِ|with the picks (of)|ع و ل|بِ + noun · plural
+بِمُنْكَرِهِمْ|with their wrong|ن ك ر|بِ + passive participle + ـهِمْ
+وَمَعْرُوفَهُمْ|and their good|ع ر ف|وَ + passive participle + ـهُمْ
+تَبْدُو|appear|ب د و|verb · present
+تَشَعَّثَ|became disordered|ش ع ث|verb · past · form V
+شَعَثِ|the disorder (of)|ش ع ث|noun
+جُرُفٍ|an eroded bank|ج ر ف|noun
+حَافَةِ|the edge (of)|ح و ف|noun
+شَفَا|the brink (of)|ش ف و|noun
+هَارٍ|crumbling|ه و ر|active participle
+فَانْهَارَ|so it collapsed|ه و ر|فَ + verb · past · form VII
+مُتَصَدِّعٍ|cracked|ص د ع|active participle · form V
+حَوَاصِلِهِ|its stores|ح ص ل|noun · plural + ـهِ
+ذَخَائِرِهِ|its treasures|ذ خ ر|noun · plural + ـهِ
+مُدَّخَرَاتِهِ|its savings|ذ خ ر|passive participle · form VIII · plural + ـهِ
+حِرْمَانِهَا|depriving it|ح ر م|maṣdar + ـهَا
+دَعَائِمُ|supports|د ع م|noun · plural
+شَهَوَاتِهَا|its desires|ش ه و|noun · plural + ـهَا
+طَرَدَكَ|it drives you out|ط ر د|verb · past + ـكَ
+ظِلِّهِ|his shadow|ظ ل ل|noun + ـهِ
+فَاقْرَ|so greet|ق ر أ|فَ + verb · command
+فَدَوَاؤُهَا|then its cure|د و ي|فَ + noun + ـهَا
+فَيَتَخَلَّى|so he gives up|خ ل و|فَ + verb · present · form V
+قَلْعُ|uprooting|ق ل ع|maṣdar
+كَالْقُوَّةِ|like strength|ق و ي|كَ + noun
+لِبَدَنِ|for the body (of)|ب د ن|لِ + noun
+لِبِنَاءِ|for the building (of)|ب ن ي|لِ + noun
+مَدْخَلًا|an entrance|د خ ل|noun of place
+مَصْلَحَتِكَ|your interest|ص ل ح|noun + ـكَ
+مَلَكَاتٍ|settled dispositions|م ل ك|noun · plural
+وَمَلَكَاتٍ|and settled dispositions|م ل ك|وَ + noun · plural
+هَيْئَاتٍ|states|ه ي أ|noun · plural
+مَنْشَؤُهَا|their origin|ن ش أ|noun + ـهَا
+وَمَنْشَأُ|and the origin (of)|ن ش أ|وَ + noun
+وَعِلَاجُهَا|and their treatment|ع ل ج|وَ + noun + ـهَا
+مُضَادٌّ|opposing|ض د د|active participle · form III
+نَاشِئًا|arising|ن ش أ|active participle
+نَالَكَ|befalls you|ن ي ل|verb · past + ـكَ
+هَجَمَتْ|has rushed upon|ه ج م|verb · past
+وَثِيقًا|firm|و ث ق|adjective
+وَثِيقٍ|firm|و ث ق|adjective
+وَحُظُوظَهُمْ|and their shares|ح ظ ظ|وَ + noun · plural + ـهُمْ
+وَسَطْحِهِ|and its roof|س ط ح|وَ + noun + ـهِ
+وَيَتَّكِلُونَ|and they rely|و ك ل|وَ + verb · present · they · form VIII
+وَيَحْرِصُونَ|and they are greedy|ح ر ص|وَ + verb · present · they
+وَيَخْلِطُونَ|and they mix|خ ل ط|وَ + verb · present · they
+يَخْلِطُونَ|they mix|خ ل ط|verb · present · they
+وَيَزْهَدُونَ|and they turn away|ز ه د|وَ + verb · present · they
+وَيُخَالِفُونَ|and they disobey|خ ل ف|وَ + verb · present · they · form III
+وَيُهْلِكُونَ|and they destroy|ه ل ك|وَ + verb · present · they · form IV
+يُوهِنُوا|they weaken|و ه ن|verb · present · they · form IV · subjunctive
+وَيُوهِنُوا|and they weaken|و ه ن|وَ + verb · present · they · form IV · subjunctive
+يُضْعِفُوا|they weaken|ض ع ف|verb · present · they · form IV · subjunctive
+يَرْتَفِعِ|rise|ر ف ع|verb · present · form VIII · jussive
+يَضُرُّهَا|harms it|ض ر ر|verb · present + ـهَا
+يَعْتَلِي|rises|ع ل و|verb · present · form VIII
+يَغْلِبَكَ|he overcomes you|غ ل ب|verb · present · subjunctive + ـكَ
+يَقْتَحِمُهُ|storms it|ق ح م|verb · present · form VIII + ـهُ
+يُسَاكِنَكَ|he lives with you|س ك ن|verb · present · form III · subjunctive + ـكَ
+يُسْخِطُونَ|they anger|س خ ط|verb · present · they · form IV
+يُعَوِّدَهَا|he trains it|ع و د|verb · present · form II · subjunctive + ـهَا
+يُهْلِكْكَ|destroy you|ه ل ك|verb · present · form IV · jussive + ـكَ
+أَقْدَرُ|more powerful|ق د ر|elative
+أَم|or|أ م|particle
+الْحَفْرِ|digging|ح ف ر|maṣdar
+الْمِعْوَلُ|the pick|ع و ل|noun
+بَنَيْتَ|you have built|ب ن ي|verb · past · you
+تَطْهُرُ|become pure|ط ه ر|verb · present
+خِفَّتُهُ|its lightness|خ ف ف|noun + ـهُ
+ذَنْبَهُ|his sin|ذ ن ب|noun + ـهُ
+رَكِّبْ|fit|ر ك ب|verb · command · form II
+عَهِدَ|enjoined|ع ه د|verb · past
+كُفْرَ|the disbelief (of)|ك ف ر|noun
+مِثْلِهِمْ|like them|م ث ل|noun + ـهِمْ
+وَبَعَّدَتْ|and made distant|ب ع د|وَ + verb · past · form II
+وَحَسَدٍ|and envy|ح س د|وَ + noun
+وَدَفَعَتْ|and repelled|د ف ع|وَ + verb · past
+وَدُمْ|and keep up|د و م|وَ + verb · command
+وَلَمِّ|and gathering up|ل م م|وَ + maṣdar
+يَلْبِسُونَ|they confuse|ل ب س|verb · present · they
+وَيَلْبِسُونَ|and they confuse|ل ب س|وَ + verb · present · they
+وَيُنْتَقَمَ|and be avenged|ن ق م|وَ + verb · present · passive · form VIII · subjunctive
+يَثْبُتْ|stand firm|ث ب ت|verb · present · jussive
+يَطْمَعْ|hope|ط م ع|verb · present · jussive
+يَفْرَقُ|is afraid|ف ر ق|verb · present
+يُبْلَى|is afflicted|ب ل و|verb · present · passive
+يُغْضَبَ|be angered|غ ض ب|verb · present · passive · subjunctive
+تُدْفَعُ|is repelled|د ف ع|verb · present · passive
+أَفْسَدَتْهُ|they spoil it|ف س د|verb · past · form IV + ـهُ
+مَنْعَهَا|withholding from it|م ن ع|maṣdar + ـهَا
+وَبَذْلَهَا|and giving it|ب ذ ل|وَ + maṣdar + ـهَا
