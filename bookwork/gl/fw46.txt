@@ -1,0 +1,122 @@
+أَخَسُّهَا|the lowest of them|خ س س|elative + ـهَا
+أَدْنَاهَا|the lowest of them|د ن و|elative + ـهَا
+أَرْذَلِ|the vilest (of)|ر ذ ل|elative
+أَصَابَتْكُم|struck you|ص و ب|verb · past · form IV + ـكُمْ
+أَضْعَفَهُ|weakened it|ض ع ف|verb · past · form IV + ـهُ
+أَضْمَرَ|concealed (within)|ض م ر|verb · past · form IV
+أَعَزَّكُمُ|honoured you|ع ز ز|verb · past · form IV + ـكُمْ
+أَكْمَلَهُمُ|the most complete of them|ك م ل|elative + ـهُمْ
+أَمْوَاتًا|dead|م و ت|noun · plural
+أَنْسَبُ|more fitting|ن س ب|elative
+أَوَلَمَّا|and when?|ل م م|أَ + وَ + لَمَّا
+أُمْنِيَّةً|a wish|م ن ي|noun
+إِصْرَارِ|persisting|ص ر ر|maṣdar · form IV
+اجْتَرَأَ|grew bold|ج ر أ|verb · past · form VIII
+اسْتِبَانَتِهِ|its becoming clear|ب ي ن|maṣdar · form X + ـهِ
+وَاسْتِبَانَتِهِ|and its becoming clear|ب ي ن|وَ + maṣdar · form X + ـهِ
+اسْتِجَابَةً|in answering|ج و ب|maṣdar · form X
+اضْطِرَارٍ|necessity|ض ر ر|maṣdar · form VIII
+وَاضْطِرَارٍ|and necessity|ض ر ر|وَ + maṣdar · form VIII
+اعْتِمَادِهِ|his relying|ع م د|maṣdar · form VIII + ـهِ
+السُّدِّيُّ|al-Suddī|س د د|name
+الِاسْتِنَارَةُ|being lit up|ن و ر|maṣdar · form X
+وَالِاسْتِنَارَةُ|and being lit up|ن و ر|وَ + maṣdar · form X
+الْجُرْجَانِيُّ|al-Jurjānī|ج ر ج|name
+الْحَيَاتَانِ|the two lives|ح ي ي|noun · dual
+الْحَيَاتَيْنِ|the two lives|ح ي ي|noun · dual
+الْقُرْبَةُ|drawing near (to Allah)|ق ر ب|noun
+الْمَنْوِيِّ|intended|ن و ي|passive participle
+الْمُتَوَكِّلِ|the one who relies|و ك ل|active participle · form V
+الْمُفْضِي|leading|ف ض و|active participle · form IV
+الْوَاحِدِيُّ|al-Wāḥidī|و ح د|name
+بَطَلَتْ|ceased|ب ط ل|verb · past
+بَهِيمِيَّةٌ|animal|ب ه م|adjective
+بِالتَّوَكُّلِ|by reliance|و ك ل|بِ + maṣdar · form V
+بِالسِّيَاقِ|to the context|س و ق|بِ + noun
+بِالنَّافِعِ|of what benefits|ن ف ع|بِ + active participle
+بِالنُّورِ|with the light|ن و ر|بِ + noun
+بِالْجَوَارِحِ|with the limbs|ج ر ح|بِ + noun · plural
+بِالْمَشْكُوِّ|of the one complained of|ش ك و|بِ + passive participle
+وَالْمَشْكُوِّ|and the one complained to|ش ك و|وَ + passive participle
+تَأْمَنُوا|feel safe|أ م ن|verb · present · you (pl) · jussive
+تَبَاطَأْتُمْ|you were slow|ب ط أ|verb · past · you (pl) · form VI
+تَتَنَاوَلُ|covers|ن و ل|verb · present · form VI
+تَثَاقَلْتُمْ|you hung back|ث ق ل|verb · past · you (pl) · form VI
+تَمَنِّيًا|mere wishing|م ن ي|maṣdar · form V
+تُجْمَعُونَ|you will be gathered|ج م ع|verb · present · passive · you (pl)
+تُعَطِّلْ|cancel out|ع ط ل|verb · present · form II · jussive
+حَكَاهُ|related it|ح ك ي|verb · past + ـهُ
+خُلُوِّ|being empty (of)|خ ل و|maṣdar
+رَجَاءَهُ|his hope|ر ج و|noun + ـهُ
+شَتَّتَ|scattered|ش ت ت|verb · past · form II
+وَشَتَّتَ|and scattered|ش ت ت|وَ + verb · past · form II
+شَكَاهُ|complained of Him|ش ك و|verb · past + ـهُ
+شُعُورُهُ|its sensing|ش ع ر|maṣdar + ـهُ
+فَشُعُورُهُ|so his perception|ش ع ر|فَ + maṣdar + ـهُ
+ضِعْفَيْهَا|twice it|ض ع ف|noun · dual + ـهَا
+عَطَّلَهَا|neglected them|ع ط ل|verb · past · form II + ـهَا
+عِبَارَاتٌ|expressions|ع ب ر|noun · plural
+مُبَاشَرَتُهُ|taking it up|ب ش ر|maṣdar · form III + ـهُ
+فَمُبَاشَرَتُهُ|then taking it up|ب ش ر|فَ + maṣdar · form III + ـهُ
+قِيَامُكَ|your doing|ق و م|maṣdar + ـكَ
+كَحَيَاةِ|like the life (of)|ح ي ي|كَ + noun
+لِحَاجَتِهِمْ|because of their need|ح و ج|لِ + noun + ـهِمْ
+لِرُوحِهِ|for his spirit|ر و ح|لِ + noun + ـهِ
+لِعَدُوِّهِمْ|over their enemy|ع د و|لِ + noun + ـهِمْ
+لِلطَّرِيقِ|to the road|ط ر ق|لِ + noun
+لِيُؤْمِنُوا|to believe|أ م ن|لِ + verb · present · they · form IV
+مَكْرُوهَاتِهِ|what he dislikes|ك ر ه|passive participle · plural + ـهِ
+مُتَسَلِّطِينَ|dominating|س ل ط|active participle · form V · plural
+مُرْتَكِبٌ|committing|ر ك ب|active participle · form VIII
+مِّثْلَيْهَا|twice as much|م ث ل|noun · dual + ـهَا
+نَفْرَتُهُ|his aversion|ن ف ر|noun + ـهُ
+وَنَفْرَتُهُ|and his aversion|ن ف ر|وَ + noun + ـهُ
+هَمَّكَ|your concern|ه م م|noun + ـكَ
+وَأَبْطَأْتُمْ|and you were slow|ب ط أ|وَ + verb · past · you (pl) · form IV
+وَإِحْسَاسُهُ|and its feeling|ح س س|وَ + maṣdar · form IV + ـهُ
+وَتَكَاسَلْتُمْ|and you were lazy|ك س ل|وَ + verb · past · you (pl) · form VI
+وَتَوَحَّدَ|and became the only one|و ح د|وَ + verb · past · form V
+وَتَوَلِّيهِ|and undertaking it|و ل ي|وَ + maṣdar · form V + ـهِ
+وَثَالِثُهَا|and the third of them|ث ل ث|وَ + noun + ـهَا
+وَثَانِيهَا|and the second of them|ث ن ي|وَ + noun + ـهَا
+وَرُكُونِهِ|and his leaning|ر ك ن|وَ + maṣdar + ـهِ
+وَزَرًا|a refuge|و ز ر|noun
+وَقَوَّاكُمْ|and strengthened you|ق و ي|وَ + verb · past · form II + ـكُمْ
+وَمَعْقِلًا|and a stronghold|ع ق ل|وَ + noun
+وَمَنَعَكُمْ|and protected you|م ن ع|وَ + verb · past + ـكُمْ
+وَوُضُوحِهِ|and its clarity|و ض ح|وَ + maṣdar + ـهِ
+يَتَظَلَّمُ|complains of wrong|ظ ل م|verb · present · form V
+يَحْجِزُ|holds back|ح ج ز|verb · present
+يَقْتَبِسُونَ|take light|ق ب س|verb · present · they · form VIII
+يُحَقِّقُ|makes real|ح ق ق|verb · present · form II
+يُحْصِيهِ|can count it|ح ص ي|verb · present · form IV + ـهِ
+يُشْتَكَى|is complained of|ش ك و|verb · present · passive · form VIII
+يُضْعِفُهُ|weakens it|ض ع ف|verb · present · form IV + ـهُ
+يُضْعِفْهُ|weaken it|ض ع ف|verb · present · form IV · jussive + ـهُ
+يُمَكِّنُكُمْ|enables you|م ك ن|verb · present · form II + ـكُمْ
+تَوَكُّلٌ|reliance|و ك ل|maṣdar · form V
+تَوَكُّلُ|the reliance (of)|و ك ل|maṣdar · form V
+فَتَوَكُّلُ|so the reliance (of)|و ك ل|فَ + maṣdar · form V
+وَتَوَكُّلُ|and the reliance (of)|و ك ل|وَ + maṣdar · form V
+ذُمَّ|he is blamed|ذ م م|verb · past · passive
+رَبْطَ|linking|ر ب ط|maṣdar
+جَعْلِهِمْ|making them|ج ع ل|maṣdar + ـهِمْ
+تَرْكِهَا|leaving it|ت ر ك|maṣdar + ـهَا
+نَفْخُ|the breathing (of)|ن ف خ|maṣdar
+وَنَفْخُ|and the breathing (of)|ن ف خ|وَ + maṣdar
+قُتِلُوا|were killed|ق ت ل|verb · past · passive · they
+الْمُسَبَّبِ|the effect|س ب ب|passive participle · form II
+الْمُوصِلِ|leading (to)|و ص ل|active participle · form IV
+تُبْطِلْ|nullify|ب ط ل|verb · present · form IV · jussive
+يَنْطِقِ|speak|ن ط ق|verb · present · jussive
+يَنْفُخَ|breathes|ن ف خ|verb · present · subjunctive
+يُضْعِفُ|weakens|ض ع ف|verb · present · form IV
+يُلْجَأُ|one takes refuge|ل ج أ|verb · present · passive
+يُنَزِّلُ|sends down|ن ز ل|verb · present · form II
+وَقَهْرَهُمْ|and their overpowering|ق ه ر|وَ + maṣdar + ـهُمْ
+بُعْدُهُ|his distance|ب ع د|noun + ـهُ
+فَعَلْتَهُ|you did it|ف ع ل|verb · past · you + ـهُ
+أَتَيْتَ|you have brought|أ ت ي|verb · past · you
+شَكَوْتَ|you complain|ش ك و|verb · past · you
+أَحْكَمِ|the wisest (of)|ح ك م|elative
+نَّفْسِكَ|yourself|ن ف س|noun + ـكَ
