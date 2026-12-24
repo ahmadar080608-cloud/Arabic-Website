@@ -1,0 +1,78 @@
+آثِمٌ|sinful|أ ث م|active participle
+أَعْبُدُهُ|I worship Him|ع ب د|verb · present · I + ـهُ
+أَمَرْتُكَ|I commanded you|أ م ر|verb · past · I + ـكَ
+فَعَصَيْتَنِي|and you disobeyed me|ع ص ي|فَ + verb · past · you + ـنِي
+أُثِيبَ|he is rewarded|ث و ب|verb · past · passive · form IV
+أُكَذِّبُ|I deny|ك ذ ب|verb · present · I · form II
+التَّلَازُمِ|being bound together|ل ز م|maṣdar · form VI
+التَّلَبُّسُ|being engaged in|ل ب س|maṣdar · form V
+وَالتَّلَبُّسُ|and being engaged in|ل ب س|وَ + maṣdar · form V
+الذَّرَائِعِ|the means|ذ ر ع|noun · plural
+وَالذَّرَائِعِ|and the means|ذ ر ع|وَ + noun · plural
+الِانْتِهَاءُ|refraining|ن ه ي|maṣdar · form VIII
+الْأَخْرَسَ|the mute|خ ر س|adjective
+الْأَصْلِيِّ|original|أ ص ل|adjective
+الْإِعْدَامُ|bringing to non-existence|ع د م|maṣdar · form IV
+الْإِلْزَامَ|obligation|ل ز م|maṣdar · form IV
+الْإِيجَادُ|bringing into being|و ج د|maṣdar · form IV
+الْتَزَمَ|held (the view)|ل ز م|verb · past · form VIII
+الْجَازِمَةِ|firm|ج ز م|active participle
+الْقَبَائِحِ|ugly deeds|ق ب ح|noun · plural
+الْمَجْبُوبَ|the castrated man|ج ب ب|passive participle
+الْمَفْسَدَةِ|the harm|ف س د|noun
+الْمُسْلِمَانِ|the two Muslims|س ل م|active participle · form IV · dual
+الْمُضَادَّةِ|opposing|ض د د|active participle · form III
+لِمُضَادَّتِهِ|for its opposing|ض د د|لِ + maṣdar · form III + ـهِ
+بِاجْتِنَابِ|by avoiding|ج ن ب|بِ + maṣdar · form VIII
+بِالضِّدِّ|with the opposite|ض د د|بِ + noun
+لِضِدِّ|for the opposite (of)|ض د د|لِ + noun
+بِاللُّزُومِ|by necessity|ل ز م|بِ + maṣdar
+بِالْقَصْدِ|by intention|ق ص د|بِ + maṣdar
+بِالْمَقْدُورِ|with what is possible|ق د ر|بِ + passive participle
+بِبَالِ|in the mind (of)|ب و ل|بِ + noun
+بِسَيْفَيْهِمَا|with their swords|س ي ف|بِ + noun · dual + ـهِمَا
+بِنِيَّتِهِ|by his intention|ن و ي|بِ + noun + ـهِ
+تَدَعُنِي|let me|و د ع|verb · present + ـنِي
+تَلْزَمُهُ|are binding on him|ل ز م|verb · present + ـهُ
+تَوَاجَهَ|face each other|و ج ه|verb · past · form VI
+تُبْدُوا|you show|ب د و|verb · present · you (pl) · form IV · jussive
+تُخْفُوهُ|you hide it|خ ف ي|verb · present · you (pl) · form IV · jussive + ـهُ
+حَاكِمَةٌ|ruling|ح ك م|active participle
+شَهْوَتِي|my desire|ش ه و|noun + ـي
+وَإِرَادَتِي|and my will|ر و د|وَ + maṣdar · form IV + ـي
+عَدَمِيٌّ|of non-being|ع د م|adjective
+كَاتِمِ|the one who hides|ك ت م|active participle
+لَعَمِلْتُ|I would do|ع م ل|لَ + verb · past · I
+لِلصِّدْقِ|for truthfulness|ص د ق|لِ + noun
+لِلنَّاهِي|of the one who forbids|ن ه ي|لِ + active participle
+لِلْعِفَّةِ|for chastity|ع ف ف|لِ + noun
+لِلْمَأْمُورِ|to what is commanded|أ م ر|لِ + passive participle
+مَطْلُوبًا|sought|ط ل ب|passive participle
+مُذْنِبًا|sinful|ذ ن ب|active participle · form IV
+مُرَادُهَا|its aim|ر و د|passive participle · form IV + ـهَا
+مُسَيْطِرَةٌ|dominating|س ط ر|active participle
+مُشْتَغِلًا|busy|ش غ ل|active participle · form VIII
+مُطِيعًا|obedient|ط و ع|active participle · form IV
+مُمْتَثِلُ|the one who carries out|م ث ل|active participle · form VIII
+نَهَانِي|He forbade me|ن ه ي|verb · past + ـنِي
+وَأُؤْمِنُ|and I believe|أ م ن|وَ + verb · present · I · form IV
+وَارْتَكَبَ|and committed|ر ك ب|وَ + verb · past · form VIII
+وَالسَّبِّ|and insulting|س ب ب|وَ + maṣdar
+وَالِاقْتِضَاءِ|and entailment|ق ض ي|وَ + maṣdar · form VIII
+وَامْتِنَاعِهِ|and his refraining|م ن ع|وَ + maṣdar · form VIII + ـهِ
+وُجُودِيًّا|existent|و ج د|adjective
+يَحْمَدُونَ|praise|ح م د|verb · present · they
+يُؤَاخِذُكُم|He takes you to task|أ خ ذ|verb · present · form III + ـكُمْ
+يُجَازَ|be repaid|ج ز ي|verb · present · passive · form III · jussive
+يُخْلَقُوا|they were created|خ ل ق|verb · present · passive · they · jussive
+أُبْغِضُ|I hate|ب غ ض|verb · present · I · form IV
+أُصَدِّقُ|I affirm|ص د ق|verb · present · I · form II
+اجْتَنَبَ|avoided|ج ن ب|verb · past · form VIII
+ذَكَرُهُ|his male organ|ذ ك ر|noun + ـهُ
+عَدَمٌ|non-being|ع د م|noun
+عُدَّ|he is counted|ع د د|verb · past · passive
+قَوْلَيِ|the two views (of)|ق و ل|noun · dual
+مُنَفِّذُ|the one who carries out|ن ف ذ|active participle · form II
+وَكَفٌّ|and holding back|ك ف ف|وَ + maṣdar
+يُثَبْ|is rewarded|ث و ب|verb · present · passive · form IV · jussive
+يُعَاقَبْ|is punished|ع ق ب|verb · present · passive · form III · jussive
