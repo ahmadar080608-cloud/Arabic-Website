@@ -10,7 +10,7 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 ʿUmdat al-Aḥkām is NOT locked: it is written to ../umdah.js (Ḥadīth tab).
 
 ## Where each book stands (next = where to continue)
-- al-Fawāʾid (fw): fw-1 to fw-50 (… fw-49 “you may dislike a thing and it is good for you”, contentment, the duʿāʾ for worry; fw-50 zuhd in the world, the two looks). Next: “قاعدة أساس كل خير أن تعلم أن ما شاء الله كان” (Fawaid JK000060 line 1956).
+- al-Fawāʾid (fw): fw-1 to fw-52 (… fw-51 tawfīq and khidhlān; fw-52 sayings on the heart). Next: “فائدة جليلة كل من آثر الدنيا من أهل العلم” (Fawaid JK000060 line 2019).
 - Ṣayd al-Khāṭir (sk): introduction + fuṣūl to sk-43 (… sk-36 Sharaf al-Bashar … sk-43 al-Naẓāfah wa al-Jamāl; sk-39 and sk-41 carry a short note on tawassul / taʾwīl; sk-41 titled مسألة الصفات as in the Shamela edition). Left out with a note: “Dawr al-Marʾah” and “al-Shahawāt Muhlikah”. Next: “فصل اخشوشنوا” (SaydKhatir JK010547 line 1758). The Shamela edition (…Shamela0012028-ara1) is a useful check for garbled JK lines.
 - ʿUmdat al-Aḥkām (um): COMPLETE — all 423 ḥadīth (um-1 to um-70). SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
 - al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-18 (to Abū al-Dardāʾ weeping at the conquest of Cyprus). Next: “وقال علي بن الجعد حدثنا شعبة … لن يهلك الناس حتى يعذروا من أنفسهم” (DaWaDawa JK000062 line 845).
