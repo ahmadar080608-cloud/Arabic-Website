@@ -513,3 +513,10 @@
 وَنَقَرُّ|and we are delighted|ق ر ر|وَ + verb · present · 1st plural
 وَقْعِ|the blow of|و ق ع|verbal noun
 فَاسْتَوْحَشَ|then felt afraid|و ح ش|فَ + verb (form X) · past
+الْفَاقَةِ|poverty, dire need|ف و ق|noun · majrūr
+يَتَرَكَّبُ|it is made up (of)|ر ك ب|verb · present · form V
+يُغَطِّي|it covers|غ ط ي|verb · present · form II
+حَبَّ|grains (as bait) of|ح ب ب|noun · manṣūb
+حَبِّ|the grains of|ح ب ب|noun · majrūr
+وَصَرْفِهَا|and turning it (to)|ص ر ف|وَ + maṣdar + ـهَا
+فَظَنَنْتَ|so you thought|ظ ن ن|فَ + verb · past · you
