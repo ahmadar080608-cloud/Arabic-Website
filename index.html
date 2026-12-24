@@ -840,7 +840,7 @@ html,body{overflow-x:hidden}
 </div></header>
 <div id="moreDim"></div><div id="moreSheet"></div>
 <main id="app"></main>
-<script src="cards.js?v=202611292351"></script>
+<script src="cards.js?v=1798118638"></script>
 <script src="sentences.js?v=202611292351"></script>
 <script src="gen.js?v=202611292351"></script>
 <script src="generator.js?v=202611292351"></script>
@@ -1218,6 +1218,11 @@ const CARD_BY_ID={}; CARDS.forEach(c=>CARD_BY_ID[c.id]=c);
 // ---- my own cards (added from what I read) — kept in S.mine so they sync with the account ----
 S.mine=S.mine||{};
 function loadMine(){
+  // older verb cards added from reading kept the maṣdar as a 4th form: move it to its own card (once)
+  if(!S.msdSplit){ for(const m of Object.values(S.mine||{})){ if(m.del||m.cat!=='Verbs') continue; const P=m.ar.split(/\s*\/\s*/); if(P.length!==4) continue;
+      const msd=P[3]; m.ar=P.slice(0,3).join(' / ');
+      if(msd&&msd!=='—'&&!inDeck(msd)&&!Object.values(S.mine).some(x=>!x.del&&x.ar===msd)){ const id=m.id+'m'; S.mine[id]={...m,id,ar:msd,pl:'',g:'',en:gerund(m.en)||m.en,cat:'Verbal Nouns (Maṣdar)',t:Date.now()}; } }
+    S.msdSplit=1; save(); }
   for(const m of Object.values(S.mine||{})){
     const have=CARD_BY_ID[m.id];
     if(m.del){ if(have){ const i=CARDS.indexOf(have); if(i>=0) CARDS.splice(i,1); const a=cats[have.cat]||[], j=a.indexOf(have); if(j>=0) a.splice(j,1); delete CARD_BY_ID[m.id]; } continue; }
@@ -1937,7 +1942,7 @@ function saveAdd(g){
     cards.push({...base, en:t(g.en), ar:t(g.ar), pl:t(g.pl), g:g.gen, cat:'My Words'});
   } else {
     if(!t(g.past)||!t(g.en)) return needFill(['en','past'].filter(k=>!t(g[k])),'Type the meaning (e.g. “to go”) and the past tense first');
-    const f=[t(g.past),t(g.pres),t(g.cmd),t(g.msd)]; while(!f[f.length-1]) f.pop();
+    const f=[t(g.past),t(g.pres),t(g.cmd)]; while(f.length&&!f[f.length-1]) f.pop();   // the maṣdar gets its own card below
     cards.push({...base, en:t(g.en), ar:f.map(x=>x||'—').join(' / '), pl:'', g:'', cat:'Verbs'});
     if(t(g.fa)) cards.push({...base, en:t(g.faEn)&&t(g.faEn)!=='Someone who'?t(g.faEn):'Someone who '+t(g.en).replace(/^to\s+/,''), ar:t(g.fa), pl:'', g:'m', cat:'Ism Fāʿil (Doers)'});
     if(t(g.msd)) cards.push({...base, en:t(g.msdEn)||gerund(g.en)||t(g.en), ar:t(g.msd), pl:t(g.msdPl), g:g.msdGen||'', cat:'Verbal Nouns (Maṣdar)'});
@@ -1991,8 +1996,20 @@ function addChapterForm(id){
 }
 // books Claude prepared are kept in books/library.enc, locked with a password, so the public site doesn't expose them
 // the password is remembered on this device after it works once, so new chapters unlock by themselves
+// a password box inside the page (phone browsers and in-app browsers often block the pop-up kind)
+function askPw(){ return new Promise(done=>{
+  const bg=document.createElement('div'); bg.className='modal-bg';
+  bg.innerHTML=`<div class="modal"><h3 style="margin-top:0">Unlock your books</h3><p class="small muted">Type the password Claude gave you for your books.</p>
+    <input id="pwIn" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" style="width:100%;font-size:17px;padding:10px;border-radius:10px;border:1px solid var(--line)">
+    <div class="rpt-b" style="margin-top:12px"><span style="flex:1"></span><button class="ghost" id="pwX">Cancel</button><button class="cta" id="pwOk">Unlock</button></div></div>`;
+  document.body.appendChild(bg); const i=bg.querySelector('#pwIn'); setTimeout(()=>i.focus(),50);
+  const end=v=>{ bg.remove(); done(v); };
+  bg.querySelector('#pwOk').onclick=()=>end(i.value.trim()||null); bg.querySelector('#pwX').onclick=()=>end(null);
+  i.onkeydown=e=>{ if(e.key==='Enter') end(i.value.trim()||null); }; bg.onclick=e=>{ if(e.target===bg) end(null); };
+}); }
 async function unlockLibrary(saved){
-  let pw=saved||prompt('Type the password Claude gave you for your books:'); if(!pw) return false;
+  if(typeof saved!=='string') saved=null;
+  let pw=saved||await askPw(); if(!pw) return false;
   if(!saved) toast('Unlocking…');
   try{
     const L=libInfo||await (await fetch('books/library.enc?'+Date.now())).json();
@@ -2024,7 +2041,7 @@ function newBookForm(){
 function renderBooks(){
   const app=$('#app'), LV=[2,1,0].includes(S.bkTl)?S.bkTl:2, tapBk=t=>tapArL(t,LV);
   const head=bk.h?hadithHead():`<div class="pagehead grain g1"><i class="bgl">كتب</i><span class="otag">My books</span><div class="ph-ar">مَكْتَبَتِي</div><div class="ph-en">Read your books — tap any word for its meaning and root</div></div>${readTabs('b')}`;
-  const books=Object.values(S.books).filter(b=>!['jawami-akhbar','tafsir-saadi','umdat-ahkam'].includes(b.id));  // these open from the Ḥadīth and Qurʾān tabs
+  const books=Object.values(S.books).filter(b=>!['jawami-akhbar','umdat-ahkam'].includes(b.id));  // these open from the Ḥadīth and Qurʾān tabs
   if(bk.book&&!S.books[bk.book]) bk.book=null;
   if(!bk.book){
     curGloss=null;
@@ -2037,7 +2054,7 @@ function renderBooks(){
     app.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{ bk.book=x.dataset.b; bk.ch=null; renderBooks(); scrollTo(0,0); });
     $('#bkFile').onchange=e=>{ if(e.target.files[0]) importBookFile(e.target.files[0]); };
     $('#bkNew').onclick=newBookForm;
-    const ul=$('#bkUnlock'); if(ul) ul.onclick=unlockLibrary;
+    const ul=$('#bkUnlock'); if(ul) ul.onclick=()=>unlockLibrary();
     return;
   }
   const b=S.books[bk.book];
