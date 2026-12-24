@@ -1,0 +1,117 @@
+آجَالٍ|appointed terms|أ ج ل|noun · plural
+أَعْمَارٍ|lifespans|ع م ر|noun · plural
+أَحْدَثَهَا|introduced|ح د ث|verb · past · form IV + ـهَا
+أَخْطَاءِ|the mistakes (of)|خ ط أ|noun · plural
+أَرْجُو|I hope (in)|ر ج و|verb · present · I
+إِمَارَةٍ|a position of rule|أ م ر|noun
+اثْنَتَانِ|two things|ث ن ي|number · dual
+الدَّنَاءَاتِ|base things|د ن أ|noun · plural
+الدَّنِيئَةِ|base|د ن أ|adjective
+وَالدَّنَاءَةُ|and baseness|د ن أ|وَ + noun
+وَالدَّنَاءَةِ|and baseness|د ن أ|وَ + noun
+الرَّزِيَّةِ|a calamity|ر ز أ|noun
+الرَّوَابِطِ|the bonds|ر ب ط|noun · plural
+الرَّوَايَا|reports|ر و ي|noun · plural
+رَوَايَا|reports (of)|ر و ي|noun · plural
+الرُّسُومِ|customs|ر س م|noun · plural
+وَالرُّسُومِ|and customs|ر س م|وَ + noun · plural
+الزَّمَنُ|time|ز م ن|noun
+السُّفْلِيَّاتِ|lowly things|س ف ل|noun · plural
+بِالسُّفْلِيَّاتِ|with lowly things|س ف ل|بِ + noun · plural
+النَّوْحُ|wailing|ن و ح|maṣdar
+وَالنَّوْحُ|and wailing|ن و ح|وَ + maṣdar
+الِاسْتِئْثَارُ|keeping things for oneself|أ ث ر|maṣdar · form X
+وَالِاسْتِئْثَارُ|and keeping things for oneself|أ ث ر|وَ + maṣdar · form X
+الِانْشِغَالِ|being busy|ش غ ل|maṣdar · form VII
+الْأَنَاةِ|deliberateness|أ ن ي|noun
+الْخَارِجِيَّةُ|external|خ ر ج|adjective
+الْخَدِيعَةُ|deception|خ د ع|noun
+الْخِدَاعُ|tricking|خ د ع|maṣdar · form III
+الْعُرَى|handholds|ع ر و|noun · plural
+الْمَعْذِرَةِ|excuse|ع ذ ر|noun
+الْمَكْرُوهَانِ|the two disliked things|ك ر ه|passive participle · dual
+الْمُتَّبَعَةِ|followed|ت ب ع|passive participle · form VIII
+الْمُكَافَأَةِ|repaying|ك ف أ|maṣdar · form III
+بِأَيِّهِمَا|with which of the two|أ ي ي|بِ + noun + ـهِمَا
+بِالْمَطْلُوبِ|to the goal|ط ل ب|بِ + passive participle
+بِالْمُبَاحَاتِ|to permitted things|ب و ح|بِ + passive participle · form IV · plural
+بِصِيَاحٍ|with shouting|ص ي ح|بِ + maṣdar
+تَخْمُدُ|dies down|خ م د|verb · present
+تَنْطَفِئُ|goes out|ط ف أ|verb · present · form VII
+تَرْبُو|swells|ر ب و|verb · present
+وَتَرْبُو|and swells|ر ب و|وَ + verb · present
+تَعُوقُهُ|hold him back|ع و ق|verb · present + ـهُ
+تَوَحَّدَ|became one|و ح د|verb · past · form V
+تُوَحِّدُ|makes one|و ح د|verb · present · form II
+تُحْصِيهَا|you cannot fully handle|ح ص ي|verb · present · form IV + ـهَا
+تُخَلِّصُهَا|you rescue|خ ل ص|verb · present · form II + ـهَا
+تُنْجِيهَا|you save|ن ج و|verb · present · form IV + ـهَا
+حَبَائِلُ|snares (of)|ح ب ل|noun · plural
+شِبَاكُ|nets|ش ب ك|noun · plural
+وَمَصَائِدُ|and traps|ص ي د|وَ + noun · plural
+خَوَاتِمُهُ|its endings|خ ت م|noun · plural + ـهُ
+دَبْرًا|late|د ب ر|noun
+رَذِيلٍ|vile|ر ذ ل|adjective
+زَارِعٍ|sower|ز ر ع|active participle
+زَلَّاتِ|the slips (of)|ز ل ل|noun · plural
+سَادَةٌ|masters|س و د|noun · plural
+سِبَابَهُ|insulting him|س ب ب|maṣdar · form III + ـهُ
+وَسِبَابَهُ|and insulting him|س ب ب|وَ + maṣdar · form III + ـهُ
+صَبِيَّهُ|his child|ص ب و|noun + ـهُ
+عَلَائِقِ|the attachments (of)|ع ل ق|noun · plural
+عَوَاقِبُهَا|their outcomes|ع ق ب|noun · plural + ـهَا
+فَالْفَخْرُ|so boasting|ف خ ر|فَ + noun
+فَقَدَهُمَا|lacks them both|ف ق د|verb · past + ـهُمَا
+فُسُوقٌ|wickedness|ف س ق|maṣdar
+لَحَثَوْتُمْ|you would throw|ح ث و|لَ + verb · past · you (pl)
+لَرَمَيْتُمْ|you would throw|ر م ي|لَ + verb · past · you (pl)
+لَلْعَطْفَ|surely kindness|ع ط ف|لَ + maṣdar
+لَلصَّبْرَ|surely patience|ص ب ر|لَ + maṣdar
+لَيَصْدُقُ|keeps telling the truth|ص د ق|لَ + verb · present
+لِلتَّابِعِ|for the follower|ت ب ع|لِ + active participle
+لِلْمَتْبُوعِ|for the one followed|ت ب ع|لِ + passive participle
+لِلصَّادِقِ|of the truthful|ص د ق|لِ + active participle
+لِلْكَاذِبِ|of the liar|ك ذ ب|لِ + active participle
+مَمَرِّ|the passing (of)|م ر ر|noun
+مَنْقُوصَةٍ|decreasing|ن ق ص|passive participle
+مُحْدَثَاتُهَا|the newly invented of them|ح د ث|passive participle · form IV · plural + ـهَا
+مُحْدَثَةٍ|newly invented thing|ح د ث|passive participle · form IV
+هَاجَتْ|it flares up|ه ي ج|verb · past
+وَأَلْهَى|and distracted|ل ه و|وَ + verb · past · form IV
+وَإِبَاءُ|and refusing|أ ب ي|وَ + maṣdar
+وَاسْتِبْدَالُ|and exchanging|ب د ل|وَ + maṣdar · form X
+وَبَهْجَتَهَا|and its beauty|ب ه ج|وَ + noun + ـهَا
+وَطَغَتْ|and transgressed|ط غ ي|وَ + verb · past
+وَمُجَالَسَتُهُمْ|and sitting with them|ج ل س|وَ + maṣdar · form III + ـهُمْ
+وَيَرْفُضُ|and rejects|ر ف ض|وَ + verb · present
+يَأْجُرْهُ|reward him|أ ج ر|verb · present · jussive + ـهُ
+يَسْتَكْبِرْ|is arrogant|ك ب ر|verb · present · form X · jussive
+يَطُولَنَّ|let (it) grow long|ط و ل|verb · present · emphatic
+يُلْهِيَنَّكُمُ|let it distract you|ل ه و|verb · present · form IV · emphatic + ـكُمْ
+يَعْفُ|pardons|ع ف و|verb · present · jussive
+يَكْظِمِ|holds back|ك ظ م|verb · present · jussive
+يَهْجُرَ|cut off|ه ج ر|verb · present · subjunctive
+يُنْجِزَهُ|fulfil it|ن ج ز|verb · present · form IV · subjunctive + ـهُ
+الْقَصَصِ|stories|ق ص ص|noun
+الْمِلَلِ|religions|م ل ل|noun · plural
+الْهِمَّةَ|resolve|ه م م|noun
+بُلِيتُ|I am tested|ب ل و|verb · past · passive · I
+شَتْمَهُ|abusing him|ش ت م|maṣdar + ـهُ
+شَقِيَ|was wretched|ش ق و|verb · past
+صِدِّيقًا|a truthful one|ص د ق|noun · intensive
+قَسَمٍ|an oath|ق س م|noun
+قَطْعُ|cutting|ق ط ع|maṣdar
+وَقَطْعُهَا|and cutting them|ق ط ع|وَ + maṣdar + ـهَا
+مِزَاحٌ|joking|م ز ح|maṣdar
+هَزْلٌ|jest|ه ز ل|noun
+هُجْرًا|rarely|ه ج ر|noun
+وَأَوْثَقَ|and the firmest (of)|و ث ق|وَ + elative
+وَدَّ|wished|و د د|verb · past
+يَحْصُدَ|reap|ح ص د|verb · present · subjunctive
+يَعِدَ|promise|و ع د|verb · present · subjunctive
+يُسَلِّمَ|greets|س ل م|verb · present · form II · subjunctive
+يُسْبَقُ|is outstripped|س ب ق|verb · present · passive
+يُكْتَبَ|is written|ك ت ب|verb · present · passive · subjunctive
+يُنْزِلُ|sends down|ن ز ل|verb · present · form IV
+يَقْرُبُ|is near|ق ر ب|verb · present
+وَطَلَبُ|and seeking|ط ل ب|وَ + maṣdar
