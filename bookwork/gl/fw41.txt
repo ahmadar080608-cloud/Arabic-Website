@@ -1,0 +1,163 @@
+آفَتُهُ|its bane|ء و ف|noun + ـهُ
+فَآفَتُهُ|then its bane|ء و ف|فَ + noun + ـهُ
+الْآفَتَانِ|the two banes|ء و ف|noun · dual
+أَبْعَادِهَا|its dimensions|ب ع د|noun · plural + ـهَا
+أَثْبَتَهَا|established them|ث ب ت|verb · past · form IV + ـهَا
+أَدْوَائِهَا|its diseases|د و ي|noun · plural + ـهَا
+وَأَدْوَائِهَا|and its diseases|د و ي|وَ + noun · plural + ـهَا
+أَعْضَاءَهُ|his limbs|ع ض و|noun · plural + ـهُ
+أَعْطِ|give!|ع ط و|verb · command · form IV
+أَقْلَقَهُ|troubled him|ق ل ق|verb · past · form IV + ـهُ
+أَمْرَاضِهَا|its illnesses|م ر ض|noun · plural + ـهَا
+أَنْكَادَهَا|its hardships|ن ك د|noun · plural + ـهَا
+وَأَنْكَادَهَا|and its hardships|ن ك د|وَ + noun · plural + ـهَا
+أُعِيرَتْهَا|it was lent them|ع و ر|verb · past · passive · form IV + ـهَا
+إِجْبَارٍ|compulsion|ج ب ر|maṣdar · form IV
+إِكْرَاهٍ|coercion|ك ر ه|maṣdar · form IV
+ارْضَ|be content!|ر ض ي|verb · command
+التَّسَابُقُ|racing one another|س ب ق|maṣdar · form VI
+التَّكَلُّمِ|speaking|ك ل م|maṣdar · form V
+السِّيَاسَاتِ|political rulings|س و س|noun · plural
+النَّفْسَانِيَّةُ|of the lower self|ن ف س|adjective
+الِاسْتِشْفَاءِ|seeking healing|ش ف ي|maṣdar · form X
+الِاسْتِمَاعِ|listening|س م ع|maṣdar · form VIII
+الْحَرَجُ|the unease|ح ر ج|noun
+وَالْحَرَجُ|and the unease|ح ر ج|وَ + noun
+الْقِيَاسَاتِ|the analogies|ق ي س|noun · plural
+الْمَعْقُولَاتِ|rational arguments|ع ق ل|noun · plural
+الْمَفْهُومَةُ|understood|ف ه م|passive participle
+الْمُعَارِ|the lent (thing)|ع و ر|passive participle · form IV
+الْمُعِيرُ|the lender|ع و ر|active participle · form IV
+الْمُنْفَصِلَةُ|separate|ف ص ل|active participle · form VII
+انْقِيَادُهُ|its submission|ق و د|maṣdar · form VII + ـهُ
+وَانْقِيَادُهُ|and its submission|ق و د|وَ + maṣdar · form VII + ـهُ
+بِإِدْرَاكِهِ|by grasping it|د ر ك|بِ + maṣdar · form IV + ـهِ
+بِالْأَلْفَاظِ|to the words|ل ف ظ|بِ + noun · plural
+بِالْفَلَكِ|of the celestial orbits|ف ل ك|بِ + noun
+بِانْتِبَاهٍ|attentively|ن ب ه|بِ + maṣdar · form VIII
+بِجِنْسِهَا|with their kind|ج ن س|بِ + noun + ـهَا
+بِخِدْمَتِهِمْ|with serving them|خ د م|بِ + noun + ـهِمْ
+بِدْعَتَهُ|his innovation|ب د ع|noun + ـهُ
+بِرُجُوعِهِ|by his taking (it) back|ر ج ع|بِ + maṣdar + ـهِ
+بِسَلَامَةِ|in the soundness (of)|س ل م|بِ + noun
+بِضَرَرِهَا|to its harm|ض ر ر|بِ + noun + ـهَا
+بِعَجْزٍ|through inability|ع ج ز|بِ + noun
+بِعَدَدِ|of the number (of)|ع د د|بِ + noun
+بِعُبُودِيَّةِ|with servitude to|ع ب د|بِ + noun
+تَأْتُونَ|you (all) bring|أ ت ي|verb · present · you (pl)
+تَأْوِيلَاتٍ|far-fetched interpretations|أ و ل|noun · plural
+تَحْكِيمِهِ|making it the judge|ح ك م|maṣdar · form II + ـهِ
+تَعْتَادَ|it grows used to|ع و د|verb · present · form VIII
+تَهْجُرَهُ|you leave it|ه ج ر|verb · present · you + ـهُ
+تُشَارِكُكَ|shares with you|ش ر ك|verb · present · form III + ـكَ
+تُعَذَّبُ|is tormented|ع ذ ب|verb · present · passive · form II
+وَتَتَعَذَّبُ|and is tormented|ع ذ ب|وَ + verb · present · form V
+حَقِيقِيٌّ|real|ح ق ق|adjective
+حَلَالِهِ|its lawful|ح ل ل|noun + ـهِ
+وَحَرَامِهِ|and its unlawful|ح ر م|وَ + noun + ـهِ
+حُفِظَتْ|were protected|ح ف ظ|verb · past · passive
+حُقِنَتْ|was spared (blood)|ح ق ن|verb · past · passive
+حُمِيَ|was guarded|ح م ي|verb · past · passive
+حِرْمَانِ|depriving|ح ر م|maṣdar
+خَسَاسَةٌ|baseness|خ س س|noun
+خُضُوعُهُ|its humbling|خ ض ع|maṣdar + ـهُ
+خُلَاصَتُهُ|its essence|خ ل ص|noun + ـهُ
+دَلَالَتِهِ|its meaning|د ل ل|noun + ـهِ
+سَفْكُهَا|their shedding|س ف ك|maṣdar + ـهَا
+سُلِبَتْهَا|it was stripped of them|س ل ب|verb · past · passive + ـهَا
+شَوَائِبِ|the impurities (of)|ش و ب|noun · plural
+عَافِيَتِهَا|their wellbeing|ع ف و|noun + ـهَا
+عَوَارٍ|loans|ع و ر|noun · plural
+غِيَابُ|absence|غ ي ب|maṣdar
+فَمَدْخُولٌ|then it is flawed|د خ ل|فَ + passive participle
+فَمَعِيبٌ|then it is defective|ع ي ب|فَ + passive participle
+فَوْتِهِ|its slipping away|ف و ت|maṣdar + ـهِ
+كَأَحَدِهَا|like one of them|أ ح د|كَ + noun + ـهَا
+كَالْعِلْمِ|like knowledge|ع ل م|كَ + noun
+كَالْكِيرِ|like the bellows|ك ي ر|كَ + noun
+كَالْمَلَابِسِ|such as clothes|ل ب س|كَ + noun · plural
+كَدْحَ|the toil (of)|ك د ح|maṣdar
+يَكْدَحُ|toils|ك د ح|verb · present
+لُزُومِهِ|its clinging|ل ز م|maṣdar + ـهِ
+لِانْحِرَافِهِمْ|because of their deviating|ح ر ف|لِ + maṣdar · form VII + ـهِمْ
+لِضَرْبٍ|for a kind|ض ر ب|لِ + noun
+لِلْحَقِيقَةِ|to reality|ح ق ق|لِ + noun
+لِنَوْعٍ|for a kind|ن و ع|لِ + noun
+مَأْخُوذًا|taken|أ خ ذ|passive participle
+مَشْرُوعًا|legislated|ش ر ع|passive participle
+مَصَاعِبَهَا|its difficulties|ص ع ب|noun · plural + ـهَا
+مَعْلُومِهِ|its object of knowledge|ع ل م|passive participle + ـهِ
+مَفْرُوضَةٌ|supposed|ف ر ض|passive participle
+مَنْقَصَةٌ|a defect|ن ق ص|noun
+وَمَنْقَصَةٌ|and a defect|ن ق ص|وَ + noun
+مَهْجُورًا|forsaken|ه ج ر|passive participle
+مُبْتَدِعًا|an innovator|ب د ع|active participle · form VIII
+مُبْدِعِهَا|its originator|ب د ع|active participle · form IV + ـهَا
+مُتَكَلَّفَةٍ|forced|ك ل ف|passive participle · form V
+مُرَادَةً|intended|ر و د|passive participle · form IV
+مُرَادَةٌ|intended|ر و د|passive participle · form IV
+مُسْتَعَارَةٌ|borrowed|ع و ر|passive participle · form X
+مُسْتَكْرَهَةٍ|strained|ك ر ه|passive participle · form X
+مُشْتَرَكَةٍ|ambiguous|ش ر ك|passive participle · form VIII
+مُطَابَقَتِهِ|its matching|ط ب ق|maṣdar · form III + ـهِ
+مُقَدَّرَةٌ|imagined|ق د ر|passive participle · form II
+مُقْتَبَسًا|drawn (as light)|ق ب س|passive participle · form VIII
+مِسَاحَتِهَا|their area|م س ح|noun + ـهَا
+وَمِسَاحَتِهَا|and their area|م س ح|وَ + noun + ـهَا
+مِنْفَاخِ|the bellows (of)|ن ف خ|noun
+نَقْصِهِ|its deficiency|ن ق ص|noun + ـهِ
+نُسَلِّطْ|We set over|س ل ط|verb · present · we · form II · jussive
+هَدَفُهُ|his aim|ه د ف|noun + ـهُ
+هَلَاكٍ|perishing|ه ل ك|maṣdar
+هُمُومَهَا|its worries|ه م م|noun · plural + ـهَا
+وَغُمُومَهَا|and its griefs|غ م م|وَ + noun · plural + ـهَا
+وَأَشْغَالِهِمْ|and their affairs|ش غ ل|وَ + noun · plural + ـهِمْ
+وَأَمْسَى|and reached the evening|م س و|وَ + verb · past · form IV
+وَاخْتَصَّتْ|and were singled out|خ ص ص|وَ + verb · past · form VIII
+وَالتَّحَاكُمِ|and seeking judgement|ح ك م|وَ + maṣdar · form VI
+وَالسُّلُوكِ|and travelling (the path)|س ل ك|وَ + maṣdar
+وَتَجْرِيدِ|and freeing|ج ر د|وَ + maṣdar · form II
+وَتَحْجِزُ|and holds back|ح ج ز|وَ + verb · present
+وَحَسْرَتُهَا|and its regret|ح س ر|وَ + noun + ـهَا
+وَحَسْرَتِهَا|and its regret|ح س ر|وَ + noun + ـهَا
+وَخُلُوِّهِ|and its being empty|خ ل و|وَ + maṣdar + ـهِ
+وَدَقَائِقِهِ|and its fine details|د ق ق|وَ + noun · plural + ـهِ
+وَضَيَاعِهِ|and its loss|ض ي ع|وَ + maṣdar + ـهِ
+وَعَدَمِهَا|and its absence|ع د م|وَ + noun + ـهَا
+وَمَدَارَاتِهَا|and their orbits|د و ر|وَ + noun · plural + ـهَا
+وَمَرَافِقِ|and the comforts (of)|ر ف ق|وَ + noun · plural
+وَمُنَغِّصَاتِهَا|and its troubles|ن غ ص|وَ + noun · plural + ـهَا
+وَنُهَيِّئْ|and We prepare|ه ي أ|وَ + verb · present · we · form II · jussive
+وَيَتَعَامَ|and makes himself blind|ع م ي|وَ + verb · present · form VI · jussive
+وَيَجِدُونَهُ|and they find it|و ج د|وَ + verb · present · they + ـهُ
+وَيَهْجُرُ|and abandons|ه ج ر|وَ + verb · present
+يُمِدَّانِهِ|the two strengthen it|م د د|verb · present · dual · form IV + ـهِ
+وَيُمِدَّانِهِ|and the two strengthen it|م د د|وَ + verb · present · dual · form IV + ـهِ
+وَيُقَوِّيَانِهِ|and the two strengthen it|ق و ي|وَ + verb · present · dual · form II + ـهِ
+وَيُنْتِجَانِ|and the two produce|ن ت ج|وَ + verb · present · dual · form IV
+يَزِيدَانِهِ|the two increase it|ز ي د|verb · present · dual + ـهِ
+يَسْعَوْنَ|they strive|س ع ي|verb · present · they
+يُسَبِّبَانِ|the two cause|س ب ب|verb · present · dual · form II
+يُورِثَانِ|the two produce|و ر ث|verb · present · dual · form IV
+بِمَثَلٍ|with a proverb|م ث ل|بِ + noun
+تَحَمَّلَ|took upon Himself|ح م ل|verb · past · form V
+تَحُولُ|come between|ح و ل|verb · present
+تَخَلُّفُ|the absence (of)|خ ل ف|maṣdar · form V
+فَتَخَلُّفُ|so the absence (of)|خ ل ف|فَ + maṣdar · form V
+صَرْفُهَا|turning them away|ص ر ف|maṣdar + ـهَا
+صُوَرٌ|images|ص و ر|noun · plural
+عَدِمَ|lacked|ع د م|verb · past
+عُصِمَ|was protected|ع ص م|verb · past · passive
+وَعُصِمَ|and was protected|ع ص م|وَ + verb · past · passive
+فَتَدَبَّرْ|so reflect!|د ب ر|فَ + verb · command · form V
+فَشَغَلَ|so he busied|ش غ ل|فَ + verb · past
+وَشَغَلَهُ|and occupied him|ش غ ل|وَ + verb · past + ـهُ
+لَذَّاتِهِ|his pleasures|ل ذ ذ|noun · plural + ـهِ
+نُقَيِّضْ|We assign|ق ي ض|verb · present · we · form II · jussive
+تَنَاوُلِهَا|their consuming|ن و ل|maṣdar · form VI + ـهَا
+الضِّيقُ|the tightness|ض ي ق|noun
+الْمُطَابِقَةِ|matching (reality)|ط ب ق|active participle · form III
+وَيَعْصِرُ|and squeezes|ع ص ر|وَ + verb · present
+وَيُكَدِّرُ|and muddies|ك د ر|وَ + verb · present · form II
+يَقْبَلْ|accept|ق ب ل|verb · present · jussive
+هَمُّهُ|his concern|ه م م|noun + ـهُ
