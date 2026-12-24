@@ -1,0 +1,72 @@
+أَضَعْتَ|you have wasted|ض ي ع|verb · past · you · form IV
+أَضَعْتَهُ|you waste it|ض ي ع|verb · past · you · form IV + ـهُ
+أَطْعَمَتْ|it feeds (others)|ط ع م|verb · past · form IV
+أَعْقَبَتْكَ|they leave you with|ع ق ب|verb · past · form IV + ـكَ
+وَأَعْقَبَتْكَ|and leave you with|ع ق ب|وَ + verb · past · form IV + ـكَ
+أَوْرَثَتْكَ|left you with|و ر ث|verb · past · form IV + ـكَ
+أَيَّامُكَ|your days|ي و م|noun · plural + ـكَ
+أُنْسَكَ|your intimacy|أ ن س|noun + ـكَ
+السَّائِرِ|the traveller|س ي ر|active participle
+الْتَحَقَتْ|it joins|ل ح ق|verb · past · form VIII
+الْمُدِلَّ|the self-satisfied|د ل ل|active participle · form IV
+مُدِلٌّ|self-satisfied|د ل ل|active participle · form IV
+الْمُعَلَّقُ|attached|ع ل ق|passive participle · form II
+الْوَقْتَيْنِ|the two times|و ق ت|noun · dual
+وَقْتَيْنِ|two times|و ق ت|noun · dual
+بِأَحْبَابِهِمْ|with their loved ones|ح ب ب|بِ + noun · plural + ـهِمْ
+بِالِامْتِنَاعِ|by refraining|م ن ع|بِ + maṣdar · form VIII
+وَتَمْتَنِعُ|and you refrain|م ن ع|وَ + verb · present · form VIII
+بِخَطِيئَتِكَ|your sin|خ ط أ|بِ + noun + ـكَ
+بِعَمَلِكَ|of your deeds|ع م ل|بِ + noun + ـكَ
+تَبْكِيَ|you weep|ب ك ي|verb · present · subjunctive
+تَضْحَكْ|you laugh|ض ح ك|verb · present · jussive
+تَحَبَّبْ|make yourself loved|ح ب ب|verb · command · form V
+تَخْدِشْهُ|scratch it|خ د ش|verb · present · jussive + ـهُ
+تَكْسِرْهُ|break it|ك س ر|verb · present · jussive + ـهُ
+تَنَلْ|you will attain|ن ي ل|verb · present · jussive
+تُرِيحُ|rest|ر و ح|verb · present · form IV
+تُصْلِحُهُ|you put right|ص ل ح|verb · present · form IV + ـهُ
+تُلْزِمَ|you hold (yourself)|ل ز م|verb · present · form IV · subjunctive
+جَازِمَةٌ|firm|ج ز م|active participle
+حَفِظْتَهُ|you guard it|ح ف ظ|verb · past · you + ـهُ
+دَعِ|leave!|و د ع|verb · command
+سَعَادَتَكَ|your happiness|س ع د|noun + ـكَ
+وَنَجَاتَكَ|and your salvation|ن ج و|وَ + noun + ـكَ
+صُحْبَتِهِ|His companionship|ص ح ب|noun + ـهِ
+وَمَوَدَّتِهِ|and His love|و د د|وَ + noun + ـهِ
+فَاسْتَغْنِ|then be rich|غ ن ي|فَ + verb · command · form X
+فَافْرَحْ|then rejoice|ف ر ح|فَ + verb · command
+كَالنَّحْلَةِ|like the bee|ن ح ل|كَ + noun
+لِمَعَادِكَ|for your return|ع و د|لِ + noun + ـكَ
+لِيَنَالُوا|to gain|ن ي ل|لِ + verb · present · they
+مُتَفَاخِرٌ|boastful|ف خ ر|active participle · form VI
+مُعَانَاتُهُ|struggling with it|ع ن ي|maṣdar · form III + ـهُ
+وَمُعَانَاتُهُ|and struggling with it|ع ن ي|وَ + maṣdar · form III + ـهُ
+مُقَاسَاتُهُ|enduring it|ق س و|maṣdar · form III + ـهُ
+مُعْتَرِفٌ|admitting|ع ر ف|active participle · form VIII
+مُقِرٌّ|admitting|ق ر ر|active participle · form IV
+مُلُوكِهِمْ|their kings|م ل ك|noun · plural + ـهِمْ
+وَأَسْهَلِهَا|and the easiest of them|س ه ل|وَ + elative + ـهَا
+وَاسْتِعْدَادَهُ|and his preparing|ع د د|وَ + maṣdar · form X + ـهُ
+وَالرَّاحَاتِ|and comforts|ر و ح|وَ + noun · plural
+وَسِرَّكَ|and your inner self|س ر ر|وَ + noun + ـكَ
+وَفُزْتَ|and you win|ف و ز|وَ + verb · past · you
+وَفُصُولٌ|and sections|ف ص ل|وَ + noun · plural
+وَيُمْسِيَ|and reaches evening|م س و|وَ + verb · present · form IV · subjunctive
+يَسْتَقْرِضُهُ|asks him for a loan|ق ر ض|verb · present · form X + ـهُ
+يُقْرِضُهُ|lends Him|ق ر ض|verb · present · form IV + ـهُ
+يَعْمَلَهُ|do it|ع م ل|verb · present · subjunctive + ـهُ
+يُهِمُّ|concerns|ه م م|verb · present · form IV
+بَدَنَكَ|your body|ب د ن|noun + ـكَ
+بَلَغْتَ|you reach|ب ل غ|verb · past · you
+تَجْمَعُ|you gather|ج م ع|verb · present
+تَحَمُّلُ|bearing|ح م ل|maṣdar · form V
+تَعَرَّفُوا|they make themselves known|ع ر ف|verb · past · they · form V
+ذَكَرْتُ|I mentioned|ذ ك ر|verb · past · I
+فَرْضُ|an obligation (on)|ف ر ض|noun
+وَزُهْدٌ|and renunciation|ز ه د|وَ + noun
+أُكْثِرُ|I do much|ك ث ر|verb · present · I · form IV
+وَأَسَفَهُ|and his sorrow|أ س ف|وَ + noun + ـهُ
+وَأَقْبِلْ|and come forward|ق ب ل|وَ + verb · command · form IV
+يَرْغَبُ|desires|ر غ ب|verb · present
+أَكَلَتْ|it eats|أ ك ل|verb · past
