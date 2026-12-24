@@ -1,0 +1,81 @@
+أَسْتَعِينُ|do I seek help|ع و ن|verb · present · I · form X
+اسْتَنْصَرَ|sought help|ن ص ر|verb · past · form X
+وَاسْتَنْصَرَ|and sought help|ن ص ر|وَ + verb · past · form X
+اشْتِقَاقُهَا|its derivation|ش ق ق|maṣdar · form VIII + ـهَا
+التَّحَيُّزُ|siding|ح و ز|maṣdar · form V
+وَالتَّحَيُّزَ|and siding|ح و ز|وَ + maṣdar · form V
+تَحَيُّزِهِ|his siding|ح و ز|maṣdar · form V + ـهِ
+الْأَعْوَانِ|the helps|ع و ن|noun · plural
+الْعَلَائِقِ|worldly ties|ع ل ق|noun · plural
+انْضِمَامِهِ|his joining|ض م م|maṣdar · form VII + ـهِ
+انْطَرَحَ|threw himself down|ط ر ح|verb · past · form VII
+وَانْطَرَحَ|and threw himself down|ط ر ح|وَ + verb · past · form VII
+انْطِرَاحَ|as throws himself down|ط ر ح|maṣdar · form VII
+اهْتِمَامٍ|concern|ه م م|maṣdar · form VIII
+بِأَمَلٍ|any hope|أ م ل|بِ + noun
+بِالسَّيِّئَاتِ|bad things|س و أ|بِ + noun · plural
+بِالْحَسَنَاتِ|good things|ح س ن|بِ + noun · plural
+بِالنُّصْحِ|with sincerity|ن ص ح|بِ + noun
+بِالِاخْتِيَارِ|in choosing|خ ي ر|بِ + maṣdar · form VIII
+بِحَظِّهِ|with his share|ح ظ ظ|بِ + noun + ـهِ
+بِحَمْلِهَا|carrying them|ح م ل|بِ + maṣdar + ـهَا
+بِحَوَائِجِهِ|with his needs|ح و ج|بِ + noun · plural + ـهِ
+بِدَايَاتِهِ|its beginnings|ب د أ|noun · plural + ـهِ
+مَبَادِئَهُ|its beginnings|ب د أ|noun · plural + ـهُ
+بِضَمَانِهِ|with His guarantee|ض م ن|بِ + maṣdar + ـهِ
+ضَمَانِهِ|His guarantee|ض م ن|maṣdar + ـهِ
+ضَمَانًا|a guarantee|ض م ن|maṣdar
+وَالضَّمَانُ|and the guarantee|ض م ن|وَ + maṣdar
+تَارِكٍ|one who leaves off|ت ر ك|active participle
+وَتَارِكٍ|and one who leaves off|ت ر ك|وَ + active participle
+تَسْتَسْهِلْ|think it easy|س ه ل|verb · present · form X · jussive
+تَسْتَصْعِبْ|find hard|ص ع ب|verb · present · form X · jussive
+تَصَدَّوْا|they set out|ص د ي|verb · past · they · form V
+تَعَرَّضُوا|they confronted|ع ر ض|verb · past · they · form V
+تَطْمَعْ|hope for|ط م ع|verb · present · jussive
+تَوْفِيَتِهِ|fulfilling it|و ف ي|maṣdar · form II + ـهِ
+وَتَوْفِيَتِهِ|and fulfilling it|و ف ي|وَ + maṣdar · form II + ـهِ
+جَلْبِهَا|bringing it about|ج ل ب|maṣdar + ـهَا
+حُجِزَ|was held back|ح ج ز|verb · past · passive
+رَاسِخٍ|firm|ر س خ|active participle
+زَادًا|provision|ز و د|noun
+سِوَاهُمَا|anything besides them|س و ي|noun + ـهُمَا
+غِبْطَتُهُ|his joy|غ ب ط|noun + ـهُ
+وَغِبْطَتُهُ|and his joy|غ ب ط|وَ + noun + ـهُ
+كَثِيرِهِ|much of it|ك ث ر|adjective + ـهِ
+وَقَلِيلَهُ|and a little of it|ق ل ل|وَ + adjective + ـهُ
+كِلَاءَتِهِ|His guarding|ك ل أ|noun + ـهِ
+وَكِلَاءَتِهِ|and His guarding|ك ل أ|وَ + noun + ـهِ
+لِحَرْبِهِ|to fight him|ح ر ب|لِ + noun + ـهِ
+لِلْعَدَاوَةِ|hostility|ع د و|لِ + noun
+لِمَعَادٍ|for the return|ع و د|لِ + noun
+مَسَرَّتِهِ|his joy|س ر ر|noun + ـهِ
+مَعَاشِرَهُ|his companions|ع ش ر|noun · plural + ـهُ
+وَمَعَاشِرَهُ|and his companions|ع ش ر|وَ + noun · plural + ـهُ
+مُحَارِبًا|fighting|ح ر ب|active participle · form III
+مُسَالِمٍ|one at peace|س ل م|active participle · form III
+وَمُسَاعِدٍ|and one who helps|س ع د|وَ + active participle · form III
+نَسَبُوهُمْ|they ascribed them|ن س ب|verb · past · they + ـهُمْ
+هَائِبٍ|one in awe|ه ي ب|active participle
+وَحْدَكَ|alone|و ح د|noun + ـكَ
+وَرِعَايَتِهِ|and His care|ر ع ي|وَ + noun + ـهِ
+وَزَاهِدٌ|and a renouncer|ز ه د|وَ + active participle
+وَيَبْتَهِجَ|and rejoices|ب ه ج|وَ + verb · present · form VIII · subjunctive
+وَيَظْفَرَ|and wins|ظ ف ر|وَ + verb · present · subjunctive
+يَظْفَرُ|gains|ظ ف ر|verb · present
+يَتَهَنَّأُ|he enjoys|ه ن أ|verb · present · form V
+يَفِي|keeps (his word)|و ف ي|verb · present
+يَقِينَكَ|your certainty|ي ق ن|noun + ـكَ
+يُخَالِطُهُ|mixes with him|خ ل ط|verb · present · form III + ـهُ
+صِدِّيقٌ|a truthful one (ṣiddīq)|ص د ق|noun · intensive
+وَصِدِّيقٌ|and a truthful one (ṣiddīq)|ص د ق|وَ + noun · intensive
+صَدَقَهُ|was true to Him|ص د ق|verb · past + ـهُ
+صَرْفُ|turning|ص ر ف|maṣdar
+عَبَدَهُ|worshipped Him|ع ب د|verb · past + ـهُ
+تَرْكَهَا|leaving it|ت ر ك|maṣdar + ـهَا
+تُحَدِّثْ|talk (to yourself)|ح د ث|verb · present · form II · jussive
+تَجَرَّدْتَ|you are free|ج ر د|verb · past · you · form V
+نَصَبٍ|toil|ن ص ب|noun
+مُعَظِّمٍ|revering|ع ظ م|active participle · form II
+وَحَمَّلَ|and loaded|ح م ل|وَ + verb · past · form II
+وَيَضْعُفُ|and grows weak|ض ع ف|وَ + verb · present
