@@ -10,7 +10,7 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 ʿUmdat al-Aḥkām is NOT locked: it is written to ../umdah.js (Ḥadīth tab).
 
 ## Where each book stands (next = where to continue)
-- al-Fawāʾid (fw): fw-1 to fw-56 (… fw-55 knowledge is what the Messenger brought; fw-56 the true meaning of faith). Next: “فائدة جليلة انما يجد المشقة فى ترك المألوفات” (Fawaid JK000060 line 2190).
+- al-Fawāʾid (fw): fw-1 to fw-58 (… fw-57 leaving things for Allah; fw-58 the path of the believers and of the criminals). Next: “أرباب الحوائج على باب الملك” (Fawaid JK000060 line 2283).
 - Ṣayd al-Khāṭir (sk): introduction + fuṣūl to sk-43 (… sk-36 Sharaf al-Bashar … sk-43 al-Naẓāfah wa al-Jamāl; sk-39 and sk-41 carry a short note on tawassul / taʾwīl; sk-41 titled مسألة الصفات as in the Shamela edition). Left out with a note: “Dawr al-Marʾah” and “al-Shahawāt Muhlikah”. Next: “فصل اخشوشنوا” (SaydKhatir JK010547 line 1758). The Shamela edition (…Shamela0012028-ara1) is a useful check for garbled JK lines.
 - ʿUmdat al-Aḥkām (um): COMPLETE — all 423 ḥadīth (um-1 to um-70). SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
 - al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-18 (to Abū al-Dardāʾ weeping at the conquest of Cyprus). Next: “وقال علي بن الجعد حدثنا شعبة … لن يهلك الناس حتى يعذروا من أنفسهم” (DaWaDawa JK000062 line 845).
