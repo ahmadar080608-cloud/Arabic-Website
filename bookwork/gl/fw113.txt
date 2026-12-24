@@ -1,0 +1,411 @@
+آذَوْهُ|they harmed him|أ ذ ي|verb · past · they · form IV + ـهُ
+أَبَوَاهُمْ|their two parents|أ ب و|noun · dual + ـهُمْ
+أَبُوءُ|I acknowledge|ب و أ|verb · present · I
+وَأَبُوءُ|and I acknowledge|ب و أ|وَ + verb · present · I
+أَبْقَاهَا|made it last|ب ق ي|verb · past · form IV + ـهَا
+أَدَامَهَا|He makes it last|د و م|verb · past · form IV + ـهَا
+أَسْتَأْهِلُهُ|I am worthy of it|أ ه ل|verb · present · I · form X + ـهُ
+وَأَسْتَأْهِلُهُ|and am worthy of it|أ ه ل|وَ + verb · present · I · form X + ـهُ
+أَهْلِيَّةُ|the fitness (of)|أ ه ل|noun
+وَأَهْلِيَّتِهِ|and its fitness|أ ه ل|وَ + noun + ـهِ
+أَسْتَحِقُّ|I deserve|ح ق ق|verb · present · I · form X
+أَسْتَحِقُّهُ|I deserve it|ح ق ق|verb · present · I · form X + ـهُ
+وَمُسْتَحِقُّهُ|and deserving of it|ح ق ق|وَ + active participle · form X + ـهُ
+أَسْتَوْجِبُهُ|I merit it|و ج ب|verb · present · I · form X + ـهُ
+وَأَسْتَوْجِبُهُ|and merit it|و ج ب|وَ + verb · present · I · form X + ـهُ
+أَقْتَرِفَ|I commit|ق ر ف|verb · present · I · form VIII · subjunctive
+أَمْسَى|reaches evening|م س و|verb · past · form IV
+أَوْدَاجِهِ|his neck veins|و د ج|noun · plural + ـهِ
+أُحْصِيهَا|I count them|ح ص ي|verb · present · I · form IV + ـهَا
+أُزُرِكُمْ|your waist-wraps|أ ز ر|noun · plural + ـكُمْ
+أُزْعِجُوا|they were shaken|ز ع ج|verb · past · passive · they · form IV
+أُعْطِيكُمْ|I give you|ع ط و|verb · present · I · form IV + ـكُمْ
+أُعْطِيتُهُ|I was given it|ع ط و|verb · past · passive · I · form IV + ـهُ
+أُوتِيَهُ|he was given it|أ ت ي|verb · past · passive · form IV + ـهُ
+أُوَفِّيكُمْ|I repay you in full|و ف ي|verb · present · I · form II + ـكُمْ
+إِبْطَانُ|hiding within|ب ط ن|maṣdar · form IV
+وَإِبْطَانُ|and hiding within|ب ط ن|وَ + maṣdar · form IV
+إِتْمَامِهِ|completing it|ت م م|maṣdar · form IV + ـهِ
+إِرَادَاتٌ|wills|ر و د|maṣdar · form IV · plural
+إِهْمَالِهَا|neglecting it|ه م ل|maṣdar · form IV + ـهَا
+وَإِهْمَالِهَا|and neglecting it|ه م ل|وَ + maṣdar · form IV + ـهَا
+ابْتِهَاجُهُ|his delight|ب ه ج|maṣdar · form VIII + ـهُ
+وَابْتِهَاجُهُ|and his delight|ب ه ج|وَ + maṣdar · form VIII + ـهُ
+اسْتَبَّا|insulted each other|س ب ب|verb · past · dual · form VIII
+اسْتَجْمَعَتْ|comes fully to|ج م ع|verb · past · form X
+اسْتَخَفَّهُ|made him light|خ ف ف|verb · past · form X + ـهُ
+اسْتَطَالَتْ|it lorded over|ط و ل|verb · past · form X
+وَاسْتَطَالَتْ|and lorded over|ط و ل|وَ + verb · past · form X
+التَّعْطِيلِ|denial (of the attributes)|ع ط ل|maṣdar · form II
+التَّمَلُّقِ|affectionate pleading|م ل ق|maṣdar · form V
+الرِّيشَةِ|the feather|ر ي ش|noun
+رِيشَةٍ|a feather|ر ي ش|noun
+الزُّنْبُورَ|the hornet|ز ن ب ر|noun
+وَالزُّنْبُورَ|and the hornet|ز ن ب ر|وَ + noun
+الصَّحَابِيِّ|the Companion|ص ح ب|noun
+مُصَاحَبَةِ|accompanying|ص ح ب|maṣdar · form III
+النَّحْلَةَ|the bee|ن ح ل|noun
+النَّوَازِلِ|what befalls|ن ز ل|noun · plural
+وَالنَّوَازِلُ|and what befalls|ن ز ل|وَ + noun · plural
+النَّوْعَانِ|the two kinds|ن و ع|noun · dual
+الِابْتِهَالِ|earnest supplication|ب ه ل|maṣdar · form VIII
+وَالِابْتِهَالِ|and earnest supplication|ب ه ل|وَ + maṣdar · form VIII
+الْبَأْسَاءُ|misery|ب أ س|noun
+الْبَاعِثَةِ|that motivate|ب ع ث|active participle
+بَعَثَتْ|she sent|ب ع ث|verb · past
+الْبُكْمُ|the mute|ب ك م|adjective · plural
+الصُّمُّ|the deaf|ص م م|adjective · plural
+الْخَزَائِنِ|the treasuries|خ ز ن|noun · plural
+الْغُوَاةُ|those who go astray|غ و ي|active participle · plural
+الْمَظْلُومُونَ|the wronged|ظ ل م|passive participle · plural
+الْمُتَّفَقِ|agreed upon|و ف ق|passive participle · form VIII
+بِمُوَافَقَةِ|with the agreement (of)|و ف ق|بِ + maṣdar · form III
+الْمُوَافَقَةَ|agreement|و ف ق|maṣdar · form III
+الْمُوَافَقَةِ|agreement|و ف ق|maṣdar · form III
+وَافَقُوهُمْ|they agree with them|و ف ق|verb · past · they · form III + ـهُمْ
+يُوَافِقَهُمْ|he agrees with them|و ف ق|verb · present · form III · subjunctive + ـهُمْ
+الْمُجْبَرَ|the one compelled|ج ب ر|passive participle · form IV
+الْمُرْتَدَّ|the apostate|ر د د|active participle · form VIII
+مَرَدَّ|turning back|ر د د|noun
+الْمُعَاوَنَةُ|helping|ع و ن|maṣdar · form III
+نَسْتَعِينُهُ|we seek His help|ع و ن|verb · present · we · form X + ـهُ
+الْمُكْرَهَ|the one forced|ك ر ه|passive participle · form IV
+وَالْمُكْرَهَ|and the one forced|ك ر ه|وَ + passive participle · form IV
+كَالْمُكْرَهِ|like the one forced|ك ر ه|كَ + passive participle · form IV
+بَرِيئَانِ|both free (of)|ب ر أ|adjective · dual
+بَلْوَاهُ|his trial|ب ل و|noun + ـهُ
+بِالْبَلَاءِ|by trial|ب ل و|بِ + noun
+يُبْتَلَى|is tried|ب ل و|verb · present · passive · form VIII
+ابْتَلَيْنَا|We tested|ب ل و|verb · past · we · form VIII
+بُطُونِهَا|its belly|ب ط ن|noun · plural + ـهَا
+بِآثَارِهِمْ|their footsteps|أ ث ر|بِ + noun · plural + ـهِمْ
+بِالسَّرَّاءِ|by ease|س ر ر|بِ + noun
+بِالنَّعْمَاءِ|by prosperity|ن ع م|بِ + noun
+نَعْمَاءَ|prosperity|ن ع م|noun
+نِعْمَتَ|the blessing (of)|ن ع م|noun
+بِنِعْمَتِكَ|Your blessing|ن ع م|بِ + noun + ـكَ
+نِّعْمَةٍ|blessing|ن ع م|noun
+بِالْفَرَاشِ|to moths|ف ر ش|بِ + noun
+بِالْفَرَحِ|with exulting|ف ر ح|بِ + maṣdar
+وَبِالْفَرَحِ|and for exulting|ف ر ح|وَ + بِ + maṣdar
+لَفَرِحٌ|surely exultant|ف ر ح|لَ + adjective
+بِالْيَأْسِ|for despair|ي أ س|بِ + maṣdar
+لَيَئُوسٌ|surely despairing|ي أ س|لَ + intensive adjective
+بِتَضَرُّعٍ|with humble pleading|ض ر ع|بِ + maṣdar · form V
+بِحُجَزِكُمْ|your waist-ties|ح ج ز|بِ + noun · plural + ـكُمْ
+بِمَعَاقِدِ|the knots (of)|ع ق د|بِ + noun · plural
+بِحُصُولِهِ|at its coming|ح ص ل|بِ + maṣdar + ـهِ
+بِدَعِهِمْ|their innovations|ب د ع|noun · plural + ـهِمْ
+بِذَنْبِي|my sin|ذ ن ب|بِ + noun + ـي
+بِرَأْيِي|by my opinion|ر أ ي|بِ + noun + ـي
+بِزِيَادَتِهَا|by its increase|ز ي د|بِ + noun + ـهَا
+زَادَهُ|He increases him|ز ي د|verb · past + ـهُ
+بِنُقْصَانِهَا|by its decrease|ن ق ص|بِ + noun + ـهَا
+بِسُكُوتِهِمْ|by their silence|س ك ت|بِ + maṣdar + ـهِمْ
+بِصُوَرِهَا|with their outward forms|ص و ر|بِ + noun · plural + ـهَا
+وَتَصَوُّرَاتٌ|and ideas|ص و ر|وَ + maṣdar · form V · plural
+بِكَشْفِهَا|by removing them|ك ش ف|بِ + maṣdar + ـهَا
+كَشْفِهِ|removing it|ك ش ف|maṣdar + ـهِ
+تَتَسَاقَطُونَ|you fall one after another|س ق ط|verb · present · you (pl) · form VI
+تَتَّصِلَ|is joined|و ص ل|verb · present · form VIII · subjunctive
+تَجَاوَزَتِ|went beyond|ج و ز|verb · past · form VI
+تَفْرِيطًا|falling short|ف ر ط|maṣdar · form II
+تَقَلُّبًا|in turning over|ق ل ب|maṣdar · form V
+مُتَقَلِّبٌ|turning between|ق ل ب|active participle · form V
+لَلْقَلْبُ|surely the heart|ق ل ب|لَ + noun
+تَقْبَلُهَا|accepts it|ق ب ل|verb · present + ـهَا
+قَابِلًا|able to receive|ق ب ل|active participle
+وَقَابَلَهَا|and met it|ق ب ل|وَ + verb · past · form III + ـهَا
+وَقَبِلُوهَا|and accepted it|ق ب ل|وَ + verb · past · they + ـهَا
+تَقْصِيرًا|falling short|ق ص ر|maṣdar · form II
+قُصُورَهُ|his shortcoming|ق ص ر|maṣdar + ـهُ
+تَكَبَّرَتْ|it grew proud|ك ب ر|verb · past · form V
+تَلْسَعُ|stings|ل س ع|verb · present
+تَهَافَتُونَ|you throw yourselves|ه ف ت|verb · present · you (pl) · form VI
+تَهَافُتَ|the plunging (of)|ه ف ت|maṣdar · form VI
+تَوَلِّيهِمْ|their turning away|و ل ي|maṣdar · form V + ـهِمْ
+وَوُلَاتِهَا|and its rulers|و ل ي|وَ + active participle · plural + ـهَا
+تَيْمِيَّةَ|Taymiyya|ت ي م|proper noun
+تُطْفَأُ|is put out|ط ف أ|verb · present · passive · form IV
+تُخْمَدُ|is extinguished|خ م د|verb · present · passive · form IV
+تُفْضِيَ|reaches|ف ض و|verb · present · form IV · subjunctive
+تُنَاسِبُهُ|suits it|ن س ب|verb · present · form III + ـهُ
+تُنَقَّى|is cleansed|ن ق ي|verb · present · passive · form II
+تُمَحَّصَ|it is purified|م ح ص|verb · present · passive · form II · subjunctive
+تُشَبَّهُ|is likened|ش ب ه|verb · present · passive · form II
+شَبَّهَهُمْ|he likened them|ش ب ه|verb · past · form II + ـهُمْ
+جَيِّدُهُ|its good part|ج و د|adjective + ـهُ
+رَدِيئِهِ|its bad part|ر د أ|adjective + ـهِ
+جُرِّبَ|has been tried|ج ر ب|verb · past · passive · form II
+لِتَجْرِبَتِهِ|because of his being tried|ج ر ب|لِ + maṣdar · form II + ـهِ
+حَرَكَتِهِ|its movement|ح ر ك|noun + ـهِ
+حُمْرَةِ|the redness (of)|ح م ر|noun
+خَطَرَهَا|its importance|خ ط ر|noun + ـهَا
+خُطْبَتِهِ|his sermon|خ ط ب|noun + ـهِ
+دَعْوَانَا|our call|د ع و|noun + ـنَا
+زُلْزِلُوا|they were shaken|ز ل ز ل|verb · past · passive · they · quadriliteral
+وَزُلْزِلُوا|and they were shaken|ز ل ز ل|وَ + verb · past · passive · they · quadriliteral
+سَبَبُهُمَا|their cause|س ب ب|noun + ـهُمَا
+طَغَتْ|it overstepped|ط غ ي|verb · past
+ظَانٍّ|thinking|ظ ن ن|active participle
+عَادَوْهُ|they became his enemies|ع د و|verb · past · they · form III + ـهُ
+وَعَادَوْهُ|and became his enemies|ع د و|وَ + verb · past · they · form III + ـهُ
+وَعَادَاهُمْ|and opposed them|ع د و|وَ + verb · past · form III + ـهُمْ
+عَرَفُوهَا|they knew it|ع ر ف|verb · past · they + ـهَا
+وَأَعْتَرِفُ|and I confess|ع ر ف|وَ + verb · present · I · form VIII
+يَعْرِفْهَا|recognise it|ع ر ف|verb · present · jussive + ـهَا
+عَهْدِكَ|Your covenant|ع ه د|noun + ـكَ
+عُلَمَائِهَا|its scholars|ع ل م|noun · plural + ـهَا
+يَعْلَمِ|has known|ع ل م|verb · present · jussive
+فَلَيَعْلَمَنَّ|so He will surely know|ع ل م|فَ + لَ + verb · present · emphatic
+وَلَيَعْلَمَنَّ|and He will surely know|ع ل م|وَ + لَ + verb · present · emphatic
+غَلَيَانًا|boiling|غ ل ي|maṣdar
+فَوَرَانًا|boiling over|ف و ر|maṣdar
+فَأَعْجَبَتْهُ|so it pleased him|ع ج ب|فَ + verb · past · form IV + ـهُ
+فَاخْتِصَاصِي|so my being singled out|خ ص ص|فَ + maṣdar · form VIII + ـي
+كَاخْتِصَاصِ|like the sole claim (of)|خ ص ص|كَ + maṣdar · form VIII
+فَلْيَتَوَضَّأْ|let him make wuḍūʾ|و ض أ|فَ + لْ + verb · present · form V · jussive
+فَيَسْتَخْذِي|so he submits|خ ذ و|فَ + verb · present · form X
+فَيُكَذِّبُهُمُ|so deny them|ك ذ ب|فَ + verb · present · form II + ـهُمْ
+فَيُهِينُونَهُ|so they humiliate him|ه و ن|فَ + verb · present · they · form IV + ـهُ
+يُهِينُونَهُمْ|they humiliate them|ه و ن|verb · present · they · form IV + ـهُمْ
+فُنْدُقٍ|an inn|ف ن د ق|noun
+قَيْسَارِيَّةٍ|a covered market|ق ي س ر|noun
+قُلْهُ|say it|ق و ل|verb · command + ـهُ
+كَالذَّهَبِ|like gold|ذ ه ب|كَ + noun
+كَدَارٍ|like a house|د و ر|كَ + noun
+كَرَامَتِي|my own honour|ك ر م|noun + ـي
+كَقَوْمٍ|like a people|ق و م|كَ + noun
+لَيْلَتِهِ|his night|ل ي ل|noun + ـهِ
+يَوْمِهِ|his day|ي و م|noun + ـهِ
+لِكَوْنِهِ|because He|ك و ن|لِ + maṣdar + ـهِ
+مَبْسُوطٌ|set out at length|ب س ط|passive participle
+مَحَلَّهُمْ|their hearts’ place|ح ل ل|noun + ـهُمْ
+مَدَنِيٌّ|sociable|م د ن|adjective
+مَدْرَسَةٍ|a school|د ر س|noun
+مَذْكُورِهِ|the One he remembers|ذ ك ر|passive participle + ـهِ
+ذِكْرَهَا|remembering them|ذ ك ر|maṣdar + ـهَا
+فَذِكْرُهَا|so remembering them|ذ ك ر|فَ + maṣdar + ـهَا
+مَكَّنَهُمْ|He gave them strength|م ك ن|verb · past · form II + ـهُمْ
+يُمَكَّنَ|is given strength|م ك ن|verb · present · passive · form II · subjunctive
+يُمَكَّنُ|is given strength|م ك ن|verb · present · passive · form II
+مَنْشَأُ|the origin (of)|ن ش أ|noun
+مُؤْنَةَ|the burden (of)|م أ ن|noun
+مُتَفَاوِتٌ|varying|ف و ت|active participle · form VI
+يَفُوتُونَا|escape us|ف و ت|verb · present · they · subjunctive + ـنَا
+مُتَّهِمٍ|suspecting|و ه م|active participle · form VIII
+مُرَافَقَةِ|the company (of)|ر ف ق|maṣdar · form III
+مُرْتَكِبُونَ|committing|ر ك ب|active participle · form VIII · plural
+مُسْتَكِينًا|humble|س ك ن|active participle · form X
+مُضْمَحِلٌّ|fading to nothing|ض م ح ل|active participle · quadriliteral
+مُفْتِي|the mufti (of)|ف ت ي|active participle · form IV
+الْفِرَقِ|the groups|ف ر ق|noun · plural
+وَفَارَقَهُ|and left him|ف ر ق|وَ + verb · past · form III + ـهُ
+مُلَبَّسٌ|confused|ل ب س|passive participle · form II
+مُنْقَطِعًا|cut off|ق ط ع|active participle · form VII
+مُوقِنًا|certain|ي ق ن|active participle · form IV
+نَوْفَلٍ|Nawfal|ن ف ل|proper noun
+هَمَزَاتِ|the promptings (of)|ه م ز|noun · plural
+وَأَبْغَضَهَا|and hated them|ب غ ض|وَ + verb · past · form IV + ـهَا
+وَأَثْنَوْا|and praised|ث ن ي|وَ + verb · past · they · form IV
+وَأَحْفَظُهَا|and I preserve them|ح ف ظ|وَ + verb · present · I + ـهَا
+أَعُدُّهَا|I count them|ع د د|verb · present · I + ـهَا
+وَاضْطِرَابِ|and the unrest (of)|ض ر ب|وَ + maṣdar · form VIII
+وَافَتْهُ|came to him|و ف ي|verb · past · form III + ـهُ
+وَالْمُقْتَدِينَ|and those who follow|ق د و|وَ + active participle · form VIII · plural
+وَانْتِفَاخِ|and the swelling (of)|ن ف خ|وَ + maṣdar · form VIII
+وَتَابِعِيهِ|and his followers|ت ب ع|وَ + active participle · plural + ـهِ
+وَتَخْلِيَتِهَا|and leaving it to itself|خ ل و|وَ + maṣdar · form II + ـهَا
+وَتُجَّارِهَا|and its merchants|ت ج ر|وَ + noun · plural + ـهَا
+وَرَهْبَتِهِ|and his fear|ر ه ب|وَ + noun + ـهِ
+وَسُلُوكِهِ|and his conduct|س ل ك|وَ + maṣdar + ـهِ
+وَعَذَّبُوهُ|and tormented him|ع ذ ب|وَ + verb · past · they · form II + ـهُ
+وَعُبَّادِهَا|and its worshippers|ع ب د|وَ + noun · plural + ـهَا
+لِلْعُبَّادِ|for the worshippers|ع ب د|لِ + noun · plural
+وَغَضَبُهَا|and its anger|غ ض ب|وَ + noun + ـهَا
+وَلَيْسَا|and the two are not|ل ي س|وَ + verb · dual
+وَنَسْتَغْفِرُهُ|and ask His forgiveness|غ ف ر|وَ + verb · present · we · form X + ـهُ
+وَيُؤْذُونَهُ|and harm him|أ ذ ي|وَ + verb · present · they · form IV + ـهُ
+وَيُؤْذُونَهُمْ|and harm them|أ ذ ي|وَ + verb · present · they · form IV + ـهُمْ
+يُؤْذِيهِ|harms him|أ ذ ي|verb · present · form IV + ـهِ
+يُؤْلِمُهُ|pains him|أ ل م|verb · present · form IV + ـهُ
+وَيُعَاقِبُونَهُمْ|and punish them|ع ق ب|وَ + verb · present · they · form III + ـهُمْ
+يُوزِعَكَ|He inspires you|و ز ع|verb · present · form IV · subjunctive + ـكَ
+وَيُوزِعَكَ|and inspires you|و ز ع|وَ + verb · present · form IV · subjunctive + ـكَ
+يُلْهِمَكَ|He inspires you|ل ه م|verb · present · form IV · subjunctive + ـكَ
+يَتَحَكَّمُونَ|they dominate|ح ك م|verb · present · they · form V
+يَتَسَلَّطُونَ|they overpower|س ل ط|verb · present · they · form V
+يَتَصَدَّقَ|gives in charity|ص د ق|verb · present · form V · subjunctive
+يَحْجُبَهَا|veils it|ح ج ب|verb · present · subjunctive + ـهَا
+يَرْعَهَا|take care of it|ر ع ي|verb · present · jussive + ـهَا
+يَرْوِيهِ|narrates it|ر و ي|verb · present + ـهِ
+يَسْبِقُونَا|outrun Us|س ب ق|verb · present · they · subjunctive + ـنَا
+يَسْبِقُ|outruns|س ب ق|verb · present
+يَسْلُبَهُ|He strips him of|س ل ب|verb · present · subjunctive + ـهُ
+سَلَبَ|He stripped|س ل ب|verb · past
+يَطِيشُ|is carried off|ط ي ش|verb · present
+تَطِيشُ|is carried off|ط ي ش|verb · present
+يَطْمِسَ|blots out|ط م س|verb · present · subjunctive
+يَطْمِسُ|blots out|ط م س|verb · present
+يُجِبْهُمْ|answer them|ج و ب|verb · present · form IV · jussive + ـهُمْ
+يُخْتَبَرُونَ|they are tested|خ ب ر|verb · present · passive · they · form VIII
+وَيُخْتَبَرَ|and is tested|خ ب ر|وَ + verb · present · passive · form VIII · subjunctive
+يُذَابَ|is melted|ذ و ب|verb · present · passive · form IV · subjunctive
+يُفْتَنَ|is tried by fire|ف ت ن|verb · present · passive · subjunctive
+يُوَسْوِسَنَّ|whispers|و س و س|verb · present · quadriliteral · emphatic
+أَسْمَعَهُمْ|He had made them hear|س م ع|verb · past · form IV + ـهُمْ
+بِكُم|with you|—|بِ + ـكُمْ
+تَصْدُرَ|they come forth|ص د ر|verb · present · subjunctive
+ضُرَّهُ|his hardship|ض ر ر|noun + ـهُ
+غَيَّبَهُ|made him absent from|غ ي ب|verb · past · form II + ـهُ
+فَتَنَّا|We tried|ف ت ن|verb · past · we
+فَضْلٍ|merit|ف ض ل|noun
+فَكَّرْتُ|I thought|ف ك ر|verb · past · I · form II
+فَوَحَّدَهُ|so he singled Him out|و ح د|فَ + verb · past · form II + ـهُ
+لَيَقُولَنَّ|he will surely say|ق و ل|لَ + verb · present · emphatic
+مِّن|from|—|particle
+مِن|from|—|particle
+وَسُرَّ|and is made glad|س ر ر|وَ + verb · past · passive
+وَمَنِّهِ|and His grace|م ن ن|وَ + maṣdar + ـهِ
+يَسْأَلْهُ|ask Him|س أ ل|verb · present · jussive + ـهُ
+يَشْكُرْ|thank|ش ك ر|verb · present · jussive
+يَخَافَ|he fears|خ و ف|verb · present · subjunctive
+يُجْرِي|makes run|ج ر ي|verb · present · form IV
+يُرَدْ|is intended|ر و د|verb · present · passive · form IV · jussive
+آمَنَّا|we believe|أ م ن|verb · past · we · form IV
+أَجُرَّهُ|I bring it upon|ج ر ر|verb · present · I · subjunctive + ـهُ
+أَصْبَحْتَ|you reach morning|ص ب ح|verb · past · you · form IV
+أَمْسَيْتَ|you reach evening|م س و|verb · past · you · form IV
+أُقِرُّ|I admit|ق ر ر|verb · present · I · form IV
+الْقِدْرِ|the cooking pot|ق د ر|noun
+وَالْقِدْرِ|and the cooking pot|ق د ر|وَ + noun
+حَرَّمَ|has forbidden|ح ر م|verb · past · form II
+شَتَمَ|insulted|ش ت م|verb · past
+كَفَرَتْ|disbelieved|ك ف ر|verb · past
+مُسْتَقِرًّا|settled|ق ر ر|active participle · form X
+مَّثَلُ|the like (of)|م ث ل|noun
+نَصْرَ|the help (of)|ن ص ر|maṣdar
+وَالْبَغْيَ|and transgression|ب غ ي|وَ + maṣdar
+وَتَرْحَمْنَا|and have mercy on us|ر ح م|وَ + verb · present · jussive + ـنَا
+وَنَحْشُرُهُ|and We will gather him|ح ش ر|وَ + verb · present · we + ـهُ
+يَخْلُصُ|is free of|خ ل ص|verb · present
+يُتْرَكُوا|they will be left|ت ر ك|verb · present · passive · they · subjunctive
+يُضِلُّهُ|leads him astray|ض ل ل|verb · present · form IV + ـهُ
+يُعْجِزَ|escapes|ع ج ز|verb · present · form IV · subjunctive
+يُنَزِّلْ|sent down|ن ز ل|verb · present · form II · jussive
+مُوجَبَاتِهَا|what they bring on|و ج ب|passive participle · form IV · plural + ـهَا
+السُّوءَ|evil|س و أ|noun
+أَهْلِيَّةُ|the fitness (of)|أ ه ل|noun
+وَأَهْلِيَّتِهِ|and its fitness|أ ه ل|وَ + noun + ـهِ
+أَسْتَحِقُّ|I deserve|ح ق ق|verb · present · I · form X
+أَسْتَحِقُّهُ|I deserve it|ح ق ق|verb · present · I · form X + ـهُ
+وَمُسْتَحِقُّهُ|and deserving of it|ح ق ق|وَ + active participle · form X + ـهُ
+أُوَفِّيكُمْ|I repay you in full|و ف ي|verb · present · I · form II + ـكُمْ
+اسْتَبَّا|insulted each other|س ب ب|verb · past · dual · form VIII
+اسْتَخَفَّهُ|made him light|خ ف ف|verb · past · form X + ـهُ
+التَّعْطِيلِ|denial (of the attributes)|ع ط ل|maṣdar · form II
+التَّمَلُّقِ|affectionate pleading|م ل ق|maṣdar · form V
+الرِّيشَةِ|the feather|ر ي ش|noun
+الزُّنْبُورَ|the hornet|ز ن ب ر|noun
+وَالزُّنْبُورَ|and the hornet|ز ن ب ر|وَ + noun
+الصَّحَابِيِّ|the Companion|ص ح ب|noun
+النَّحْلَةَ|the bee|ن ح ل|noun
+النَّوَازِلِ|what befalls|ن ز ل|noun · plural
+وَالنَّوَازِلُ|and what befalls|ن ز ل|وَ + noun · plural
+النَّوْعَانِ|the two kinds|ن و ع|noun · dual
+الصُّمُّ|the deaf|ص م م|adjective · plural
+الْمُتَّفَقِ|agreed upon|و ف ق|passive participle · form VIII
+الْمُرْتَدَّ|the apostate|ر د د|active participle · form VIII
+مَرَدَّ|turning back|ر د د|noun
+بِالسَّرَّاءِ|by ease|س ر ر|بِ + noun
+بِالنَّعْمَاءِ|by prosperity|ن ع م|بِ + noun
+نِّعْمَةٍ|blessing|ن ع م|noun
+بِتَضَرُّعٍ|with humble pleading|ض ر ع|بِ + maṣdar · form V
+وَتَصَوُّرَاتٌ|and ideas|ص و ر|وَ + maṣdar · form V · plural
+تَتَّصِلَ|is joined|و ص ل|verb · present · form VIII · subjunctive
+تَقَلُّبًا|in turning over|ق ل ب|maṣdar · form V
+مُتَقَلِّبٌ|turning between|ق ل ب|active participle · form V
+تَكَبَّرَتْ|it grew proud|ك ب ر|verb · past · form V
+تَوَلِّيهِمْ|their turning away|و ل ي|maṣdar · form V + ـهِمْ
+تَيْمِيَّةَ|Taymiyya|ت ي م|proper noun
+تُنَقَّى|is cleansed|ن ق ي|verb · present · passive · form II
+تُمَحَّصَ|it is purified|م ح ص|verb · present · passive · form II · subjunctive
+تُشَبَّهُ|is likened|ش ب ه|verb · present · passive · form II
+شَبَّهَهُمْ|he likened them|ش ب ه|verb · past · form II + ـهُمْ
+جَيِّدُهُ|its good part|ج و د|adjective + ـهُ
+جُرِّبَ|has been tried|ج ر ب|verb · past · passive · form II
+ظَانٍّ|thinking|ظ ن ن|active participle
+فَلَيَعْلَمَنَّ|so He will surely know|ع ل م|فَ + لَ + verb · present · emphatic
+وَلَيَعْلَمَنَّ|and He will surely know|ع ل م|وَ + لَ + verb · present · emphatic
+فَلْيَتَوَضَّأْ|let him make wuḍūʾ|و ض أ|فَ + لْ + verb · present · form V · jussive
+فَيُكَذِّبُهُمُ|so deny them|ك ذ ب|فَ + verb · present · form II + ـهُمْ
+قَيْسَارِيَّةٍ|a covered market|ق ي س ر|noun
+كَالذَّهَبِ|like gold|ذ ه ب|كَ + noun
+مَحَلَّهُمْ|their hearts’ place|ح ل ل|noun + ـهُمْ
+مَدَنِيٌّ|sociable|م د ن|adjective
+مَكَّنَهُمْ|He gave them strength|م ك ن|verb · past · form II + ـهُمْ
+يُمَكَّنَ|is given strength|م ك ن|verb · present · passive · form II · subjunctive
+يُمَكَّنُ|is given strength|م ك ن|verb · present · passive · form II
+مُتَّهِمٍ|suspecting|و ه م|active participle · form VIII
+مُضْمَحِلٌّ|fading to nothing|ض م ح ل|active participle · quadriliteral
+مُلَبَّسٌ|confused|ل ب س|passive participle · form II
+أَعُدُّهَا|I count them|ع د د|verb · present · I + ـهَا
+وَتُجَّارِهَا|and its merchants|ت ج ر|وَ + noun · plural + ـهَا
+وَعَذَّبُوهُ|and tormented him|ع ذ ب|وَ + verb · past · they · form II + ـهُ
+وَعُبَّادِهَا|and its worshippers|ع ب د|وَ + noun · plural + ـهَا
+لِلْعُبَّادِ|for the worshippers|ع ب د|لِ + noun · plural
+يَتَحَكَّمُونَ|they dominate|ح ك م|verb · present · they · form V
+يَتَسَلَّطُونَ|they overpower|س ل ط|verb · present · they · form V
+يَتَصَدَّقَ|gives in charity|ص د ق|verb · present · form V · subjunctive
+يُوَسْوِسَنَّ|whispers|و س و س|verb · present · quadriliteral · emphatic
+ضُرَّهُ|his hardship|ض ر ر|noun + ـهُ
+غَيَّبَهُ|made him absent from|غ ي ب|verb · past · form II + ـهُ
+فَتَنَّا|We tried|ف ت ن|verb · past · we
+فَكَّرْتُ|I thought|ف ك ر|verb · past · I · form II
+فَوَحَّدَهُ|so he singled Him out|و ح د|فَ + verb · past · form II + ـهُ
+لَيَقُولَنَّ|he will surely say|ق و ل|لَ + verb · present · emphatic
+مِّن|from|—|particle
+وَسُرَّ|and is made glad|س ر ر|وَ + verb · past · passive
+وَمَنِّهِ|and His grace|م ن ن|وَ + maṣdar + ـهِ
+آمَنَّا|we believe|أ م ن|verb · past · we · form IV
+أَجُرَّهُ|I bring it upon|ج ر ر|verb · present · I · subjunctive + ـهُ
+أُقِرُّ|I admit|ق ر ر|verb · present · I · form IV
+حَرَّمَ|has forbidden|ح ر م|verb · past · form II
+مُسْتَقِرًّا|settled|ق ر ر|active participle · form X
+مَّثَلُ|the like (of)|م ث ل|noun
+يُضِلُّهُ|leads him astray|ض ل ل|verb · present · form IV + ـهُ
+يُنَزِّلْ|sent down|ن ز ل|verb · present · form II · jussive
+السُّوءَ|evil|س و أ|noun
+فَأُنَبِّئُكُم|so I will tell you|ن ب أ|فَ + verb · present · I · form II + ـكُمْ
+فَأُنَبِّئُكُم|so I will tell you|ن ب أ|فَ + verb · present · I · form II + ـكُمْ
+يُعْلَمَ|be known|ع ل م|verb · present · passive · subjunctive
+لَيَقُولُنَّ|they will surely say|ق و ل|لَ + verb · present · they · emphatic
+لَيَقُولُنَّ|they will surely say|ق و ل|لَ + verb · present · they · emphatic
+بِأَنفُسِهِمْ|in themselves|ن ف س|بِ + noun · plural + ـهِمْ
+مَسَّكُمُ|touches you|م س س|verb · past + ـكُمْ
+مَسَّكُمُ|touches you|م س س|verb · past + ـكُمْ
+نُؤْتَىٰ|we are given|أ ت ي|verb · present · passive · we · form IV
+نَزَعْنَاهَا|We take it away|ن ز ع|verb · past · we + ـهَا
+لَتَوَلَّوا|they would have turned away|و ل ي|لَ + verb · past · they · form V
+لَتَوَلَّوا|they would have turned away|و ل ي|لَ + verb · past · they · form V
+أَحَسِبَ|do they think?|ح س ب|أَ + verb · past
+لَآتٍ|is surely coming|أ ت ي|لَ + active participle
+لَغَنِيٌّ|is surely free of need|غ ن ي|لَ + adjective
+لَغَنِيٌّ|is surely free of need|غ ن ي|لَ + adjective
+لَنُكَفِّرَنَّ|We will surely wipe away|ك ف ر|لَ + verb · present · we · form II · emphatic
+لَنُكَفِّرَنَّ|We will surely wipe away|ك ف ر|لَ + verb · present · we · form II · emphatic
+لِتُشْرِكَ|to make you associate partners|ش ر ك|لِ + verb · present · you · form IV · subjunctive
+لَنُدْخِلَنَّهُمْ|We will surely admit them|د خ ل|لَ + verb · present · we · form IV · emphatic + ـهُمْ
+لَنُدْخِلَنَّهُمْ|We will surely admit them|د خ ل|لَ + verb · present · we · form IV · emphatic + ـهُمْ
+كَعَذَابِ|like the punishment (of)|ع ذ ب|كَ + noun
+حَسِبْتُمْ|you think|ح س ب|verb · past · you (pl)
+خَلَوْا|passed away|خ ل و|verb · past · they
+مَّسَّتْهُمُ|touched them|م س س|verb · past + ـهُمْ
+مَّسَّتْهُمُ|touched them|م س س|verb · past + ـهُمْ
+لِنَبْلُوَهُمْ|so that We test them|ب ل و|لِ + verb · present · we · subjunctive + ـهُمْ
+لَنَكُونَنَّ|we will surely be|ك و ن|لَ + verb · present · we · emphatic
+لَنَكُونَنَّ|we will surely be|ك و ن|لَ + verb · present · we · emphatic
+أَغْوَيْتَنِي|You led me astray|غ و ي|verb · past · you · form IV + ـنِي
+لَأُزَيِّنَنَّ|I will surely make fair-seeming|ز ي ن|لَ + verb · present · I · form II · emphatic
+لَأُزَيِّنَنَّ|I will surely make fair-seeming|ز ي ن|لَ + verb · present · I · form II · emphatic
+يَحْضُرُونِ|they come near me|ح ض ر|verb · present · they · subjunctive + ـنِ
