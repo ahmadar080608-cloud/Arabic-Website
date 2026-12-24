@@ -186,7 +186,6 @@
 يُرْجِعُ|turns back|ر ج ع|verb · present · form IV
 أُغْرِقُهُ|I drown him|غ ر ق|verb · present · I · form IV + ـهُ
 يُحْمَدُ|is praised|ح م د|verb · present · passive
-رَدٌّ|a reply|ر د د|maṣdar
 الْجُهَّالِ|the ignorant|ج ه ل|noun · plural
 الْخَاتِمَةُ|the ending|خ ت م|noun
 وَالْمَكْرُ|and the plan|م ك ر|وَ + maṣdar

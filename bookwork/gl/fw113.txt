@@ -259,7 +259,6 @@
 ضُرَّهُ|his hardship|ض ر ر|noun + ـهُ
 غَيَّبَهُ|made him absent from|غ ي ب|verb · past · form II + ـهُ
 فَتَنَّا|We tried|ف ت ن|verb · past · we
-فَضْلٍ|merit|ف ض ل|noun
 فَكَّرْتُ|I thought|ف ك ر|verb · past · I · form II
 فَوَحَّدَهُ|so he singled Him out|و ح د|فَ + verb · past · form II + ـهُ
 لَيَقُولَنَّ|he will surely say|ق و ل|لَ + verb · present · emphatic
