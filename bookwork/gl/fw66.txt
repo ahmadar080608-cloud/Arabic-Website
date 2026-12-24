@@ -1,0 +1,65 @@
+أَضَاعَ|lost|ض ي ع|verb · past · form IV
+إِضَافَتُهُ|its being related|ض ي ف|maṣdar · form IV + ـهُ
+إِقْبَالَ|the turning towards (of)|ق ب ل|maṣdar · form IV
+إِيجَادًا|bringing into being|و ج د|maṣdar · form IV
+اللَّوَازِمِ|consequences|ل ز م|noun · plural
+اللُّغُوبِ|weariness|ل غ ب|noun
+النُّعَاسِ|drowsiness|ن ع س|noun
+الْعَدَمِيِّ|negative|ع د م|adjective
+الْفَاقِدِ|one who lost (a thing)|ف ق د|active participle
+الْفَحْشَاءِ|indecency|ف ح ش|noun
+الْقَيُّومِيَّةِ|self-subsistence|ق و م|noun
+وَالْقَيُّومِيَّةِ|and self-subsistence|ق و م|وَ + noun
+الْمَطْلُوبَةُ|sought|ط ل ب|passive participle
+الْمَلْزُومِ|the thing entailing|ل ز م|passive participle
+انْفِكَاكُهُ|its ending|ف ك ك|maṣdar · form VII + ـهُ
+بِالنَّفْيِ|by negation|ن ف ي|بِ + maṣdar
+كَنَفْيِ|like the negation (of)|ن ف ي|كَ + maṣdar
+بِفَوَاتِهِ|by its loss|ف و ت|بِ + maṣdar + ـهِ
+بِمَخْلُوقَاتِهِ|to His creatures|خ ل ق|بِ + passive participle · plural + ـهِ
+بِمَفْعُولَاتِهِ|to what He makes|ف ع ل|بِ + passive participle · plural + ـهِ
+بِوَاحِدَةٍ|for one|و ح د|بِ + number
+تَسَاوَيَا|the two were equal|س و ي|verb · past · dual · form VI
+تَسْبِقُ|precedes|س ب ق|verb · present
+تَعَاظَمَتْ|grew great|ع ظ م|verb · past · form VI
+تَفُوتُ|is lost|ف و ت|verb · present
+فَاتَتِ|was lost|ف و ت|verb · past
+تَنْهَىٰ|forbids|ن ه ي|verb · present
+ثُبُوتًا|affirmation|ث ب ت|maṣdar
+ثُبُوتِيًّا|positive|ث ب ت|adjective
+رَأَتْهُ|saw Him|ر أ ي|verb · past + ـهُ
+زَوَالًا|in vanishing|ز و ل|maṣdar
+زَوَالُهُ|its vanishing|ز و ل|maṣdar + ـهُ
+فَرَحُهُ|His joy|ف ر ح|noun + ـهُ
+لِفَرَحِهِ|for His joy|ف ر ح|لِ + noun + ـهِ
+فَيَسْتَحِيلُ|so it is impossible|ح و ل|فَ + verb · present · form X
+فَيُبْطِلُهَا|so He cancels them|ب ط ل|فَ + verb · present · form IV + ـهَا
+كَالتَّوْحِيدِ|such as tawḥīd|و ح د|كَ + maṣdar · form II
+كَعِلْمِهِ|like His knowledge|ع ل م|كَ + noun + ـهِ
+لَأَتَاهُ|He would come to him|أ ت ي|لَ + verb · past + ـهُ
+لَازِمِهِ|its consequence|ل ز م|active participle + ـهِ
+لِلْمَنْهِيِّ|of what is forbidden|ن ه ي|لِ + passive participle
+لِوُجُودِ|because of the existence (of)|و ج د|لِ + maṣdar
+وَالتَّفَرُّدِ|and being alone in|ف ر د|وَ + maṣdar · form V
+وَالشَّفِيعِ|and the intercessor|ش ف ع|وَ + noun
+وَالظَّمْآنِ|and the thirsty|ظ م أ|وَ + adjective
+وَالْإِعْيَاءِ|and exhaustion|ع ي ي|وَ + maṣdar · form IV
+وَتُفْضِي|and lead|ف ض و|وَ + verb · present · form IV
+وَمُقْتَضَاهَا|and what it requires|ق ض ي|وَ + passive participle · form VIII + ـهَا
+يَحْصُلَانِ|the two come about|ح ص ل|verb · present · dual
+يَنْوِهِ|intend it|ن و ي|verb · present · jussive + ـهِ
+السِّنَةِ|drowsiness|و س ن|noun
+بِشَرٍّ|evil|ش ر ر|بِ + noun
+تُسْمِعُ|make hear|س م ع|verb · present · form IV
+حَادٍ|one (and twenty)|و ح د|number
+فَرَحَ|the joy|ف ر ح|noun
+فَرْدٍ|single item|ف ر د|noun
+فُقِدَ|was lost|ف ق د|verb · past · passive
+مَدْحٌ|praise|م د ح|maṣdar
+مَدْحَ|praise|م د ح|maṣdar
+وَجْهٌ|a point|و ج ه|noun
+وَنَدَمٍ|and remorse|ن د م|وَ + noun
+وُجُودُهُ|its existence|و ج د|maṣdar + ـهُ
+وَوُجُودُهُ|and its existence|و ج د|وَ + maṣdar + ـهُ
+يَتْبَعُهُ|follows it|ت ب ع|verb · present + ـهُ
+يُوجِدَ|brings about|و ج د|verb · present · form IV · subjunctive
