@@ -1,0 +1,105 @@
+آلَامٌ|pains|أ ل م|noun · plural
+وَأَحْزَانٌ|and sorrows|ح ز ن|وَ + noun · plural
+وَمَسَرَّاتٌ|and joys|س ر ر|وَ + noun · plural
+أَحَبَّتْهُ|loved it|ح ب ب|verb · past · form IV + ـهُ
+هَوِيَتْهُ|craved it|ه و ي|verb · past + ـهُ
+كَرِهَتْهُ|disliked it|ك ر ه|verb · past + ـهُ
+أَمَدَّهُ|He supplies him|م د د|verb · past · form IV + ـهُ
+وَزَوَّدَهُ|and provided him|ز و د|وَ + verb · past · form II + ـهُ
+إِضَاعَتُهُ|wasting it|ض ي ع|maṣdar · form IV + ـهُ
+احْتِيَالُهُ|his scheming|ح ي ل|maṣdar · form VIII + ـهُ
+تَحَيُّلُهُ|his scheming|ح ي ل|maṣdar · form V + ـهُ
+اكْتَنَفَهُ|surrounded him|ك ن ف|verb · past · form VIII + ـهُ
+التَّحَقُّقُ|being truly realised|ح ق ق|maṣdar · form V
+التَّفْوِيضَ|entrusting|ف و ض|maṣdar · form II
+التَّفْوِيضُ|entrusting|ف و ض|maṣdar · form II
+تَفْوِيضُهُ|his entrusting|ف و ض|maṣdar · form II + ـهُ
+فَوَّضَ|entrusted|ف و ض|verb · past · form II
+التَّقْدِيرَاتِ|calculations|ق د ر|maṣdar · form II · plural
+وَالتَّدْبِيرَاتِ|and plans|د ب ر|وَ + maṣdar · form II · plural
+السُّتُورِ|the curtains|س ت ر|noun · plural
+الِاخْتِيَارَاتِ|choices|خ ي ر|maṣdar · form VIII · plural
+الْعَطْفُ|tenderness|ع ط ف|maṣdar
+عَطْفِهِ|His tenderness|ع ط ف|maṣdar + ـهِ
+فَعَطْفُهُ|so His tenderness|ع ط ف|فَ + maṣdar + ـهُ
+الْعِلْمَانِ|the two kinds of knowledge|ع ل م|noun · dual
+شَرِيفَيْنِ|noble|ش ر ف|adjective · dual
+الْمَعْرِفَتَيْنِ|the two kinds of knowing|ع ر ف|noun · dual
+الْمَانُّ|the Bestower|م ن ن|active participle
+الْمَسَرَّةُ|joy|س ر ر|noun
+الْمَسَرَّةِ|joy|س ر ر|noun
+الْمَسْكَنَةِ|lowliness|س ك ن|noun
+الْمُتْعِبَةِ|tiring|ت ع ب|active participle · form IV
+بَقَاؤُهَا|its remaining|ب ق ي|maṣdar + ـهَا
+بِاخْتِيَارِ|with the choice (of)|خ ي ر|بِ + maṣdar · form VIII
+بِالتَّنَاوُلِ|to take it|ن و ل|بِ + maṣdar · form VI
+بِالذَّمِّ|of blame|ذ م م|بِ + maṣdar
+بِالْمَكْرُوهِ|the disliked|ك ر ه|بِ + passive participle
+بِتَحْقِيقِ|by realising|ح ق ق|بِ + maṣdar · form II
+بِفَوَاتِهِمَا|by losing them both|ف و ت|بِ + maṣdar + ـهِمَا
+بِمُصِيبَتِكَ|at your misfortune|ص و ب|بِ + noun + ـكَ
+تَثْلِمَ|dent|ث ل م|verb · present · subjunctive
+ثَلْمِهِ|denting it|ث ل م|maṣdar + ـهِ
+وَخَرْقِهِ|and tearing it|خ ر ق|وَ + maṣdar + ـهِ
+تَخَبَّطَتْ|became confused|خ ب ط|verb · past · form V
+وَتَخَبَّطَتْ|and became confused|خ ب ط|وَ + verb · past · form V
+تَسْلُبَ|take away|س ل ب|verb · present · subjunctive
+تَلَوَّنَتْ|kept changing|ل و ن|verb · past · form V
+تَوْفِيرُهُ|keeping it intact|و ف ر|maṣdar · form II + ـهُ
+تُذِلُّهُ|humble him|ذ ل ل|verb · present · form IV + ـهُ
+فَتُذِلُّهُ|so they humble him|ذ ل ل|فَ + verb · present · form IV + ـهُ
+تُشْمِتَ|make gloat|ش م ت|verb · present · form IV · subjunctive
+تُطَرِّقَ|open a way|ط ر ق|verb · present · form II · subjunctive
+تُنْسِيَ|make forget|ن س ي|verb · present · form IV · subjunctive
+تُورِثُ|produce|و ر ث|verb · present · form IV
+تُوَافِيَهُ|reach him|و ف ي|verb · present · form III · subjunctive + ـهُ
+دَنِيءٍ|base|د ن أ|adjective
+لِخَسِيسٍ|to someone low|خ س س|لِ + adjective
+لِوَضِيعٍ|to a lowly person|و ض ع|لِ + adjective
+سُمْعَةً|reputation|س م ع|noun
+صِفَاتِهَا|its qualities|و ص ف|noun · plural + ـهَا
+صِيغَةً|a form of words|ص و غ|noun
+طَوْرَهَا|its limit|ط و ر|noun + ـهَا
+غَايَاتِهَا|their ends|غ ي ي|noun · plural + ـهَا
+مَبَادِئِهَا|their beginnings|ب د أ|noun · plural + ـهَا
+فَلْيَرْجِعْ|let him go back|ر ج ع|فَ + لِ + verb · present · jussive
+كَاللَّوْنِ|like a colour|ل و ن|كَ + noun
+كَالْمَيْتَةِ|like a dead body|م و ت|كَ + noun
+كَدَوَاءٍ|like a medicine|د و ي|كَ + noun
+كَطَعَامٍ|like food|ط ع م|كَ + noun
+لِوُجُودِهَا|its existence|و ج د|لِ + maṣdar + ـهَا
+مَشْكُورٌ|thanked|ش ك ر|passive participle
+مَلْطُوفٌ|treated gently|ل ط ف|passive participle
+مَلْطُوفٍ|treated gently|ل ط ف|passive participle
+وَأَرْجَاهُ|and the most hoped for|ر ج و|وَ + elative + ـهُ
+وَإِدَامَةً|and in keeping it|د و م|وَ + maṣdar · form IV
+وَانْصَرَفَتْ|and turned|ص ر ف|وَ + verb · past · form VII
+وَتَيَقَّنَ|and was certain|ي ق ن|وَ + verb · past · form V
+وَجَهْلِهَا|and its ignorance|ج ه ل|وَ + noun + ـهَا
+وَظُلْمِهَا|and its wrongdoing|ظ ل م|وَ + noun + ـهَا
+وَيُرَوِّضُ|and trains|ر و ض|وَ + verb · present · form II
+يَأْمَنْ|feel safe|أ م ن|verb · present · jussive
+يَتَحَمَّلُهَا|he bears|ح م ل|verb · present · form V + ـهَا
+يَقِينُهُ|his certainty|ي ق ن|noun + ـهُ
+يَقْتَرِحُ|makes demands|ق ر ح|verb · present · form VIII
+يُعْقِبُهُ|it brings after|ع ق ب|verb · present · form IV + ـهُ
+يُوَطِّنُ|settles|و ط ن|verb · present · form II
+الْمَضَرَّةُ|harm|ض ر ر|noun
+الْمَضَرَّةِ|harm|ض ر ر|noun
+تَجْلِبَ|bring|ج ل ب|verb · present · subjunctive
+تَخْرِقَ|tear|خ ر ق|verb · present · subjunctive
+تَفْتَحَ|open|ف ت ح|verb · present · subjunctive
+تُفْرِحَ|make glad|ف ر ح|verb · present · form IV · subjunctive
+حِكَمٍ|wise points|ح ك م|noun · plural
+عَقَبَةٍ|a mountain pass|ع ق ب|noun
+عِرْضًا|honour|ع ر ض|noun
+عِلْمَيْنِ|two kinds of knowledge|ع ل م|noun · dual
+قَدْرًا|standing|ق د ر|noun
+كَسْرَةَ|the breaking (of)|ك س ر|noun of once
+فَلْيَدْخُلْ|let him enter|د خ ل|فَ + لِ + verb · present · jussive
+وَتُحْزِنَ|and sadden|ح ز ن|وَ + verb · present · form IV · subjunctive
+يُعَوِّدُ|accustoms|ع و د|verb · present · form II
+تَقَلَّبَتْ|turned about|ق ل ب|verb · past · form V
+أَنْقَصُ|more deficient|ن ق ص|elative
+تُحْدِثَ|create|ح د ث|verb · present · form IV · subjunctive
+فَتُحْدِثُ|so they produce|ح د ث|فَ + verb · present · form IV
