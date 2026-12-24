@@ -10,7 +10,7 @@ Publish: `node ../tools/lock_books.js <password> out/{qiraa-rashida,qisas-nabiyy
 ʿUmdat al-Aḥkām is NOT locked: it is written to ../umdah.js (Ḥadīth tab).
 
 ## Where each book stands (next = where to continue)
-- al-Fawāʾid (fw): fw-1 to fw-34 (… fw-29 why Ādam was created last; fw-30 the wisdom in decreeing sin; fw-31 knowledge and love; fw-32 Allah making Himself known through His attributes in the Qurʾān; fw-33 the Hijrah and the cave; fw-34 the virtues of al-Ṣiddīq and the pleasure of every faculty in its use). Next: “تنبيه” (Fawaid JK000060 line 1469).
+- al-Fawāʾid (fw): fw-1 to fw-36 (… fw-35 the traits of tyrants and animals in the soul; selling the soul to Allah — a few damaged verses left out with a note; fw-36 know your worth; signs of true love). Next: “فصل علمت كلبك فهو يترك شهوته” (Fawaid JK000060 line 1558).
 - Ṣayd al-Khāṭir (sk): introduction + fuṣūl to sk-43 (… sk-36 Sharaf al-Bashar … sk-43 al-Naẓāfah wa al-Jamāl; sk-39 and sk-41 carry a short note on tawassul / taʾwīl; sk-41 titled مسألة الصفات as in the Shamela edition). Left out with a note: “Dawr al-Marʾah” and “al-Shahawāt Muhlikah”. Next: “فصل اخشوشنوا” (SaydKhatir JK010547 line 1758). The Shamela edition (…Shamela0012028-ara1) is a useful check for garbled JK lines.
 - ʿUmdat al-Aḥkām (um): COMPLETE — all 423 ḥadīth (um-1 to um-70). SOURCE: Ṣughrā file Sham19Y0017103 (cleaned copy: run the snippet to make /tmp/um.txt).
 - al-Dāʾ wa al-Dawāʾ (dd): dd-1 to dd-18 (to Abū al-Dardāʾ weeping at the conquest of Cyprus). Next: “وقال علي بن الجعد حدثنا شعبة … لن يهلك الناس حتى يعذروا من أنفسهم” (DaWaDawa JK000062 line 845).
